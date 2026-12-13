@@ -367,7 +367,7 @@ function Get-SevRank($s) { switch ($s) { '높음' { 3 } '중간' { 2 } default {
 # ───────────────────────── 검사 모듈 ─────────────────────────
 function Get-SteamPath {
     $p = (Get-ItemProperty 'HKCU:\Software\Valve\Steam').SteamPath
-    if ($p) { return ($p -replace '/', '\') }
+    if ($p -and (Test-Path (Join-Path ($p -replace '/', '\') 'steam.exe'))) { return ($p -replace '/', '\') }   # 지운 뒤 남은 레지스트리는 무시
     foreach ($c in "${env:ProgramFiles(x86)}\Steam", "$env:ProgramFiles\Steam") { if (Test-Path "$c\steam.exe") { return $c } }
     return $null
 }
@@ -604,7 +604,7 @@ function Scan-Startup {
 
 function Scan-Steam([bool]$deep) {
     $steam = Get-SteamPath
-    if (-not $steam) { return }
+    if (-not $steam) { Say '  · 스팀: 설치되어 있지 않아 건너뜀' DarkGray; return }
     Say '  · 스팀(원격 조종 통로, DLL 위장, 변조 파일, 창작마당 모드)'
 
     $flag = Join-Path $steam '.cef-enable-remote-debugging'
