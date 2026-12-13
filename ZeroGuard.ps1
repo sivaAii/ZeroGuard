@@ -100,7 +100,15 @@ function Test-SharedHost([string]$h) {
 function Write-IntelError([string]$feed, $err, [string]$key) {
     $msg = $err.Exception.Message
     $resp = $err.Exception.Response
-    if ($resp) { $msg += " (HTTP $([int]$resp.StatusCode))" }
+    if ($resp) {
+        $msg += " (HTTP $([int]$resp.StatusCode))"
+        try {
+            $body = (New-Object IO.StreamReader($resp.GetResponseStream())).ReadToEnd()
+            $body = ($body -replace '<[^>]+>', ' ' -replace '\s+', ' ').Trim()
+            if ($body) { $msg += ' 서버 응답: ' + $body.Substring(0, [Math]::Min(300, $body.Length)) }
+        }
+        catch {}
+    }
     if ($key) { $msg = $msg.Replace($key, '***') }   # 키가 기록에 남지 않게
     Say "    $feed 받기 실패: $msg" DarkYellow
     if ($env:GITHUB_ACTIONS) { Write-Host "::warning title=$feed 받기 실패::$msg" }
@@ -122,7 +130,7 @@ function Update-ThreatIntel([bool]$force) {
     try {
         # ThreatFox: 악성 도메인 / IP / 파일 해시 (최근 6개월)
         $zip = Join-Path $tmp 'tf.zip'
-        Invoke-WebRequest -Uri ($script:Config.ThreatFoxUrl -replace '\{KEY\}', $key) -OutFile $zip -UseBasicParsing -TimeoutSec 180
+        Invoke-WebRequest -Uri ($script:Config.ThreatFoxUrl -replace '\{KEY\}', $key) -OutFile $zip -UseBasicParsing -TimeoutSec 180 -UserAgent "ZeroGuard/$ZG_Version"
         Expand-Archive $zip -DestinationPath "$tmp\tf" -Force
         $csv = Get-ChildItem "$tmp\tf" -Recurse -Filter *.csv | Select-Object -First 1
         if ($csv) {
@@ -144,7 +152,7 @@ function Update-ThreatIntel([bool]$force) {
     try {
         # URLhaus: 최근 악성코드 유포 주소
         $uh = Join-Path $tmp 'uh.csv'
-        Invoke-WebRequest -Uri ($script:Config.URLhausUrl -replace '\{KEY\}', $key) -OutFile $uh -UseBasicParsing -TimeoutSec 180
+        Invoke-WebRequest -Uri ($script:Config.URLhausUrl -replace '\{KEY\}', $key) -OutFile $uh -UseBasicParsing -TimeoutSec 180 -UserAgent "ZeroGuard/$ZG_Version"
         $hdr = 'id', 'dateadded', 'url', 'url_status', 'last_online', 'threat', 'tags', 'urlhaus_link', 'reporter'
         $lines = [IO.File]::ReadAllLines($uh) | Where-Object { $_ -and -not $_.StartsWith('#') }
         foreach ($r in ($lines | ConvertFrom-Csv -Header $hdr)) {
