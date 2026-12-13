@@ -53,8 +53,7 @@ function Get-Config {
         IntelKeepDays        = 180     # 이 기간 동안 다시 안 보인 항목은 목록에서 뺌
         OnlineHashLookup     = $true   # 의심 파일 해시를 MalwareBazaar 에 조회 (키가 있을 때만, 해시값만 전송)
         MalwareBazaarAuthKey = ''      # (구버전 호환) 비어 있으면 AbuseChAuthKey 사용
-        VirusTotalApiKey     = ''      # (선택, 개인 비상업용) virustotal.com 무료 API 키. 메뉴 7번에서 등록. 해시만 조회, 파일은 안 올림
-        VirusTotalMaxPerScan = 20      # 무료 키 제한(1분 4회, 하루 500회) 때문에 검사 1번당 조회 개수 제한
+        MultiEngineMax       = 40      # 다중 엔진 판정을 할 의심 파일 최대 개수 (검사 1번당)
     }
     if (Test-Path $ConfigPath) {
         $c = Get-Content $ConfigPath -Raw -Encoding UTF8 | ConvertFrom-Json
@@ -887,87 +886,95 @@ function Invoke-Defender([bool]$deep) {
     }
 }
 
-function Invoke-OnlineLookup {
-    if (-not $script:Config.OnlineHashLookup -or -not $script:Config.MalwareBazaarAuthKey) { return }
-    Say '  · 의심 파일 해시 온라인 조회 (MalwareBazaar)'
-    foreach ($f in $script:Findings) {
-        if ($f.Fix -ne 'Quarantine' -or -not (Test-Path -LiteralPath $f.Target -PathType Leaf)) { continue }
-        $h = $null
-        if ($f.Data -and $f.Data.Hash) { $h = $f.Data.Hash } else { $h = Get-Sha256 $f.Target }
-        if (-not $h) { continue }
-        try {
-            $r = Invoke-RestMethod -Method Post -Uri 'https://mb-api.abuse.ch/api/v1/' -Headers @{ 'Auth-Key' = $script:Config.MalwareBazaarAuthKey } -Body @{ query = 'get_info'; hash = $h } -TimeoutSec 15
-            if ($r.query_status -eq 'ok') {
-                $sigName = $r.data[0].signature
-                $f.Severity = '높음'
-                $f.Detail += "`n[온라인 조회] 전 세계 악성코드 DB에 등록됨: $sigName"
-            }
-        }
-        catch { }
+# ───────────────────────── 다중 엔진 판정 (VirusTotal 방식) ─────────────────────────
+# 의심 파일 하나를 여러 엔진이 각자 판정하고, 악성이라고 한 엔진 수로 등급을 정함
+# 파일은 어디에도 올리지 않음: Defender 는 PC 안에서 검사, 나머지는 해시값만 조회
+function Test-EngineDefender([string]$path) {
+    $exe = Join-Path $env:ProgramFiles 'Windows Defender\MpCmdRun.exe'
+    if (-not (Test-Path $exe)) { return $null }
+    $out = & $exe -Scan -ScanType 3 -File $path -DisableRemediation 2>&1 | Out-String
+    if ($LASTEXITCODE -eq 2) {
+        $name = ''; if ($out -match 'Threat\s*:\s*(\S+)') { $name = $matches[1] }
+        return [pscustomobject]@{ Bad = $true; Note = $(if ($name) { $name } else { '악성' }) }
     }
+    if ($LASTEXITCODE -eq 0) { return [pscustomobject]@{ Bad = $false; Note = '깨끗' } }
+    return $null
 }
 
-# VirusTotal 해시 조회 (파일은 올리지 않고 SHA256 값만 보냄, 결과는 7일 동안 저장해 재조회 줄임)
-function Invoke-VirusTotalLookup {
-    $key = $script:Config.VirusTotalApiKey
-    if (-not $key) { return }
-    $cands = @($script:Findings | Where-Object { $_.Fix -eq 'Quarantine' -and $_.Target -and (Test-Path -LiteralPath $_.Target -PathType Leaf) })
-    if (-not $cands.Count) { return }
-    $cacheFile = Join-Path $Root 'vt_cache.json'
-    $cache = @{}
-    if (Test-Path $cacheFile) { try { foreach ($pr in (Get-Content $cacheFile -Raw -Encoding UTF8 | ConvertFrom-Json).PSObject.Properties) { $cache[$pr.Name] = $pr.Value } } catch {} }
-    $limit = [int]$script:Config.VirusTotalMaxPerScan
-    Say ("  · VirusTotal 해시 조회 (의심 파일 {0}개, 파일은 올리지 않음)" -f $cands.Count)
-    $asked = 0; $last = [datetime]::MinValue
-    foreach ($f in $cands) {
-        $h = $null
-        if ($f.Data -and $f.Data.Hash) { $h = $f.Data.Hash } else { $h = Get-Sha256 $f.Target }
-        if (-not $h) { continue }
-        $r = $cache[$h]
-        if (-not $r -or ([datetime]$r.date) -lt (Get-Date).AddDays(-7)) {
-            if ($asked -ge $limit) { continue }
-            $wait = 15.5 - ((Get-Date) - $last).TotalSeconds   # 무료 키: 1분에 4번
-            if ($wait -gt 0) { Start-Sleep -Milliseconds ([int]($wait * 1000)) }
-            $last = Get-Date; $asked++
-            try {
-                $res = Invoke-RestMethod -Uri "https://www.virustotal.com/api/v3/files/$h" -Headers @{ 'x-apikey' = $key } -TimeoutSec 20 -UserAgent "ZeroGuard/$ZG_Version"
-                $a = $res.data.attributes
-                $r = [pscustomobject]@{ date = (Get-Date).ToString('s'); known = $true; mal = [int]$a.last_analysis_stats.malicious; total = [int]($a.last_analysis_stats.malicious + $a.last_analysis_stats.undetected + $a.last_analysis_stats.harmless + $a.last_analysis_stats.suspicious); label = [string]$a.popular_threat_classification.suggested_threat_label }
-            }
-            catch {
-                $code = 0; if ($_.Exception.Response) { $code = [int]$_.Exception.Response.StatusCode }
-                if ($code -eq 404) { $r = [pscustomobject]@{ date = (Get-Date).ToString('s'); known = $false; mal = 0; total = 0; label = '' } }
-                elseif ($code -eq 429) { Say '    VirusTotal 하루 조회 한도를 넘어 나머지는 다음 검사 때 조회합니다.' DarkYellow; break }
-                elseif ($code -eq 401) { Say '    VirusTotal 키가 올바르지 않습니다. 메뉴 7번에서 다시 등록하세요.' DarkYellow; break }
-                else { continue }
-            }
-            $cache[$h] = $r
-        }
-        if (-not $r.known) { $f.Detail += "`n[VirusTotal] 처음 보는 파일 (등록된 적 없음)"; continue }
-        $f.Detail += "`n[VirusTotal] 백신 $($r.total)개 중 $($r.mal)개가 악성 판정" + $(if ($r.label) { " ($($r.label))" } else { '' })
-        if ($r.mal -ge 5) { $f.Severity = '높음' }
-        elseif ($r.mal -ge 2 -and $f.Severity -eq '낮음') { $f.Severity = '중간' }
-    }
-    try { $cache | ConvertTo-Json -Depth 3 | Set-Content $cacheFile -Encoding UTF8 } catch {}
-}
-
-function Set-VirusTotalKey {
-    Say "`n  VirusTotal 무료 API 키 등록 (개인/비상업 용도)" Cyan
-    Say '  1) https://www.virustotal.com 에 가입 → 오른쪽 위 프로필 → API key 에서 키 복사'
-    Say '  2) 아래에 붙여 넣고 Enter (화면에 안 보이는 게 정상, 그냥 Enter = 키 삭제)'
-    $sec = Read-Host -AsSecureString '  API 키'
-    $key = [Runtime.InteropServices.Marshal]::PtrToStringAuto([Runtime.InteropServices.Marshal]::SecureStringToBSTR($sec)).Trim()
-    if ($key -and $key -notmatch '^[0-9a-f]{64}$') { Say '  키 형식이 맞지 않습니다 (64자리 영문/숫자).' Red; return }
-    $c = Get-Content $ConfigPath -Raw -Encoding UTF8 | ConvertFrom-Json
-    $c | Add-Member -NotePropertyName VirusTotalApiKey -NotePropertyValue $key -Force
-    $c | ConvertTo-Json | Set-Content $ConfigPath -Encoding UTF8
-    $script:Config = Get-Config
-    if (-not $key) { Say '  VirusTotal 키를 지웠습니다.' Green; return }
+function Test-EngineMalwareBazaar([string]$sha256) {
+    if (-not $script:Config.MalwareBazaarAuthKey) { return $null }
     try {
-        Invoke-RestMethod -Uri 'https://www.virustotal.com/api/v3/files/275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f' -Headers @{ 'x-apikey' = $key } -TimeoutSec 20 | Out-Null
-        Say '  ✔ 등록 완료! 이제 검사 때 의심 파일을 VirusTotal 로 확인합니다.' Green
+        $r = Invoke-RestMethod -Method Post -Uri 'https://mb-api.abuse.ch/api/v1/' -Headers @{ 'Auth-Key' = $script:Config.MalwareBazaarAuthKey } -Body @{ query = 'get_info'; hash = $sha256 } -TimeoutSec 15
+        if ($r.query_status -eq 'ok') { return [pscustomobject]@{ Bad = $true; Note = [string]$r.data[0].signature } }
+        return [pscustomobject]@{ Bad = $false; Note = '없음' }
     }
-    catch { $code = 0; if ($_.Exception.Response) { $code = [int]$_.Exception.Response.StatusCode }; if ($code -eq 401) { Say '  ✘ 키가 올바르지 않습니다.' Red } else { Say "  키는 저장했지만 확인 조회가 실패했습니다 (HTTP $code). 인터넷 연결을 확인하세요." DarkYellow } }
+    catch { return $null }
+}
+
+# Team Cymru 악성 해시 등록부: DNS 로 SHA1 조회, 응답 = "마지막 확인 시각 탐지율(%)"
+function Test-EngineCymru([string]$sha1) {
+    try {
+        $r = Resolve-DnsName -Name "$($sha1.ToLower()).hash.cymru.com" -Type TXT -DnsOnly -QuickTimeout -ErrorAction Stop
+        $txt = ($r | Where-Object { $_.Strings } | Select-Object -First 1).Strings -join ' '
+        if ($txt -match '^\d+\s+(\d+|NO_DATA)') {
+            $pct = $matches[1]
+            if ($pct -eq 'NO_DATA') { return [pscustomobject]@{ Bad = $true; Note = '악성 등록됨' } }
+            return [pscustomobject]@{ Bad = ([int]$pct -ge 10); Note = "백신 $pct% 탐지" }
+        }
+        return [pscustomobject]@{ Bad = $false; Note = '없음' }
+    }
+    catch {
+        if ($_.Exception.Message -match 'not exist|DNS name does not exist|9003') { return [pscustomobject]@{ Bad = $false; Note = '없음' } }
+        return $null
+    }
+}
+
+# CIRCL hashlookup: 알려진 정상 파일 DB (NSRL 등). 정상으로 확인되면 오탐 줄이는 데 씀
+function Test-EngineCircl([string]$sha256) {
+    try {
+        $r = Invoke-RestMethod -Uri "https://hashlookup.circl.lu/lookup/sha256/$sha256" -TimeoutSec 15 -UserAgent "ZeroGuard/$ZG_Version"
+        if ($r.KnownMalicious) { return [pscustomobject]@{ Bad = $true; Good = $false; Note = "악성 목록: $($r.KnownMalicious)" } }
+        return [pscustomobject]@{ Bad = $false; Good = $true; Note = '정상 파일로 등록됨' }
+    }
+    catch {
+        $code = 0; if ($_.Exception.Response) { $code = [int]$_.Exception.Response.StatusCode }
+        if ($code -eq 404) { return [pscustomobject]@{ Bad = $false; Good = $false; Note = '없음' } }
+        return $null
+    }
+}
+
+function Invoke-MultiEngine {
+    $cands = @($script:Findings | Where-Object { $_.Fix -eq 'Quarantine' -and $_.Target -and (Test-Path -LiteralPath $_.Target -PathType Leaf) } | Select-Object -First ([int]$script:Config.MultiEngineMax))
+    if (-not $cands.Count) { return }
+    Say ("  · 다중 엔진 판정 (의심 파일 {0}개 × 엔진 6개, 파일은 올리지 않음)" -f $cands.Count)
+    foreach ($f in $cands) {
+        $path = $f.Target
+        $sha256 = if ($f.Data -and $f.Data.Hash) { $f.Data.Hash } else { Get-Sha256 $path }
+        if (-not $sha256) { continue }
+        $sha1 = (Get-FileHash -LiteralPath $path -Algorithm SHA1).Hash
+        $res = [ordered]@{}
+        $res['Defender'] = Test-EngineDefender $path
+        $res['MalwareBazaar'] = Test-EngineMalwareBazaar $sha256
+        $tf = Get-BadHashName $sha256
+        $res['ThreatFox'] = [pscustomobject]@{ Bad = [bool]$tf; Note = $(if ($tf) { $tf } else { '없음' }) }
+        $res['Team Cymru'] = if ($sha1) { Test-EngineCymru $sha1 } else { $null }
+        $circl = Test-EngineCircl $sha256
+        $res['CIRCL'] = $circl
+        $heur = $f.Severity -in '높음', '중간'
+        $res['수법 검사'] = [pscustomobject]@{ Bad = $heur; Note = $(if ($heur) { $f.Title } else { '약한 의심' }) }
+
+        $used = @($res.Values | Where-Object { $_ }).Count
+        $bad = @($res.Values | Where-Object { $_ -and $_.Bad }).Count
+        $line = ($res.Keys | ForEach-Object { $v = $res[$_]; if (-not $v) { "${_}: 사용 안 함 –" } elseif ($v.Bad) { "${_}: $($v.Note) ✘" } else { "${_}: $($v.Note) ✔" } }) -join '  |  '
+        $f.Detail += "`n[다중 엔진] ${used}개 중 ${bad}개 악성 판정`n   $line"
+        $f.Data = @{ Hash = $sha256 }
+        $old = $f.Severity
+        if ($bad -ge 2) { $f.Severity = '높음' }
+        elseif ($bad -eq 1 -and -not $heur) { $f.Severity = '중간' }
+        elseif ($bad -eq 1 -and $heur -and $circl -and $circl.Good) { $f.Severity = '낮음' }   # 수법 검사만 의심했는데 알려진 정상 파일
+        elseif ($bad -eq 0 -and $circl -and $circl.Good) { $f.Detail += "`n   → 알려진 정상 파일입니다." }
+        if ($f.Severity -ne $old) { Say ("    {0}: {1} → {2} (엔진 {3}/{4})" -f (Split-Path $path -Leaf), $old, $f.Severity, $bad, $used) $(if ($f.Severity -eq '높음') { 'Red' } else { 'Yellow' }) }
+    }
 }
 # ───────────────────────── 격리 / 치료 / 복구 ─────────────────────────
 function New-QEntry($type, $original, $restore) {
@@ -1284,7 +1291,7 @@ function Invoke-Scan([bool]$deep) {
     # 검사 항목 하나가 오류 나도 나머지는 계속 (자동 보호가 멈추면 안 됨)
     $steps = @(
         { Scan-Signatures }, { Scan-NetworkIOC }, { Scan-Startup }, { Scan-Steam $deep }, { Scan-Network }, { Scan-Browser },
-        { Scan-Files $deep }, { Scan-DefenderHealth }, { if (-not $NoDefender) { Invoke-Defender $deep } }, { Invoke-OnlineLookup }, { Invoke-VirusTotalLookup }
+        { Scan-Files $deep }, { Scan-DefenderHealth }, { if (-not $NoDefender) { Invoke-Defender $deep } }, { Invoke-MultiEngine }
     )
     foreach ($step in $steps) {
         try { & $step }
@@ -1622,8 +1629,6 @@ while ($true) {
     Say '  4. 탐지 규칙 + 백신 엔진 업데이트'
     Say '  5. 자동 보호 켜기/끄기 (자동 업데이트 + 검사 + 치료)'
     Say '  6. 예외 목록 보기 / 빼기'
-    $vtState = if ($script:Config.VirusTotalApiKey) { '등록됨' } else { '꺼짐' }
-    Say "  7. VirusTotal 키 등록 (현재: $vtState)"
     Say '  0. 종료'
     if ($first) { $first = $false; $c = '2'; Say "`n  정밀 검사를 자동으로 시작합니다..." Cyan }
     else { $c = Read-Host "`n  선택" }
@@ -1638,7 +1643,6 @@ while ($true) {
         }
         '5' { Set-Schedule; Read-Host "`n  Enter" | Out-Null }
         '6' { Show-Whitelist; Read-Host "`n  Enter" | Out-Null }
-        '7' { Set-VirusTotalKey; Read-Host "`n  Enter" | Out-Null }
         '0' { return }
     }
 }

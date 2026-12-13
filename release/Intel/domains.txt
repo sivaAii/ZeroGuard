@@ -1,4 +1,5 @@
 0512proklyod.rest	WARDENStealer	2026-12-13
+0ir29vc3.juaraasiamacau.com	ClearFake	2026-12-13
 0kv1strf.linkbandarjudi.com	ClearFake	2026-12-13
 0r1psnac.energetische-healing.nl	ClearFake	2026-12-13
 1.btccry.com	Unknown malware	2026-12-13
@@ -2018,6 +2019,7 @@ wv.barus777.org	Vidar	2026-12-13
 wvocmrhq.hopemillsumc.org	ClearFake	2026-12-13
 wwentc.com	Satacom	2026-12-13
 wwodaghjhg.com	Unknown Webinject	2026-12-13
+wwras798.killsect.co.uk	ClearFake	2026-12-13
 www.801creative.red-mediagroup.com	StrelaStealer	2026-12-13
 www.adrianjonphotography.com	IClickFix	2026-12-13
 www.agmail2.com	StrelaStealer	2026-12-13
