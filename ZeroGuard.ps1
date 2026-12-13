@@ -793,6 +793,24 @@ function Stop-ProcessesUsing([string]$path) {
     ForEach-Object { Stop-Process -Id $_.ProcessId -Force }
 }
 
+# 파일을 붙잡고 있는 프로세스 (실행 파일이거나 DLL 로 불러온 경우)
+function Get-LockingProcesses([string]$path) {
+    foreach ($pr in (Get-Process)) {
+        try { if (@($pr.Modules | Where-Object { $_.FileName -eq $path }).Count) { $pr } } catch {}
+    }
+}
+
+# 재부팅할 때 지우도록 예약 (Windows 기본 기능)
+function Register-DeleteOnReboot([string]$path) {
+    if (-not ('ZG.NativeFile' -as [type])) {
+        Add-Type -Namespace ZG -Name NativeFile -MemberDefinition '[DllImport("kernel32.dll", SetLastError=true, CharSet=CharSet.Unicode)] public static extern bool MoveFileEx(string a, string b, int f);'
+    }
+    return [ZG.NativeFile]::MoveFileEx($path, $null, 4)   # MOVEFILE_DELAY_UNTIL_REBOOT
+}
+
+$script:NeedReboot = $false
+$CriticalProcs = 'System', 'Idle', 'smss', 'csrss', 'wininit', 'winlogon', 'services', 'lsass', 'svchost', 'dwm', 'fontdrvhost', 'MsMpEng', 'Registry'
+
 function Move-ToQuarantine([string]$path) {
     if (-not (Test-Path -LiteralPath $path)) { return $true }
     Stop-ProcessesUsing $path
@@ -805,10 +823,33 @@ function Move-ToQuarantine([string]$path) {
     if (Test-Path -LiteralPath $path -PathType Leaf) { $hash = Get-Sha256 $path }
     $dir = New-QEntry 'file' $path @{ Hash = $hash }
     $dest = Join-Path $dir 'payload'
-    try { Move-Item -LiteralPath $path -Destination $dest -Force -ErrorAction Stop }
-    catch {
-        try { Copy-Item -LiteralPath $path -Destination $dest -Recurse -Force -ErrorAction Stop; Remove-Item -LiteralPath $path -Recurse -Force -ErrorAction Stop }
-        catch { Remove-Item $dir -Recurse -Force; return $false }
+    # 이 파일을 불러와 쓰는 프로그램 (DLL 주입 등) -> 그 프로그램만 끔 (Windows 핵심 프로그램은 제외)
+    $lockers = @()
+    if (Test-Path -LiteralPath $path -PathType Leaf) { $lockers = @(Get-LockingProcesses $path | Where-Object { $CriticalProcs -notcontains $_.ProcessName }) }
+    $restartExplorer = $false
+    foreach ($pr in $lockers) {
+        if ($pr.ProcessName -eq 'explorer') { $restartExplorer = $true }
+        Write-Log "악성 파일을 쓰던 프로그램 종료: $($pr.ProcessName) (PID $($pr.Id))"
+        Stop-Process -Id $pr.Id -Force
+    }
+    if ($lockers.Count) { Start-Sleep -Milliseconds 1200 }
+    $moved = $false
+    try { Move-Item -LiteralPath $path -Destination $dest -Force -ErrorAction Stop; $moved = $true } catch {}
+    if ($restartExplorer -and -not (Get-Process explorer)) {
+        Start-Process explorer.exe   # 바탕화면/작업 표시줄 바로 되살림
+        Write-Log '탐색기(explorer) 다시 켬'
+    }
+    if (-not $moved) {
+        try { Copy-Item -LiteralPath $path -Destination $dest -Recurse -Force -ErrorAction Stop } catch { Remove-Item $dir -Recurse -Force; return $false }
+        try { Remove-Item -LiteralPath $path -Recurse -Force -ErrorAction Stop }
+        catch {
+            # 그래도 안 지워지면 재부팅할 때 지우도록 예약
+            if ((Test-Path -LiteralPath $path -PathType Leaf) -and (Register-DeleteOnReboot $path)) {
+                $script:NeedReboot = $true
+                Write-Log "재부팅 시 삭제 예약: $path"
+            }
+            else { Remove-Item $dir -Recurse -Force; return $false }
+        }
     }
     # 실행 못 하게 확장자 변경
     Get-ChildItem $dest -Recurse -File -Force | Where-Object { $_.Extension -match '\.(exe|dll|scr|bat|cmd|ps1|vbs|js|com)$' } |
@@ -1140,6 +1181,7 @@ function Invoke-Scan([bool]$deep) {
         Say "  탐지 기록: $histFile" White
     }
     elseif ($Mode -ne 'auto') { Say "`n  ✔ 악성코드가 발견되지 않았습니다." Green }
+    if ($script:NeedReboot) { Say '  ※ 일부 악성 파일은 사용 중이라 재부팅할 때 지워지도록 예약했습니다. 컴퓨터를 다시 시작해 주세요.' Yellow; if ($Mode -eq 'auto') { Show-Toast 'ZeroGuard' '악성 파일을 완전히 지우려면 컴퓨터를 다시 시작해 주세요.' } }
     $fixedCount = @($list | Where-Object { $_.Status -in '자동 치료', '치료함', 'Defender가 치료함' }).Count
     $leftHigh = @($list | Where-Object { $_.Severity -eq '높음' -and $_.Status -notin '자동 치료', '치료함', 'Defender가 치료함', '예외 등록' }).Count
     if ($Mode -eq 'auto') {
