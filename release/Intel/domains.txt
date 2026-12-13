@@ -19,7 +19,7 @@
 2cliksads.rf.gd	ClearFake	2026-12-13
 2e08aa07.iqcentre.org	ClearFake	2026-12-13
 2fjw5xr3.divaboutiquesulmona.com	ClearFake	2026-12-13
-2glossy.com	Unknown malware	2026-12-13
+2glossy.com	Unknown Stealer	2026-12-13
 2nvd8flz9v.localto.net	XWorm	2026-12-13
 2xf5lfe6.interiorglaze.co.uk	ClearFake	2026-12-13
 2xx2.org	Unknown Loader	2026-12-13
@@ -371,7 +371,7 @@ cf-web-restapi.cfd	Amadey	2026-12-13
 cfwww.cfd	Unknown RAT	2026-12-13
 cgr.cloflare-codes.beer	IClickFix	2026-12-13
 cgra27jd.hookuplens.org	ClearFake	2026-12-13
-challan.mparivahan.cfd	Unknown malware	2026-12-13
+challan.mparivahan.cfd	URLhaus: malware_download	2026-12-13
 challenged-lens-premium-week.trycloudflare.com	GammaLoad	2026-12-13
 champions-like-departure-tolerance.trycloudflare.com	GammaLoad	2026-12-13
 chan-blair-republicans-mine.trycloudflare.com	GammaLoad	2026-12-13
@@ -1461,6 +1461,7 @@ ptpn70j9.lordnking.com	ClearFake	2026-12-13
 ptsinergimitragaransindo.com	StrelaStealer	2026-12-13
 pub-4157d6b33f1a4d178fa891dfa12fa79b.r2.dev	Unknown malware	2026-12-13
 pub-9156483da38d45109355f96a7ae12cc1.r2.dev	Unknown RAT	2026-12-13
+pub-d619ce1f64de492eb1dbbcef3356b789.r2.dev	URLhaus: malware_download	2026-12-13
 publica.w3i.app	StrelaStealer	2026-12-13
 pub-shot-metric-type.trycloudflare.com	GammaLoad	2026-12-13
 punktbudowy.pl	ClearFake	2026-12-13
@@ -2072,7 +2073,7 @@ www.jensallthat.kguerguis.com	StrelaStealer	2026-12-13
 www.kiyumi.org	ClearFake	2026-12-13
 www.konstantin-goerlich.de	StrelaStealer	2026-12-13
 www.koupparisbottling.com	StrelaStealer	2026-12-13
-www.krungsriv1.com	Unknown malware	2026-12-13
+www.krungsriv1.com	URLhaus: malware_download	2026-12-13
 www.landofbunnies.com	StrelaStealer	2026-12-13
 www.learn.zilesenine.ro	StrelaStealer	2026-12-13
 www.leberousse.ch	ClearFake	2026-12-13

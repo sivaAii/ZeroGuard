@@ -169,7 +169,7 @@ function Update-ThreatIntel([bool]$force) {
     catch { Write-IntelError 'ThreatFox' $_ $key }
     try {
         # URLhaus: 최근 악성코드 유포 주소
-        $r = Invoke-RestMethod -Method Post -Uri $script:Config.URLhausApi -Headers $hdr -UserAgent $ua -TimeoutSec 120
+        $r = Invoke-RestMethod -Method Get -Uri $script:Config.URLhausApi -Headers $hdr -UserAgent $ua -TimeoutSec 120
         if ($r.query_status -ne 'ok') { throw "응답 상태: $($r.query_status)" }
         foreach ($u in $r.urls) {
             try {
