@@ -1046,7 +1046,6 @@ function Invoke-Scan([bool]$deep) {
     if (-not (Test-Admin)) { Say '  ※ 관리자 권한이 아니어서 일부 항목(서비스, Defender 예외 등)을 못 볼 수 있습니다.' DarkYellow }
     if ($script:Config.AutoUpdateRules) { Update-Rules $false }
     if ($script:Config.AbuseChAuthKey) { Update-ThreatIntel $false | Out-Null }
-    else { Say '  ※ abuse.ch 인증키가 없어 최신 위협 정보(ThreatFox/URLhaus) 대조는 건너뜁니다. (README 참고)' DarkYellow }
     Import-ThreatIntel
     $script:Whitelist = Get-Whitelist
 
@@ -1266,7 +1265,7 @@ function Invoke-AutoProtect {
         $script:Rules = Get-Rules
         if ($script:Config.RulesUrl) { Update-Rules $false }
         $script:Auto = $true
-        Invoke-Scan $false
+        Invoke-Scan $true   # 자동 보호는 항상 정밀 검사
     }
     finally {
         $mtx.ReleaseMutex()
@@ -1351,6 +1350,7 @@ switch ($Mode) {
     'restore' { Show-Quarantine; return }
 }
 
+$first = $true   # 처음 열면 정밀 검사부터 자동 시작
 while ($true) {
     Clear-Host
     $st = Get-MpComputerStatus
@@ -1359,8 +1359,7 @@ while ($true) {
     Say "╚══════════════════════════════════════╝" Cyan
     Say ("  탐지 규칙 {0}   Defender 정의 {1}" -f $script:Rules.version, $st.AntivirusSignatureVersion) DarkGray
     $stamp = Join-Path $IntelDir 'updated.txt'
-    if ($script:Config.AbuseChAuthKey -and (Test-Path $stamp)) { Say ("  위협 정보(abuse.ch) 업데이트: {0}" -f ([datetime]::Parse((Get-Content $stamp -TotalCount 1))).ToString('yyyy-MM-dd HH:mm')) DarkGray }
-    elseif (-not $script:Config.AbuseChAuthKey) { Say '  위협 정보(abuse.ch): 인증키 없음 - config.json 에 AbuseChAuthKey 를 넣으면 켜집니다' DarkYellow }
+    if (Test-Path $stamp) { Say ("  위협 정보 업데이트: {0}" -f ([datetime]::Parse((Get-Content $stamp -TotalCount 1))).ToString('yyyy-MM-dd HH:mm')) DarkGray }
     if (-not (Test-Admin)) { Say '  ※ 관리자 권한 아님 - ZeroGuard.bat 으로 실행하는 걸 권장' DarkYellow }
     Say ''
     Say '  1. 빠른 검사   (약 3~10분)'
@@ -1370,14 +1369,15 @@ while ($true) {
     Say '  5. 자동 보호 켜기/끄기 (자동 업데이트 + 검사 + 치료)'
     Say '  6. 예외 목록 보기 / 빼기'
     Say '  0. 종료'
-    $c = Read-Host "`n  선택"
+    if ($first) { $first = $false; $c = '2'; Say "`n  정밀 검사를 자동으로 시작합니다..." Cyan }
+    else { $c = Read-Host "`n  선택" }
     switch ($c) {
         '1' { Invoke-Scan $false; Read-Host "`n  Enter를 누르면 메뉴로" | Out-Null }
         '2' { Invoke-Scan $true; Read-Host "`n  Enter를 누르면 메뉴로" | Out-Null }
         '3' { Show-Quarantine; Read-Host "`n  Enter를 누르면 메뉴로" | Out-Null }
         '4' {
             Update-Rules $true
-            if ($script:Config.AbuseChAuthKey) { Update-ThreatIntel $true | Out-Null } else { Say '  abuse.ch 인증키가 없어 위협 정보는 건너뜁니다.' DarkYellow }
+            if ($script:Config.AbuseChAuthKey) { Update-ThreatIntel $true | Out-Null } else { Update-Self | Out-Null }
             Update-MpSignature; Say '  Defender 엔진 업데이트 완료' Green; Read-Host "`n  Enter" | Out-Null
         }
         '5' { Set-Schedule; Read-Host "`n  Enter" | Out-Null }
