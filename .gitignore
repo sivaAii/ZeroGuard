@@ -11,3 +11,4 @@ Reports/
 *서명비밀키*
 *signing_key*
 *.private.xml
+vt_cache.json
