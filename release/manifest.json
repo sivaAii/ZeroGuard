@@ -1,6 +1,6 @@
 {
-    "version":  "1.0.0 / 규칙 2026.12.14.1",
-    "published":  "2026-12-13T15:49:04.9453019Z",
+    "version":  "1.0.0 / 규칙 2026.12.14.2",
+    "published":  "2026-12-13T16:06:39.6193606Z",
     "files":  [
                   {
                       "path":  "LICENSE",
@@ -12,7 +12,7 @@
                   },
                   {
                       "path":  "rules.json",
-                      "sha256":  "963EEACA69D47B0378B20236B26D60712759D7F8FF3B98A197AF7114DC545329"
+                      "sha256":  "CE7E264A5D08319B418E1268B971B3E5A02A20F95AF32B9C29FAF565DC5A21F9"
                   },
                   {
                       "path":  "ZeroGuard.bat",
@@ -20,15 +20,15 @@
                   },
                   {
                       "path":  "ZeroGuard.ps1",
-                      "sha256":  "625DDF596C6ECF3082F960BBFEEF9C537F5DC391E1B1EE72EC8E9EDD8DDA77C4"
+                      "sha256":  "E7FD7E98BABD22297FF20FDBD7B322ED6D261BE7F596E298EE2BB766635C2837"
                   },
                   {
                       "path":  "Intel/domains.txt",
-                      "sha256":  "86871F0EE3DC6A14100B65160D54C085966871A46EB499D625A55D1C1BF400A9"
+                      "sha256":  "ED3C594503C92363DA849B4F2056BC89A10ECC5C133FF1B9ADD495480ACCC536"
                   },
                   {
                       "path":  "Intel/ips.txt",
-                      "sha256":  "9B7D96CA4C043617147444896866A6D68878FEF5963A1BEC44573EC1F59CF7AE"
+                      "sha256":  "8470ADDE597ADB2F77D9AB464FBCC30A9F902B2EDAB4002D7BDF8CDCE75A223A"
                   },
                   {
                       "path":  "Intel/sha256.txt",
@@ -36,7 +36,7 @@
                   },
                   {
                       "path":  "Intel/updated.txt",
-                      "sha256":  "78AE60DB4A2B88A55E931AB0F20C53841DFE299CC7AD6FC6C0E1D63FFC1B1B9B"
+                      "sha256":  "0D3B163552B4A59C95C8D67CA29BC9BEEA3531BCD496E446DA9FE4143DBF9184"
                   }
               ]
 }
