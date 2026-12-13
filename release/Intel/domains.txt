@@ -20,7 +20,7 @@
 2cliksads.rf.gd	ClearFake	2026-12-13
 2e08aa07.iqcentre.org	ClearFake	2026-12-13
 2fjw5xr3.divaboutiquesulmona.com	ClearFake	2026-12-13
-2glossy.com	Unknown malware	2026-12-13
+2glossy.com	Unknown Stealer	2026-12-13
 2nvd8flz9v.localto.net	XWorm	2026-12-13
 2xf5lfe6.interiorglaze.co.uk	ClearFake	2026-12-13
 2xx2.org	Unknown Loader	2026-12-13
@@ -303,6 +303,7 @@ bsu.barudak288.com	Vidar	2026-12-13
 bugdebug.onl	Remus	2026-12-13
 buggergame.onl	Unknown malware	2026-12-13
 bunny-robert-angel-entries.trycloudflare.com	GammaLoad	2026-12-13
+bvq2dvhu.lilly-grote.de	ClearFake	2026-12-13
 bvy4i2ek.e-vybory.org	ClearFake	2026-12-13
 bygderadetumea.se	Unknown Stealer	2026-12-13
 c.indianboatparty.st	Mirai	2026-12-13
@@ -2196,6 +2197,7 @@ zaydacortez.com	StrelaStealer	2026-12-13
 zc.bbq4dd.org	Vidar	2026-12-13
 zdazs.com	Unknown Webinject	2026-12-13
 ze.belati188.org	Vidar	2026-12-13
+zergoboing.website	WARDENStealer	2026-12-13
 zetaiavia.website	WARDENStealer	2026-12-13
 zexvornaliqta.website	WARDENStealer	2026-12-13
 zf.benkel69.com	Vidar	2026-12-13

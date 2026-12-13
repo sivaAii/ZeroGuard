@@ -8,7 +8,7 @@
   - 지우지 않고 격리 -> 언제든 복구 가능
 #>
 param(
-    [ValidateSet('menu', 'quick', 'full', 'update', 'restore', 'lib', 'auto', 'install', 'uninstall')]
+    [ValidateSet('menu', 'quick', 'full', 'update', 'restore', 'lib', 'auto', 'watch', 'install', 'uninstall')]
     [string]$Mode = 'menu',
     [switch]$Auto,          # 높음 등급은 묻지 않고 격리
     [switch]$ReportOnly,    # 검사만 하고 치료 안 함 (예약 검사용)
@@ -886,6 +886,64 @@ function Invoke-Defender([bool]$deep) {
     }
 }
 
+# ───────────────────────── 메모리 / 파일 없는 악성코드 ─────────────────────────
+# WMI 이벤트 구독: 파일 없이 PC 를 켤 때마다 명령을 실행하는 대표적인 숨는 수법
+function Scan-WmiPersistence {
+    Say '  · 숨은 자동 실행 (WMI 이벤트 구독)'
+    $ns = 'root\subscription'
+    foreach ($cls in 'CommandLineEventConsumer', 'ActiveScriptEventConsumer') {
+        foreach ($c in @(Get-CimInstance -Namespace $ns -ClassName $cls)) {
+            $cmd = if ($cls -eq 'CommandLineEventConsumer') { "$($c.ExecutablePath) $($c.CommandLineTemplate)".Trim() } else { "[$($c.ScriptingEngine)] " + ([string]$c.ScriptText + [string]$c.ScriptFileName).Substring(0, [Math]::Min(300, ([string]$c.ScriptText + [string]$c.ScriptFileName).Length)) }
+            Add-Finding '높음' '숨은 자동 실행' "WMI 로 숨겨 둔 자동 실행: $($c.Name)" "종류: $cls`n실행 내용: $cmd`n파일 없이 숨어 PC 를 켤 때마다 실행되는 악성코드 수법입니다." "wmi:$cls`:$($c.Name)" 'RemoveWmi' @{ Class = $cls; Name = $c.Name; Command = $cmd }
+        }
+    }
+}
+
+# 다운로드 + 실행 을 한 줄로 하는 스크립트 (파일 없는 악성코드의 전형)
+function Test-MaliciousCommandLine([string]$cl) {
+    if (-not $cl) { return $null }
+    $txt = $cl
+    if ($cl -match '-[Ee][Nn][Cc]\w*\s+([A-Za-z0-9+/=]{20,})') { try { $txt += ' ' + [Text.Encoding]::Unicode.GetString([Convert]::FromBase64String($matches[1])) } catch {} }
+    $dl = $txt -match '(?i)DownloadString|DownloadData|DownloadFile|Net\.WebClient|Invoke-WebRequest|\biwr\b|Invoke-RestMethod|\birm\b|Start-BitsTransfer|bitsadmin|certutil.*-urlcache|https?://'
+    $ex = $txt -match '(?i)\bIEX\b|Invoke-Expression|Reflection\.Assembly\]::Load|\.Invoke\(|FromBase64String|-[Ee][Nn][Cc]|mshta|regsvr32.*/i:http|rundll32.*javascript'
+    if ($dl -and $ex) { return '인터넷에서 코드를 받아 바로 실행' }
+    if ($txt -match '(?i)AmsiUtils|amsiInitFailed|Set-MpPreference\s+-Disable|Add-MpPreference\s+-Exclusion') { return '백신(Defender/AMSI) 무력화 시도' }
+    return $null
+}
+
+function Scan-Processes {
+    Say '  · 실행 중인 프로그램 (메모리)'
+    $me = $PID
+    foreach ($pr in @(Get-CimInstance Win32_Process)) {
+        if ($pr.ProcessId -eq $me -or $pr.ParentProcessId -eq $me) { continue }
+        $cl = [string]$pr.CommandLine
+        if ($cl -match 'ZeroGuard\.ps1') { continue }
+        $name = $pr.Name
+        # 1) 스크립트 엔진이 다운로드+실행 명령으로 돌고 있음
+        if ($name -match '^(powershell|pwsh|cmd|wscript|cscript|mshta|rundll32|regsvr32)\.exe$') {
+            $why = Test-MaliciousCommandLine $cl
+            if ($why) {
+                $short = $cl.Substring(0, [Math]::Min(300, $cl.Length))
+                Add-Finding '높음' '실행 중' "위험한 명령 실행 중: $name (PID $($pr.ProcessId))" "$why`n명령: $short" "proc:$($pr.ProcessId)" 'StopProcess' @{ Pid = $pr.ProcessId; Name = $name; Cmd = $short }
+            }
+            continue
+        }
+        $exe = [string]$pr.ExecutablePath
+        if (-not $exe) { continue }
+        # 2) 실행 파일이 지워진 채로 메모리에서만 돌고 있음
+        if (-not (Test-Path -LiteralPath $exe)) {
+            Add-Finding '중간' '실행 중' "파일이 지워진 채 실행 중: $name (PID $($pr.ProcessId))" "$exe`n흔적을 지우고 메모리에서만 도는 악성코드일 수 있습니다." "proc:$($pr.ProcessId)" 'StopProcess' @{ Pid = $pr.ProcessId; Name = $name; Cmd = $exe }
+            continue
+        }
+        # 3) 사용자 폴더(AppData/Temp/다운로드)에서 서명 없이 실행 중 -> 다중 엔진 판정 대상
+        if ((Test-UserWritable $exe) -and -not (Test-Trusted $exe)) {
+            $sig = Get-Sig $exe
+            if (-not $sig.Valid -and $exe -match '(?i)\\(AppData|Temp|Downloads|ProgramData|Public)\\') {
+                Add-Finding '낮음' '실행 중' "서명 없는 프로그램 실행 중: $name" "$exe`n사용자 폴더에서 실행 중인 서명 없는 프로그램입니다." $exe 'Quarantine' $null
+            }
+        }
+    }
+}
 # ───────────────────────── 다중 엔진 판정 (VirusTotal 방식) ─────────────────────────
 # 의심 파일 하나를 여러 엔진이 각자 판정하고, 악성이라고 한 엔진 수로 등급을 정함
 # 파일은 어디에도 올리지 않음: Defender 는 PC 안에서 검사, 나머지는 해시값만 조회
@@ -1062,7 +1120,28 @@ function Invoke-Fix($f) {
     $script:CurrentTarget = $f.Target
     switch ($f.Fix) {
         'Quarantine' { return (Move-ToQuarantine $f.Target) }
-        'EnableRTP' {
+        'StopProcess' {
+            $pr = Get-CimInstance Win32_Process -Filter "ProcessId=$($d.Pid)"
+            if (-not $pr) { return $true }
+            New-QEntry 'process' "$($d.Name) (PID $($d.Pid))" @{ Cmd = $d.Cmd } | Out-Null
+            Stop-Process -Id $d.Pid -Force
+            Write-Log "위험한 프로세스 종료: $($d.Name) PID $($d.Pid) / $($d.Cmd)"
+            return (-not (Get-Process -Id $d.Pid))
+        }
+        'RemoveWmi' {
+            $ns = 'root\subscription'
+            $c = Get-CimInstance -Namespace $ns -ClassName $d.Class -Filter "Name='$($d.Name -replace "'", "''")'"
+            if (-not $c) { return $true }
+            New-QEntry 'wmi' "WMI $($d.Class): $($d.Name)" @{ Class = $d.Class; Name = $d.Name; Command = $d.Command } | Out-Null
+            foreach ($b in @(Get-CimInstance -Namespace $ns -ClassName __FilterToConsumerBinding | Where-Object { [string]$_.Consumer -match [regex]::Escape($d.Name) })) {
+                $fname = ([string]$b.Filter -replace '.*Name\s*=\s*"([^"]+)".*', '$1')
+                Remove-CimInstance -InputObject $b
+                Get-CimInstance -Namespace $ns -ClassName __EventFilter | Where-Object { $_.Name -eq $fname } | Remove-CimInstance
+            }
+            Remove-CimInstance -InputObject $c
+            Write-Log "WMI 숨은 자동 실행 제거: $($d.Class) $($d.Name) / $($d.Command)"
+            return (-not (Get-CimInstance -Namespace $ns -ClassName $d.Class -Filter "Name='$($d.Name -replace "'", "''")'"))
+        }        'EnableRTP' {
             Set-MpPreference -DisableRealtimeMonitoring $false
             Write-Log 'Defender 실시간 보호 켬'
             return [bool](Get-MpComputerStatus).RealTimeProtectionEnabled
@@ -1174,6 +1253,8 @@ function Restore-Entry($dir) {
         }
         'hosts' { Copy-Item (Join-Path $dir 'hosts.bak') $m.Original -Force }
         'regkey' { reg import (Join-Path $dir 'backup.reg') 2>$null | Out-Null }
+        'process' { Say '  종료한 프로그램은 되살릴 수 없습니다. 필요하면 직접 다시 실행하세요.' Yellow; return }
+        'wmi' { Say "  WMI 자동 실행은 자동 복구를 지원하지 않습니다. 기록: $($r.Command)" Yellow; return }
         'exclusion' {
             switch ($r.Type) {
                 'Path' { Add-MpPreference -ExclusionPath $r.Value }
@@ -1276,23 +1357,25 @@ $($rows -join "`n")</table></body></html>
 }
 
 # ───────────────────────── 검사 실행 ─────────────────────────
-function Invoke-Scan([bool]$deep) {
+function Invoke-Scan([bool]$deep, [scriptblock[]]$only = $null, [string]$why = '') {
     $script:Findings.Clear()
     $t0 = Get-Date
     $modeName = '빠른 검사'
     if ($deep) { $modeName = '정밀 검사' }
+    if ($only) { $modeName = '실시간 감시' }
     Say "`n━━━ ZeroGuard $modeName 시작 ━━━" Cyan
     if (-not (Test-Admin)) { Say '  ※ 관리자 권한이 아니어서 일부 항목(서비스, Defender 예외 등)을 못 볼 수 있습니다.' DarkYellow }
-    if ($script:Config.AutoUpdateRules) { Update-Rules $false }
-    if ($script:Config.AbuseChAuthKey) { Update-ThreatIntel $false | Out-Null }
+    if ($script:Config.AutoUpdateRules -and -not $only) { Update-Rules $false }
+    if ($script:Config.AbuseChAuthKey -and -not $only) { Update-ThreatIntel $false | Out-Null }
     Import-ThreatIntel
     $script:Whitelist = Get-Whitelist
 
     # 검사 항목 하나가 오류 나도 나머지는 계속 (자동 보호가 멈추면 안 됨)
     $steps = @(
         { Scan-Signatures }, { Scan-NetworkIOC }, { Scan-Startup }, { Scan-Steam $deep }, { Scan-Network }, { Scan-Browser },
-        { Scan-Files $deep }, { Scan-DefenderHealth }, { if (-not $NoDefender) { Invoke-Defender $deep } }, { Invoke-MultiEngine }
+        { Scan-Files $deep }, { Scan-DefenderHealth }, { Scan-WmiPersistence }, { Scan-Processes }, { if (-not $NoDefender) { Invoke-Defender $deep } }, { Invoke-MultiEngine }
     )
+    if ($only) { $steps = @($only) + @({ Invoke-MultiEngine }); if ($why) { Write-Log "실시간 감시: 변경 감지 ($why)" } }
     foreach ($step in $steps) {
         try { & $step }
         catch { Write-Log "검사 단계 오류 ($($step.ToString().Trim())): $($_.Exception.Message)"; Say "    (이 단계에서 오류가 나서 건너뜀: $($_.Exception.Message))" DarkYellow }
@@ -1315,7 +1398,7 @@ function Invoke-Scan([bool]$deep) {
     $fixable = @($list | Where-Object { $_.Fix -ne 'None' })
     if ($fixable.Count -and -not $ReportOnly) {
         # 1단계: 묻지 않고 자동 치료 = 높음 전부 + 중간 이상의 레지스트리/자동실행 위험 항목
-        $regFixes = 'RemoveRun', 'SetRun', 'ResetProxy', 'DisableService', 'RemoveExclusion', 'DisableTask', 'RemoveRegKey', 'EnableRTP'
+        $regFixes = 'RemoveRun', 'SetRun', 'ResetProxy', 'DisableService', 'RemoveExclusion', 'DisableTask', 'RemoveRegKey', 'EnableRTP', 'RemoveWmi'
         $autoTargets = @($fixable | Where-Object { $_.Severity -eq '높음' -or ($_.Severity -eq '중간' -and $regFixes -contains $_.Fix) })
         if ($autoTargets.Count) {
             Say "`n  위험 항목 $($autoTargets.Count)건을 자동으로 치료합니다. (높음 등급 + 위험한 레지스트리/자동실행 항목)" White
@@ -1355,6 +1438,7 @@ function Invoke-Scan([bool]$deep) {
     }
     foreach ($f in $list) { if (-not $f.Status) { if ($f.Fix -eq 'None') { $f.Status = '확인 필요' } else { $f.Status = '그대로 둠' } } }
 
+    if ($only -and -not $list.Count) { return }   # 감시 중 변경은 있었지만 위협 아님
     $report = Write-Report $modeName ((Get-Date) - $t0)
     $high = @($list | Where-Object { $_.Severity -eq '높음' -and $_.Status -notin '치료함', '자동 치료', 'Defender가 치료함', '예외 등록' }).Count
     Write-Log "$modeName 완료: 발견 $($list.Count)건, 미치료 높음 $high 건, 보고서 $report"
@@ -1369,7 +1453,7 @@ function Invoke-Scan([bool]$deep) {
 
     # 악성코드(높음/중간) 감지 시 창 배경을 빨갛게
     $threats = @($list | Where-Object { $_.Severity -in '높음', '중간' })
-    if ($threats.Count -and $Mode -ne 'auto') {
+    if ($threats.Count -and $Mode -notin 'auto', 'watch') {
         try { $Host.UI.RawUI.BackgroundColor = 'DarkRed'; $Host.UI.RawUI.ForegroundColor = 'White'; Clear-Host } catch {}
         Say "`n  ██████████████████████████████████████████" White
         Say "    ⚠  위협 $($threats.Count)건 감지!  (치료함 $(@($threats | Where-Object { $_.Status -in '자동 치료', '치료함', 'Defender가 치료함' }).Count)건)" White
@@ -1378,11 +1462,11 @@ function Invoke-Scan([bool]$deep) {
         Say "`n  보고서: $report" White
         Say "  탐지 기록: $histFile" White
     }
-    elseif ($Mode -ne 'auto') { Say "`n  ✔ 악성코드가 발견되지 않았습니다." Green }
-    if ($script:NeedReboot) { Say '  ※ 일부 악성 파일은 사용 중이라 재부팅할 때 지워지도록 예약했습니다. 컴퓨터를 다시 시작해 주세요.' Yellow; if ($Mode -eq 'auto') { Show-Toast 'ZeroGuard' '악성 파일을 완전히 지우려면 컴퓨터를 다시 시작해 주세요.' } }
+    elseif ($Mode -notin 'auto', 'watch') { Say "`n  ✔ 악성코드가 발견되지 않았습니다." Green }
+    if ($script:NeedReboot) { Say '  ※ 일부 악성 파일은 사용 중이라 재부팅할 때 지워지도록 예약했습니다. 컴퓨터를 다시 시작해 주세요.' Yellow; if ($Mode -in 'auto', 'watch') { Show-Toast 'ZeroGuard' '악성 파일을 완전히 지우려면 컴퓨터를 다시 시작해 주세요.' } }
     $fixedCount = @($list | Where-Object { $_.Status -in '자동 치료', '치료함', 'Defender가 치료함' }).Count
     $leftHigh = @($list | Where-Object { $_.Severity -eq '높음' -and $_.Status -notin '자동 치료', '치료함', 'Defender가 치료함', '예외 등록' }).Count
-    if ($Mode -eq 'auto') {
+    if ($Mode -in 'auto', 'watch') {
         if ($leftHigh -gt 0) { Show-Toast 'ZeroGuard 경고' "위험한 항목 $leftHigh 건을 자동으로 치료하지 못했어요. 바탕화면의 'ZeroGuard 검사'를 실행하거나 보안 담당자에게 알려 주세요." }
         elseif ($fixedCount -gt 0) { Show-Toast 'ZeroGuard' "위협 $fixedCount 건을 찾아서 치료했어요. 이제 안전해요." }
     }
@@ -1395,7 +1479,7 @@ function Invoke-Scan([bool]$deep) {
 function Set-Schedule {
     if (Get-ScheduledTask -TaskName $AutoTaskName) {
         $a = Read-Host '  자동 보호가 켜져 있습니다. 끌까요? (Y/N)'
-        if ($a -match '^[Yy]') { Unregister-ScheduledTask -TaskName $AutoTaskName -Confirm:$false; Say '  자동 보호를 껐습니다.' Green }
+        if ($a -match '^[Yy]') { foreach ($n in $AutoTaskName, $WatchTaskName) { Stop-ScheduledTask -TaskName $n; Unregister-ScheduledTask -TaskName $n -Confirm:$false }; Say '  자동 보호와 실시간 감시를 껐습니다.' Green }
         return
     }
     if (Register-AutoTask (Join-Path $Root 'ZeroGuard.ps1')) { Say '  자동 보호를 켰습니다. (로그인할 때 + 매일 12:30 에 업데이트 → 검사 → 자동 치료)' Green }
@@ -1509,6 +1593,7 @@ function Register-AutoTask([string]$psPath) {
     $set = New-ScheduledTaskSettingsSet -StartWhenAvailable -DontStopIfGoingOnBatteries -AllowStartIfOnBatteries -MultipleInstances IgnoreNew -ExecutionTimeLimit (New-TimeSpan -Hours 3)
     $pr = New-ScheduledTaskPrincipal -GroupId 'S-1-5-32-545' -RunLevel Highest   # 로그인한 사용자 누구나 (BUILTIN\Users)
     Register-ScheduledTask -TaskName $AutoTaskName -Action $act -Trigger @($t1, $t2) -Settings $set -Principal $pr -Force | Out-Null
+    if (-not (Get-ScheduledTask -TaskName $WatchTaskName)) { Register-WatchTask $psPath | Out-Null }
     return [bool](Get-ScheduledTask -TaskName $AutoTaskName)
 }
 
@@ -1524,6 +1609,9 @@ function Invoke-AutoProtect {
         if ($u -eq 'badsig') { Show-Toast 'ZeroGuard 경고' '업데이트 파일의 서명이 맞지 않아 설치를 막았어요. 보안 담당자에게 알려 주세요.' }
         $script:Rules = Get-Rules
         if ($script:Config.RulesUrl) { Update-Rules $false }
+        $wt = Get-ScheduledTask -TaskName $WatchTaskName
+        if (-not $wt -or $wt.State -eq 'Disabled') { Register-WatchTask (Join-Path $Root 'ZeroGuard.ps1') | Out-Null; Write-Log '자기 보호: 실시간 감시 작업 등록' }
+        if ((Get-ScheduledTask -TaskName $WatchTaskName).State -ne 'Running') { Start-ScheduledTask -TaskName $WatchTaskName }
         $script:Auto = $true
         Invoke-Scan $true   # 자동 보호는 항상 정밀 검사
     }
@@ -1540,6 +1628,108 @@ function Invoke-AutoProtect {
     }
 }
 
+# ───────────────────────── 실시간 감시 + 자기 보호 ─────────────────────────
+$WatchTaskName = 'ZeroGuard 실시간 감시'
+
+function Register-WatchTask([string]$psPath) {
+    Unregister-ScheduledTask -TaskName $WatchTaskName -Confirm:$false
+    $act = New-ScheduledTaskAction -Execute 'powershell.exe' -Argument "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File `"$psPath`" -Mode watch"
+    $t1 = New-ScheduledTaskTrigger -AtLogOn; $t1.Delay = 'PT1M'
+    $set = New-ScheduledTaskSettingsSet -StartWhenAvailable -DontStopIfGoingOnBatteries -AllowStartIfOnBatteries -MultipleInstances IgnoreNew -ExecutionTimeLimit ([TimeSpan]::Zero) -RestartCount 5 -RestartInterval (New-TimeSpan -Minutes 1) -Priority 7
+    $pr = New-ScheduledTaskPrincipal -GroupId 'S-1-5-32-545' -RunLevel Highest
+    Register-ScheduledTask -TaskName $WatchTaskName -Action $act -Trigger $t1 -Settings $set -Principal $pr -Force | Out-Null
+    return [bool](Get-ScheduledTask -TaskName $WatchTaskName)
+}
+
+# 악성코드가 자주 건드리는 곳의 현재 상태 (바뀌면 바로 검사)
+function Get-WatchSnapshot([bool]$heavy) {
+    $s = New-Object Collections.Generic.List[string]
+    foreach ($k in 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run', 'HKCU:\Software\Microsoft\Windows\CurrentVersion\RunOnce',
+        'HKLM:\Software\Microsoft\Windows\CurrentVersion\Run', 'HKLM:\Software\Microsoft\Windows\CurrentVersion\RunOnce',
+        'HKLM:\Software\WOW6432Node\Microsoft\Windows\CurrentVersion\Run', 'HKCU:\Software\Microsoft\Windows NT\CurrentVersion\Winlogon',
+        'HKLM:\Software\Microsoft\Windows NT\CurrentVersion\Winlogon') {
+        $i = Get-ItemProperty $k
+        if ($i) { foreach ($pr in $i.PSObject.Properties) { if ($pr.Name -notlike 'PS*' -and ($k -notlike '*Winlogon' -or $pr.Name -in 'Shell', 'Userinit')) { $s.Add("run|$k|$($pr.Name)=$($pr.Value)") } } }
+    }
+    foreach ($d in [Environment]::GetFolderPath('Startup'), [Environment]::GetFolderPath('CommonStartup')) { foreach ($f in @(Get-ChildItem $d -File -Force)) { $s.Add("startup|$($f.FullName)") } }
+    $mp = Get-MpPreference
+    if ($mp) { $s.Add("mp|rtp=$($mp.DisableRealtimeMonitoring)|$(@($mp.ExclusionPath) -join ';')|$(@($mp.ExclusionProcess) -join ';')|$(@($mp.ExclusionExtension) -join ';')") }
+    foreach ($k in @(Get-ChildItem 'HKLM:\Software\Microsoft\Windows NT\CurrentVersion\Image File Execution Options')) { $dbg = (Get-ItemProperty $k.PSPath).Debugger; if ($dbg) { $s.Add("ifeo|$($k.PSChildName)=$dbg") } }
+    if ($heavy) {
+        foreach ($tk in @(Get-ScheduledTask | Where-Object { $_.TaskPath -notlike '\Microsoft\*' })) { $s.Add("task|$($tk.TaskPath)$($tk.TaskName)|$($tk.State)") }
+        foreach ($sv in @(Get-CimInstance Win32_Service -Property Name, PathName, StartMode)) { $s.Add("svc|$($sv.Name)|$($sv.StartMode)|$($sv.PathName)") }
+        foreach ($c in @(Get-CimInstance -Namespace root\subscription -ClassName __EventConsumer)) { $s.Add("wmi|$($c.CimClass.CimClassName)|$($c.Name)") }
+    }
+    return $s
+}
+
+function Test-SelfIntact {
+    # 자동 보호 작업이 지워지거나 꺼졌으면 되살림
+    $tk = Get-ScheduledTask -TaskName $AutoTaskName
+    if (-not $tk -or $tk.State -eq 'Disabled') {
+        Register-AutoTask (Join-Path $Root 'ZeroGuard.ps1') | Out-Null
+        Write-Log '자기 보호: 자동 보호 작업이 지워지거나 꺼져 있어 다시 등록'
+        Show-Toast 'ZeroGuard 경고' '누군가 ZeroGuard 자동 보호를 끄려고 했어요. 다시 켰어요. 악성코드일 수 있으니 검사를 돌려 주세요.'
+        return $false
+    }
+    return $true
+}
+
+function Invoke-Watch {
+    $mtx = New-Object Threading.Mutex($false, 'Global\ZeroGuardWatch')
+    $got = $false
+    try { $got = $mtx.WaitOne(0) } catch [Threading.AbandonedMutexException] { $got = $true }
+    if (-not $got) { return }
+    $script:Auto = $true
+    Write-Log '실시간 감시 시작'
+    $prev = Get-WatchSnapshot $true
+    $heavyPrev = $prev
+    $lastFiles = Get-Date
+    $lastUpdate = Get-Date
+    $tick = 0
+    $watchDirs = @((Join-Path $env:USERPROFILE 'Downloads'), [Environment]::GetFolderPath('Desktop'))
+    try {
+        while ($true) {
+            Start-Sleep -Seconds 20
+            $tick++
+            $heavy = ($tick % 3 -eq 0)          # 예약 작업/서비스/WMI 는 1분마다
+            $now = Get-WatchSnapshot $heavy
+            $cmpOld = if ($heavy) { $heavyPrev } else { @($prev | Where-Object { $_ -notmatch '^(task|svc|wmi)\|' }) }
+            $changed = @(Compare-Object @($cmpOld) @($now) | Where-Object { $_.SideIndicator -eq '=>' } | ForEach-Object { $_.InputObject })
+
+            # 새로 받은 실행 파일 (다운로드/바탕화면)
+            $newFiles = @()
+            foreach ($d in $watchDirs) {
+                $newFiles += @(Get-ChildItem $d -File -Recurse -Depth 1 -Force | Where-Object { $_.LastWriteTime -gt $lastFiles -and $_.LastWriteTime -lt (Get-Date).AddSeconds(-5) -and $_.Extension -match '^\.(exe|dll|scr|com|msi|bat|cmd|ps1|vbs|js|hta|lnk)$' })
+            }
+            if ($newFiles.Count) { $lastFiles = ($newFiles | Measure-Object LastWriteTime -Maximum).Maximum }
+
+            $busy = $false
+            try { $m2 = [Threading.Mutex]::OpenExisting('Global\ZeroGuardAutoProtect'); $busy = -not $m2.WaitOne(0); if (-not $busy) { $m2.ReleaseMutex() } } catch {}
+            if (($changed.Count -or $newFiles.Count) -and -not $busy) {
+                $why = @($changed | ForEach-Object { ($_ -split '\|')[0..1] -join ':' } | Select-Object -First 3) + @($newFiles | ForEach-Object { "새 파일:$($_.Name)" } | Select-Object -First 3)
+                $nf = $newFiles
+                Invoke-Scan $false @(
+                    { Scan-Signatures }, { Scan-Startup }, { Scan-DefenderHealth }, { Scan-WmiPersistence }, { Scan-Processes },
+                    { foreach ($f in $nf) { if (-not (Get-Sig $f.FullName).Valid) { Add-Finding '낮음' '새 파일' "새로 받은 서명 없는 파일: $($f.Name)" $f.FullName $f.FullName 'Quarantine' $null } } }
+                ) ($why -join ', ') 6>$null | Out-Null
+                $now = Get-WatchSnapshot $true   # 치료로 바뀐 상태까지 반영
+                $heavyPrev = $now
+            }
+            elseif ($heavy) { $heavyPrev = $now }
+            $prev = $now
+
+            if ($tick % 15 -eq 0) { Test-SelfIntact | Out-Null }       # 5분마다 자기 점검
+            if (((Get-Date) - $lastUpdate).TotalHours -ge 1) {         # 1시간마다 서명된 최신본과 대조 (변조된 파일도 이걸로 복구)
+                $lastUpdate = Get-Date
+                $u = Update-Self
+                if ($u -eq 'restart') { Write-Log '실시간 감시: 새 버전으로 다시 시작'; Start-Process powershell.exe -WindowStyle Hidden -ArgumentList "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File `"$(Join-Path $Root 'ZeroGuard.ps1')`" -Mode watch"; return }
+                if ($u -eq 'updated') { $script:Rules = Get-Rules; Import-ThreatIntel }
+            }
+        }
+    }
+    finally { $mtx.ReleaseMutex() }
+}
 # ───────────────────────── 설치 / 제거 ─────────────────────────
 $InstallDir = Join-Path $env:ProgramFiles 'ZeroGuard'
 
@@ -1578,6 +1768,8 @@ function Install-ZeroGuard {
         Say '  ✔ 설치 완료! 이제 컴퓨터를 켤 때와 매일 한 번 자동으로 업데이트, 검사, 치료합니다.' Green
         Say '  ✔ 바탕화면의 "ZeroGuard 검사" 로 직접 검사할 수도 있습니다.' Green
         Start-ScheduledTask -TaskName $AutoTaskName
+        Start-ScheduledTask -TaskName $WatchTaskName
+        Say '  ✔ 실시간 감시도 켰습니다. (시작프로그램/Defender 설정/새 다운로드 파일이 바뀌면 바로 검사)' Green
         Say '  지금 첫 검사를 백그라운드에서 시작했습니다. 끝나면 알림이 뜹니다.' Gray
     }
     else { Say '  ✘ 자동 보호 등록에 실패했습니다.' Red }
@@ -1585,7 +1777,7 @@ function Install-ZeroGuard {
 
 function Uninstall-ZeroGuard {
     if (-not (Test-Admin)) { Say '  관리자 권한이 필요합니다.' Red; return }
-    Unregister-ScheduledTask -TaskName $AutoTaskName -Confirm:$false
+    foreach ($n in $AutoTaskName, $WatchTaskName) { Stop-ScheduledTask -TaskName $n; Unregister-ScheduledTask -TaskName $n -Confirm:$false }
     Remove-Item (Join-Path ([Environment]::GetFolderPath('CommonDesktopDirectory')) 'ZeroGuard 검사.lnk') -Force
     $q = Join-Path $InstallDir 'Quarantine'
     $hasQ = (Test-Path $q) -and @(Get-ChildItem $q -Directory).Count
@@ -1602,6 +1794,7 @@ $script:Rules = Get-Rules
 if ($Mode -eq 'lib') { return }   # 테스트용: 함수만 불러오기
 switch ($Mode) {
     'auto' { Invoke-AutoProtect; return }
+    'watch' { Invoke-Watch; return }
     'install' { Install-ZeroGuard; return }
     'uninstall' { Uninstall-ZeroGuard; return }
     'quick' { Invoke-Scan $false; return }
