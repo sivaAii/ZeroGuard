@@ -577,6 +577,9 @@ function Scan-Startup {
 
     # 예약 작업 (Microsoft 기본 작업 제외)
     foreach ($t in (Get-ScheduledTask | Where-Object { $_.TaskPath -notlike '\Microsoft\*' -and $_.State -ne 'Disabled' })) {
+        # ZeroGuard 자신의 자동 보호 작업은 건너뜀 (이름과 실행 파일 위치가 둘 다 맞을 때만)
+        $own = $t.TaskName -eq $AutoTaskName -and (@($t.Actions | Where-Object { $_.Arguments -like "*$(Join-Path $InstallDir 'ZeroGuard.ps1')*" -or $_.Arguments -like "*$(Join-Path $Root 'ZeroGuard.ps1')*" }).Count -gt 0)
+        if ($own) { continue }
         foreach ($a in $t.Actions) {
             if (-not $a.Execute) { continue }
             $cmd = '"' + $a.Execute + '" ' + $a.Arguments
@@ -1115,7 +1118,7 @@ function Invoke-Scan([bool]$deep) {
     foreach ($f in $list) { if (-not $f.Status) { if ($f.Fix -eq 'None') { $f.Status = '확인 필요' } else { $f.Status = '그대로 둠' } } }
 
     $report = Write-Report $modeName ((Get-Date) - $t0)
-    $high = @($list | Where-Object { $_.Severity -eq '높음' -and $_.Status -ne '치료함' }).Count
+    $high = @($list | Where-Object { $_.Severity -eq '높음' -and $_.Status -notin '치료함', '자동 치료', 'Defender가 치료함', '예외 등록' }).Count
     Write-Log "$modeName 완료: 발견 $($list.Count)건, 미치료 높음 $high 건, 보고서 $report"
     Say "`n  보고서: $report" Cyan
     $fixedCount = @($list | Where-Object { $_.Status -in '자동 치료', '치료함', 'Defender가 치료함' }).Count
