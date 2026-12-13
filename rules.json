@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.13.2",
+  "version": "2026.12.13.3",
   "updated": "2026-12-13",
   "notes": "ZeroGuard 탐지 규칙. 버전을 올려서 RulesUrl 위치에 올리면 모든 PC가 자동으로 받아갑니다.",
 
@@ -13,6 +13,7 @@
       "all": [ { "type": "file", "path": "%STEAM%\\sdko.dll" }, { "type": "file", "path": "%STEAM%\\cons" } ] },
     { "id": "SU-002", "name": "스팀 언락 툴(게임 목록)", "level": "check", "type": "combo", "desc": "언락 툴이 쓰는 게임 목록",
       "all": [ { "type": "directory", "path": "%STEAM%\\online" }, { "type": "file", "path": "%STEAM%\\online\\AppList.txt" } ] },
+    { "id": "SU-003", "name": "스팀 언락 툴 찌꺼기", "level": "threat", "type": "directory", "path": "C:\\tmp\\AppData\\LocalLow\\Unialls", "desc": "언락 툴이 만든 가짜 AppData 폴더 (다운로드 임시 폴더, Defender 예외로 숨김)" },
     { "id": "GN-001", "name": "시작폴더 스크립트", "level": "check", "type": "file", "path": "%APPDATA%\\Microsoft\\Windows\\Start Menu\\Programs\\Startup\\*.vbs", "desc": "시작 시 스크립트 자동 실행" },
     { "id": "GN-002", "name": "시작폴더 스크립트", "level": "check", "type": "file", "path": "%APPDATA%\\Microsoft\\Windows\\Start Menu\\Programs\\Startup\\*.js", "desc": "시작 시 스크립트 자동 실행" },
     { "id": "GN-003", "name": "Winlogon 변조", "level": "threat", "type": "registry", "key": "HKCU:\\Software\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon", "value": "Shell", "data": ".", "desc": "로그인할 때 다른 프로그램 실행 (사용자 영역엔 원래 없음)" },
