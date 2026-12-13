@@ -53,6 +53,8 @@ function Get-Config {
         IntelKeepDays        = 180     # 이 기간 동안 다시 안 보인 항목은 목록에서 뺌
         OnlineHashLookup     = $true   # 의심 파일 해시를 MalwareBazaar 에 조회 (키가 있을 때만, 해시값만 전송)
         MalwareBazaarAuthKey = ''      # (구버전 호환) 비어 있으면 AbuseChAuthKey 사용
+        VirusTotalApiKey     = ''      # (선택, 개인 비상업용) virustotal.com 무료 API 키. 메뉴 7번에서 등록. 해시만 조회, 파일은 안 올림
+        VirusTotalMaxPerScan = 20      # 무료 키 제한(1분 4회, 하루 500회) 때문에 검사 1번당 조회 개수 제한
     }
     if (Test-Path $ConfigPath) {
         $c = Get-Content $ConfigPath -Raw -Encoding UTF8 | ConvertFrom-Json
@@ -905,6 +907,68 @@ function Invoke-OnlineLookup {
     }
 }
 
+# VirusTotal 해시 조회 (파일은 올리지 않고 SHA256 값만 보냄, 결과는 7일 동안 저장해 재조회 줄임)
+function Invoke-VirusTotalLookup {
+    $key = $script:Config.VirusTotalApiKey
+    if (-not $key) { return }
+    $cands = @($script:Findings | Where-Object { $_.Fix -eq 'Quarantine' -and $_.Target -and (Test-Path -LiteralPath $_.Target -PathType Leaf) })
+    if (-not $cands.Count) { return }
+    $cacheFile = Join-Path $Root 'vt_cache.json'
+    $cache = @{}
+    if (Test-Path $cacheFile) { try { foreach ($pr in (Get-Content $cacheFile -Raw -Encoding UTF8 | ConvertFrom-Json).PSObject.Properties) { $cache[$pr.Name] = $pr.Value } } catch {} }
+    $limit = [int]$script:Config.VirusTotalMaxPerScan
+    Say ("  · VirusTotal 해시 조회 (의심 파일 {0}개, 파일은 올리지 않음)" -f $cands.Count)
+    $asked = 0; $last = [datetime]::MinValue
+    foreach ($f in $cands) {
+        $h = $null
+        if ($f.Data -and $f.Data.Hash) { $h = $f.Data.Hash } else { $h = Get-Sha256 $f.Target }
+        if (-not $h) { continue }
+        $r = $cache[$h]
+        if (-not $r -or ([datetime]$r.date) -lt (Get-Date).AddDays(-7)) {
+            if ($asked -ge $limit) { continue }
+            $wait = 15.5 - ((Get-Date) - $last).TotalSeconds   # 무료 키: 1분에 4번
+            if ($wait -gt 0) { Start-Sleep -Milliseconds ([int]($wait * 1000)) }
+            $last = Get-Date; $asked++
+            try {
+                $res = Invoke-RestMethod -Uri "https://www.virustotal.com/api/v3/files/$h" -Headers @{ 'x-apikey' = $key } -TimeoutSec 20 -UserAgent "ZeroGuard/$ZG_Version"
+                $a = $res.data.attributes
+                $r = [pscustomobject]@{ date = (Get-Date).ToString('s'); known = $true; mal = [int]$a.last_analysis_stats.malicious; total = [int]($a.last_analysis_stats.malicious + $a.last_analysis_stats.undetected + $a.last_analysis_stats.harmless + $a.last_analysis_stats.suspicious); label = [string]$a.popular_threat_classification.suggested_threat_label }
+            }
+            catch {
+                $code = 0; if ($_.Exception.Response) { $code = [int]$_.Exception.Response.StatusCode }
+                if ($code -eq 404) { $r = [pscustomobject]@{ date = (Get-Date).ToString('s'); known = $false; mal = 0; total = 0; label = '' } }
+                elseif ($code -eq 429) { Say '    VirusTotal 하루 조회 한도를 넘어 나머지는 다음 검사 때 조회합니다.' DarkYellow; break }
+                elseif ($code -eq 401) { Say '    VirusTotal 키가 올바르지 않습니다. 메뉴 7번에서 다시 등록하세요.' DarkYellow; break }
+                else { continue }
+            }
+            $cache[$h] = $r
+        }
+        if (-not $r.known) { $f.Detail += "`n[VirusTotal] 처음 보는 파일 (등록된 적 없음)"; continue }
+        $f.Detail += "`n[VirusTotal] 백신 $($r.total)개 중 $($r.mal)개가 악성 판정" + $(if ($r.label) { " ($($r.label))" } else { '' })
+        if ($r.mal -ge 5) { $f.Severity = '높음' }
+        elseif ($r.mal -ge 2 -and $f.Severity -eq '낮음') { $f.Severity = '중간' }
+    }
+    try { $cache | ConvertTo-Json -Depth 3 | Set-Content $cacheFile -Encoding UTF8 } catch {}
+}
+
+function Set-VirusTotalKey {
+    Say "`n  VirusTotal 무료 API 키 등록 (개인/비상업 용도)" Cyan
+    Say '  1) https://www.virustotal.com 에 가입 → 오른쪽 위 프로필 → API key 에서 키 복사'
+    Say '  2) 아래에 붙여 넣고 Enter (화면에 안 보이는 게 정상, 그냥 Enter = 키 삭제)'
+    $sec = Read-Host -AsSecureString '  API 키'
+    $key = [Runtime.InteropServices.Marshal]::PtrToStringAuto([Runtime.InteropServices.Marshal]::SecureStringToBSTR($sec)).Trim()
+    if ($key -and $key -notmatch '^[0-9a-f]{64}$') { Say '  키 형식이 맞지 않습니다 (64자리 영문/숫자).' Red; return }
+    $c = Get-Content $ConfigPath -Raw -Encoding UTF8 | ConvertFrom-Json
+    $c | Add-Member -NotePropertyName VirusTotalApiKey -NotePropertyValue $key -Force
+    $c | ConvertTo-Json | Set-Content $ConfigPath -Encoding UTF8
+    $script:Config = Get-Config
+    if (-not $key) { Say '  VirusTotal 키를 지웠습니다.' Green; return }
+    try {
+        Invoke-RestMethod -Uri 'https://www.virustotal.com/api/v3/files/275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f' -Headers @{ 'x-apikey' = $key } -TimeoutSec 20 | Out-Null
+        Say '  ✔ 등록 완료! 이제 검사 때 의심 파일을 VirusTotal 로 확인합니다.' Green
+    }
+    catch { $code = 0; if ($_.Exception.Response) { $code = [int]$_.Exception.Response.StatusCode }; if ($code -eq 401) { Say '  ✘ 키가 올바르지 않습니다.' Red } else { Say "  키는 저장했지만 확인 조회가 실패했습니다 (HTTP $code). 인터넷 연결을 확인하세요." DarkYellow } }
+}
 # ───────────────────────── 격리 / 치료 / 복구 ─────────────────────────
 function New-QEntry($type, $original, $restore) {
     $id = '{0:yyyyMMdd_HHmmss}_{1}' -f (Get-Date), ([guid]::NewGuid().ToString().Substring(0, 6))
@@ -1220,7 +1284,7 @@ function Invoke-Scan([bool]$deep) {
     # 검사 항목 하나가 오류 나도 나머지는 계속 (자동 보호가 멈추면 안 됨)
     $steps = @(
         { Scan-Signatures }, { Scan-NetworkIOC }, { Scan-Startup }, { Scan-Steam $deep }, { Scan-Network }, { Scan-Browser },
-        { Scan-Files $deep }, { Scan-DefenderHealth }, { if (-not $NoDefender) { Invoke-Defender $deep } }, { Invoke-OnlineLookup }
+        { Scan-Files $deep }, { Scan-DefenderHealth }, { if (-not $NoDefender) { Invoke-Defender $deep } }, { Invoke-OnlineLookup }, { Invoke-VirusTotalLookup }
     )
     foreach ($step in $steps) {
         try { & $step }
@@ -1558,6 +1622,8 @@ while ($true) {
     Say '  4. 탐지 규칙 + 백신 엔진 업데이트'
     Say '  5. 자동 보호 켜기/끄기 (자동 업데이트 + 검사 + 치료)'
     Say '  6. 예외 목록 보기 / 빼기'
+    $vtState = if ($script:Config.VirusTotalApiKey) { '등록됨' } else { '꺼짐' }
+    Say "  7. VirusTotal 키 등록 (현재: $vtState)"
     Say '  0. 종료'
     if ($first) { $first = $false; $c = '2'; Say "`n  정밀 검사를 자동으로 시작합니다..." Cyan }
     else { $c = Read-Host "`n  선택" }
@@ -1572,6 +1638,7 @@ while ($true) {
         }
         '5' { Set-Schedule; Read-Host "`n  Enter" | Out-Null }
         '6' { Show-Whitelist; Read-Host "`n  Enter" | Out-Null }
+        '7' { Set-VirusTotalKey; Read-Host "`n  Enter" | Out-Null }
         '0' { return }
     }
 }
