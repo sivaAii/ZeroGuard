@@ -97,6 +97,15 @@ function Test-SharedHost([string]$h) {
     return $false
 }
 
+function Write-IntelError([string]$feed, $err, [string]$key) {
+    $msg = $err.Exception.Message
+    $resp = $err.Exception.Response
+    if ($resp) { $msg += " (HTTP $([int]$resp.StatusCode))" }
+    if ($key) { $msg = $msg.Replace($key, '***') }   # 키가 기록에 남지 않게
+    Say "    $feed 받기 실패: $msg" DarkYellow
+    if ($env:GITHUB_ACTIONS) { Write-Host "::warning title=$feed 받기 실패::$msg" }
+}
+
 function Update-ThreatIntel([bool]$force) {
     $key = $script:Config.AbuseChAuthKey
     if (-not $key) { return $false }
@@ -131,7 +140,7 @@ function Update-ThreatIntel([bool]$force) {
             $ok = $true
         }
     }
-    catch { Say "    ThreatFox 받기 실패: $($_.Exception.Message)" DarkYellow }
+    catch { Write-IntelError 'ThreatFox' $_ $key }
     try {
         # URLhaus: 최근 악성코드 유포 주소
         $uh = Join-Path $tmp 'uh.csv'
@@ -148,7 +157,7 @@ function Update-ThreatIntel([bool]$force) {
         }
         $ok = $true
     }
-    catch { Say "    URLhaus 받기 실패: $($_.Exception.Message)" DarkYellow }
+    catch { Write-IntelError 'URLhaus' $_ $key }
     Remove-Item $tmp -Recurse -Force
 
     if ($ok) {

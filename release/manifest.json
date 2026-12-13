@@ -1,6 +1,6 @@
 {
     "version":  "1.0.0 / 규칙 2026.12.13.2",
-    "published":  "2026-12-13T14:25:25.5663448Z",
+    "published":  "2026-12-13T14:27:24.1331544Z",
     "files":  [
                   {
                       "path":  "LICENSE",
@@ -20,7 +20,7 @@
                   },
                   {
                       "path":  "ZeroGuard.ps1",
-                      "sha256":  "32ABA3A2FBECACE396C6832D5CB685F9B66AF58B1D46DAE5F79B9ED53C88BF7C"
+                      "sha256":  "562DE2D47B881E9132CFC31F0CACC0EEB8A0C5A7BDEA85CDEDB2FE3E54761F4D"
                   }
               ]
 }
