@@ -332,8 +332,15 @@ function Measure-Entry([string]$cmd, [string]$valueName) {
         }
     }
     $isWinDir = $path -match '^[A-Za-z]:\\Windows\\'
-    if ($leaf -and -not $isWinDir -and -not $trusted -and -not $sigValid -and ($script:Rules.systemNames -contains $leaf)) {
-        $score += 3; $reasons.Add("윈도우 시스템 파일 이름($leaf) 위장")
+    $userPath = Test-UserWritable $path
+    if ($leaf -and -not $isWinDir -and -not $trusted -and ($script:Rules.systemNames -contains $leaf)) {
+        if (-not $sigValid) { $score += 3; $reasons.Add("윈도우 시스템 파일 이름($leaf) 위장") }
+        elseif ($userPath) { $score += 4; $reasons.Add("윈도우 시스템 파일($leaf)이 사용자 폴더에 복사되어 실행됨") }
+    }
+    # 이름을 바꾼 윈도우 기본 프로그램 (서명은 진짜라 백신을 피해 가는 수법: LOLBin 위장)
+    if ($exists -and $sigValid -and $userPath -and -not $trusted -and $sig.Signer -match '^Microsoft') {
+        $orig = ([string](Get-Item -LiteralPath $path).VersionInfo.OriginalFilename) -replace '\.mui$', ''
+        if ($orig -and $orig -ine $leaf) { $score += 4; $reasons.Add("이름을 바꾼 윈도우 프로그램 (원래 이름: $orig)") }
     }
     if ($valueName) {
         foreach ($pat in $script:Rules.systemLikeValueNames) {
@@ -555,7 +562,9 @@ function Scan-Startup {
     }
     foreach ($s in $startupDirs) {
         Get-ChildItem $s -File -Force | Where-Object { $_.Extension -match '\.(exe|bat|cmd|vbs|js|ps1|scr|hta)$' } | ForEach-Object {
-            Add-Finding '중간' '시작프로그램' "시작폴더에 실행파일 직접 있음: $($_.Name)" $_.FullName $_.FullName 'Quarantine' $null
+            # 스크립트를 시작폴더에 직접 넣는 건 악성코드의 대표 수법 -> 높음 (격리라 되돌릴 수 있음)
+            $sv = if ($_.Extension -match '\.(vbs|js|ps1|hta|bat|cmd)$') { '높음' } else { '중간' }
+            Add-Finding $sv '시작프로그램' "시작폴더에 실행파일 직접 있음: $($_.Name)" $_.FullName $_.FullName 'Quarantine' $null
         }
     }
 
@@ -594,7 +603,7 @@ function Scan-Startup {
 
     # 서비스
     foreach ($svc in (Get-CimInstance Win32_Service | Where-Object { $_.PathName })) {
-        $m = Measure-Entry $svc.PathName $svc.Name
+        $m = Measure-Entry $svc.PathName $svc.DisplayName
         if (-not (Test-UserWritable $m.Path) -and $m.Score -lt 10) { continue }
         $sev = Get-Severity $m.Score
         if ($sev) {
