@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.13.3",
+  "version": "2026.12.14.1",
   "updated": "2026-12-13",
   "notes": "ZeroGuard 탐지 규칙. 버전을 올려서 RulesUrl 위치에 올리면 모든 PC가 자동으로 받아갑니다.",
 
@@ -35,6 +35,7 @@
     "37994A24752D7AD7C4359ACCF2F839F7B8ED68FD342E96DE5D0B7DF0BF07C753": "SteamAlert/DeskMate 스팀 계정 탈취 악성코드(사본)"
   },
   "iocDomains": ["dfdsfsdfsd.top", "vfc88.cn", "clkml.cn"],
+  "badExtensionIds": {},
   "iocIPs": ["143.92.52.31"],
 
   "systemNames": [
