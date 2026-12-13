@@ -1,0 +1,1345 @@
+﻿#Requires -Version 5.1
+<#
+  Copyright (c) 2026 sivaAii. All rights reserved.
+  이 파일은 독점 라이선스(LICENSE)를 따릅니다. 허락 없는 복제, 수정, 재배포, 상업적 이용을 금지합니다.
+
+  ZeroGuard - 통합 악성코드 검사 도구
+  - Windows Defender 엔진(매 검사 전 최신 업데이트) + 자체 규칙 검사
+  - 지우지 않고 격리 -> 언제든 복구 가능
+#>
+param(
+    [ValidateSet('menu', 'quick', 'full', 'update', 'restore', 'lib', 'auto', 'install', 'uninstall')]
+    [string]$Mode = 'menu',
+    [switch]$Auto,          # 높음 등급은 묻지 않고 격리
+    [switch]$ReportOnly,    # 검사만 하고 치료 안 함 (예약 검사용)
+    [switch]$NoDefender     # Defender 검사 생략 (빠른 확인용)
+)
+
+$ErrorActionPreference = 'SilentlyContinue'
+$ProgressPreference = 'SilentlyContinue'
+$ZG_Version = '1.0.0'
+$Root = Split-Path -Parent $MyInvocation.MyCommand.Path
+$ConfigPath = Join-Path $Root 'config.json'
+$RulesPath = Join-Path $Root 'rules.json'
+$QuarantineDir = Join-Path $Root 'Quarantine'
+$ReportDir = Join-Path $Root 'Reports'
+$LogPath = Join-Path $Root 'zeroguard.log'
+$IntelDir = Join-Path $Root 'Intel'
+$WhitelistPath = Join-Path $Root 'whitelist.json'
+foreach ($d in $QuarantineDir, $ReportDir, $IntelDir) { if (-not (Test-Path $d)) { New-Item -ItemType Directory $d | Out-Null } }
+[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+
+# ───────────────────────── 공통 ─────────────────────────
+function Write-Log([string]$msg) {
+    $line = '{0:yyyy-MM-dd HH:mm:ss}  {1}' -f (Get-Date), $msg
+    Add-Content -Path $LogPath -Value $line -Encoding UTF8
+}
+function Say([string]$msg, [string]$color = 'Gray') { Write-Host $msg -ForegroundColor $color }
+function Test-Admin {
+    $id = [Security.Principal.WindowsIdentity]::GetCurrent()
+    return (New-Object Security.Principal.WindowsPrincipal $id).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
+}
+
+function Get-Config {
+    $default = [ordered]@{
+        UpdateSource         = ''      # 서명된 배포 폴더 주소. 예: https://raw.githubusercontent.com/<계정>/<저장소>/main/release
+        RulesUrl             = ''      # (선택) rules.json 하나만 받을 주소
+        AutoUpdateRules      = $true
+        AbuseChAuthKey       = ''      # https://auth.abuse.ch 에서 무료 발급 (ThreatFox/URLhaus/MalwareBazaar 공용)
+        IntelUpdateHours     = 6       # 위협 정보 목록을 몇 시간마다 새로 받을지
+        ThreatFoxUrl         = 'https://threatfox-api.abuse.ch/v2/files/exports/{KEY}/full.csv.zip'
+        URLhausUrl           = 'https://urlhaus-api.abuse.ch/v2/files/exports/{KEY}/recent.csv'
+        OnlineHashLookup     = $true   # 의심 파일 해시를 MalwareBazaar 에 조회 (키가 있을 때만, 해시값만 전송)
+        MalwareBazaarAuthKey = ''      # (구버전 호환) 비어 있으면 AbuseChAuthKey 사용
+    }
+    if (Test-Path $ConfigPath) {
+        $c = Get-Content $ConfigPath -Raw -Encoding UTF8 | ConvertFrom-Json
+        $missing = $false
+        foreach ($k in @($default.Keys)) { if ($null -ne $c.$k) { $default[$k] = $c.$k } else { $missing = $true } }
+        if ($missing) { $default | ConvertTo-Json | Set-Content $ConfigPath -Encoding UTF8 }  # 새 설정 항목 추가
+    }
+    else {
+        $default | ConvertTo-Json | Set-Content $ConfigPath -Encoding UTF8
+    }
+    if (-not $default.MalwareBazaarAuthKey) { $default.MalwareBazaarAuthKey = $default.AbuseChAuthKey }
+    return [pscustomobject]$default
+}
+
+function Get-Rules {
+    if (-not (Test-Path $RulesPath)) { throw "rules.json 이 없습니다: $RulesPath" }
+    return (Get-Content $RulesPath -Raw -Encoding UTF8 | ConvertFrom-Json)
+}
+
+$script:SigCache = @{}
+function Get-Sig([string]$path) {
+    if (-not $path -or -not (Test-Path -LiteralPath $path -PathType Leaf)) { return $null }
+    if ($script:SigCache.ContainsKey($path)) { return $script:SigCache[$path] }
+    $s = Get-AuthenticodeSignature -LiteralPath $path
+    $signer = ''
+    if ($s.SignerCertificate) { $signer = ($s.SignerCertificate.Subject -replace '^CN="?([^,"]+).*', '$1') }
+    $r = [pscustomobject]@{ Valid = ($s.Status -eq 'Valid'); Signer = $signer }
+    $script:SigCache[$path] = $r
+    return $r
+}
+
+function Get-Sha256([string]$path) {
+    if (-not (Test-Path -LiteralPath $path -PathType Leaf)) { return $null }
+    $len = (Get-Item -LiteralPath $path).Length
+    if ($len -gt 200MB) { return $null }
+    return (Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash
+}
+
+# ───────────────────────── 위협 정보 (abuse.ch) ─────────────────────────
+$script:Intel = @{ Domains = @{}; IPs = @{}; Hashes = @{}; Updated = $null }
+
+function Test-SharedHost([string]$h) {
+    foreach ($s in $script:Rules.sharedHostingDomains) { if ($h -eq $s -or $h.EndsWith('.' + $s)) { return $true } }
+    return $false
+}
+
+function Update-ThreatIntel([bool]$force) {
+    $key = $script:Config.AbuseChAuthKey
+    if (-not $key) { return $false }
+    $stamp = Join-Path $IntelDir 'updated.txt'
+    if (-not $force -and (Test-Path $stamp)) {
+        $last = [datetime]::Parse((Get-Content $stamp -TotalCount 1))
+        if (((Get-Date) - $last).TotalHours -lt $script:Config.IntelUpdateHours) { return $true }
+    }
+    Say '  · 최신 위협 정보 받는 중 (ThreatFox / URLhaus)'
+    $domains = @{}; $ips = @{}; $hashes = @{}
+    $ok = $false
+    $tmp = Join-Path $env:TEMP ('zg_intel_' + [guid]::NewGuid().ToString().Substring(0, 8))
+    New-Item -ItemType Directory $tmp | Out-Null
+    try {
+        # ThreatFox: 악성 도메인 / IP / 파일 해시 (최근 6개월)
+        $zip = Join-Path $tmp 'tf.zip'
+        Invoke-WebRequest -Uri ($script:Config.ThreatFoxUrl -replace '\{KEY\}', $key) -OutFile $zip -UseBasicParsing -TimeoutSec 180
+        Expand-Archive $zip -DestinationPath "$tmp\tf" -Force
+        $csv = Get-ChildItem "$tmp\tf" -Recurse -Filter *.csv | Select-Object -First 1
+        if ($csv) {
+            $hdr = 'first_seen', 'ioc_id', 'ioc_value', 'ioc_type', 'threat_type', 'fk_malware', 'malware_alias', 'malware_printable', 'last_seen', 'confidence', 'reference', 'tags', 'anonymous', 'reporter'
+            $lines = [IO.File]::ReadAllLines($csv.FullName) | Where-Object { $_ -and -not $_.StartsWith('#') }
+            foreach ($r in ($lines | ConvertFrom-Csv -Header $hdr)) {
+                $v = ([string]$r.ioc_value).Trim().ToLower(); $name = $r.malware_printable
+                switch -Wildcard ($r.ioc_type) {
+                    'domain' { if (-not (Test-SharedHost $v)) { $domains[$v] = $name } }
+                    'ip:port' { $ips[($v -split ':')[0]] = $name }
+                    'url' { try { $h = ([uri]$v).Host; if ($h -match '^\d+\.\d+\.\d+\.\d+$') { $ips[$h] = $name } elseif (-not (Test-SharedHost $h)) { $domains[$h] = $name } } catch {} }
+                    'sha256_hash' { $hashes[$v.ToUpper()] = $name }
+                }
+            }
+            $ok = $true
+        }
+    }
+    catch { Say "    ThreatFox 받기 실패: $($_.Exception.Message)" DarkYellow }
+    try {
+        # URLhaus: 최근 악성코드 유포 주소
+        $uh = Join-Path $tmp 'uh.csv'
+        Invoke-WebRequest -Uri ($script:Config.URLhausUrl -replace '\{KEY\}', $key) -OutFile $uh -UseBasicParsing -TimeoutSec 180
+        $hdr = 'id', 'dateadded', 'url', 'url_status', 'last_online', 'threat', 'tags', 'urlhaus_link', 'reporter'
+        $lines = [IO.File]::ReadAllLines($uh) | Where-Object { $_ -and -not $_.StartsWith('#') }
+        foreach ($r in ($lines | ConvertFrom-Csv -Header $hdr)) {
+            try {
+                $h = ([uri]$r.url).Host.ToLower()
+                $name = 'URLhaus: ' + $r.threat
+                if ($h -match '^\d+\.\d+\.\d+\.\d+$') { $ips[$h] = $name } elseif (-not (Test-SharedHost $h)) { $domains[$h] = $name }
+            }
+            catch {}
+        }
+        $ok = $true
+    }
+    catch { Say "    URLhaus 받기 실패: $($_.Exception.Message)" DarkYellow }
+    Remove-Item $tmp -Recurse -Force
+
+    if ($ok) {
+        $enc = New-Object Text.UTF8Encoding $false
+        [IO.File]::WriteAllLines((Join-Path $IntelDir 'domains.txt'), [string[]]($domains.GetEnumerator() | ForEach-Object { "$($_.Key)`t$($_.Value)" }), $enc)
+        [IO.File]::WriteAllLines((Join-Path $IntelDir 'ips.txt'), [string[]]($ips.GetEnumerator() | ForEach-Object { "$($_.Key)`t$($_.Value)" }), $enc)
+        [IO.File]::WriteAllLines((Join-Path $IntelDir 'sha256.txt'), [string[]]($hashes.GetEnumerator() | ForEach-Object { "$($_.Key)`t$($_.Value)" }), $enc)
+        (Get-Date).ToString('o') | Set-Content $stamp
+        Say ("    도메인 {0:N0}개 / IP {1:N0}개 / 파일 해시 {2:N0}개 업데이트" -f $domains.Count, $ips.Count, $hashes.Count) DarkGray
+        Write-Log "위협정보 업데이트: 도메인 $($domains.Count), IP $($ips.Count), 해시 $($hashes.Count)"
+    }
+    return $ok
+}
+
+function Import-ThreatIntel {
+    foreach ($pair in @(@('Domains', 'domains.txt'), @('IPs', 'ips.txt'), @('Hashes', 'sha256.txt'))) {
+        $f = Join-Path $IntelDir $pair[1]
+        $h = @{}
+        if (Test-Path $f) {
+            foreach ($line in [IO.File]::ReadAllLines($f)) { $i = $line.IndexOf("`t"); if ($i -gt 0) { $h[$line.Substring(0, $i)] = $line.Substring($i + 1) } }
+        }
+        $script:Intel[$pair[0]] = $h
+    }
+    $stamp = Join-Path $IntelDir 'updated.txt'
+    if (Test-Path $stamp) { $script:Intel.Updated = [datetime]::Parse((Get-Content $stamp -TotalCount 1)) }
+}
+
+# 악성 해시인지 (자체 규칙 + 위협 정보)
+function Get-BadHashName([string]$hash) {
+    if (-not $hash) { return $null }
+    $hash = $hash.ToUpper()
+    $n = $script:Rules.iocHashes.$hash
+    if ($n) { return $n }
+    if ($script:Intel.Hashes.ContainsKey($hash)) { return 'ThreatFox: ' + $script:Intel.Hashes[$hash] }
+    return $null
+}
+# 악성 도메인인지 (상위 도메인까지 확인)
+function Get-BadDomainName([string]$d) {
+    if (-not $d) { return $null }
+    $d = $d.ToLower().TrimEnd('.')
+    foreach ($x in $script:Rules.iocDomains) { if ($d -eq $x -or $d.EndsWith('.' + $x)) { return '자체 규칙' } }
+    $parts = $d.Split('.')
+    for ($i = 0; $i -le $parts.Count - 2; $i++) {
+        $s = ($parts[$i..($parts.Count - 1)] -join '.')
+        if ($script:Intel.Domains.ContainsKey($s)) { return $script:Intel.Domains[$s] }
+    }
+    return $null
+}
+
+# ───────────────────────── 예외 목록 (사용자 전용, 규칙 업데이트에도 유지) ─────────────────────────
+function Get-Whitelist {
+    if (Test-Path $WhitelistPath) {
+        $w = Get-Content $WhitelistPath -Raw -Encoding UTF8 | ConvertFrom-Json
+        return [pscustomobject]@{ Targets = @($w.Targets | Where-Object { $_ }); PathPatterns = @($w.PathPatterns | Where-Object { $_ }) }
+    }
+    return [pscustomobject]@{ Targets = @(); PathPatterns = @() }
+}
+function Save-Whitelist($w) {
+    [ordered]@{ Targets = @($w.Targets); PathPatterns = @($w.PathPatterns) } | ConvertTo-Json | Set-Content $WhitelistPath -Encoding UTF8
+}
+function Add-ToWhitelist([string]$target) {
+    if (-not $target) { return }
+    $w = Get-Whitelist
+    if ($w.Targets -notcontains $target) { $w.Targets += $target; Save-Whitelist $w }
+    Write-Log "예외 등록: $target"
+}
+function Test-Whitelisted($f) {
+    $w = $script:Whitelist
+    if ($w.Targets -contains $f.Target) { return $true }
+    foreach ($p in $w.PathPatterns) { if ($f.Target -like $p) { return $true } }
+    foreach ($p in $script:Rules.exceptions) { if ($f.Target -match $p) { return $true } }
+    return $false
+}
+
+function Test-UserWritable([string]$p) {
+    if (-not $p) { return $false }
+    return ($p -match '\\AppData\\|\\Temp\\|^[A-Za-z]:\\ProgramData\\|\\Users\\Public\\|\\Downloads\\|\\Desktop\\')
+}
+function Test-Trusted([string]$p) {
+    if (-not $p) { return $false }
+    foreach ($e in $script:Rules.trustedPaths) { if ($p -match $e) { return $true } }
+    return $false
+}
+function Test-Excluded([string]$p) {
+    foreach ($e in $script:Rules.excludePaths) { if ($p -match $e) { return $true } }
+    return $false
+}
+
+# 명령줄에서 실제 실행 파일 경로 뽑기
+function Get-ExePath([string]$cmd) {
+    if (-not $cmd) { return $null }
+    try { return (Get-ExePathCore $cmd) } catch { return $null }   # 이상한 경로가 있어도 검사는 계속
+}
+function Get-ExePathCore([string]$cmd) {
+    $c = [Environment]::ExpandEnvironmentVariables($cmd.Trim()) -replace '""', ''
+    $p = $null
+    if ($c -match '^"([^"]+)"') { $p = $matches[1] }
+    else {
+        $parts = $c -split ' '
+        $acc = ''; $cand = $null
+        foreach ($t in $parts) {
+            if ($acc) { $acc += ' ' + $t } else { $acc = $t }
+            if (Test-Path -LiteralPath $acc -PathType Leaf) { $p = $acc; break }
+            if (-not $cand -and $acc -match '\.(exe|dll|bat|cmd|ps1|vbs|js|lnk|scr|com)$') { $cand = $acc }
+        }
+        if (-not $p) { if ($cand) { $p = $cand } else { $p = $parts[0] } }
+    }
+    $leaf = Split-Path $p -Leaf
+    if ($leaf -match '^(rundll32|regsvr32|wscript|cscript|mshta)(\.exe)?$') {
+        if ($c -match '"?([A-Za-z]:\\[^",]+?\.(dll|vbs|js|hta|jse|wsf|ocx|cpl))') { return $matches[1] }
+    }
+    if (-not [IO.Path]::IsPathRooted($p)) {
+        $w = Get-Command $p -ErrorAction SilentlyContinue
+        if ($w) { $p = $w.Source }
+    }
+    return $p
+}
+
+# 실행 항목 위험도 평가
+function Measure-Entry([string]$cmd, [string]$valueName) {
+    $reasons = New-Object System.Collections.Generic.List[string]
+    $score = 0
+    $path = Get-ExePath $cmd
+    $exists = $path -and (Test-Path -LiteralPath $path -PathType Leaf)
+    $leaf = ''
+    if ($path) { $leaf = Split-Path $path -Leaf }
+
+    $trusted = Test-Trusted $path
+    $sigValid = $false
+    if ($exists) {
+        $hash = Get-Sha256 $path
+        $bad = Get-BadHashName $hash
+        if ($bad) { $score += 10; $reasons.Add('알려진 악성코드: ' + $bad) }
+    }
+    if (-not $trusted) {
+        if (Test-UserWritable $path) { $score += 1; $reasons.Add('사용자 폴더(AppData 등)에서 실행') }
+        if ($exists) {
+            $sig = Get-Sig $path
+            $sigValid = [bool]$sig.Valid
+            if (-not $sigValid) { $score += 2; $reasons.Add('디지털 서명 없음') }
+        }
+    }
+    $isWinDir = $path -match '^[A-Za-z]:\\Windows\\'
+    if ($leaf -and -not $isWinDir -and -not $trusted -and -not $sigValid -and ($script:Rules.systemNames -contains $leaf)) {
+        $score += 3; $reasons.Add("윈도우 시스템 파일 이름($leaf) 위장")
+    }
+    if ($valueName) {
+        foreach ($pat in $script:Rules.systemLikeValueNames) {
+            if ($valueName -match $pat -and -not $isWinDir) { $score += 1; $reasons.Add("윈도우 보안 항목처럼 보이는 이름($valueName)"); break }
+        }
+    }
+    $badArgs = @()
+    foreach ($a in $script:Rules.suspiciousArgs) {
+        if ($cmd -match $a.pattern) { $score += 3; $reasons.Add('의심 옵션: ' + $a.desc); $badArgs += $a.pattern }
+    }
+    return [pscustomobject]@{ Score = $score; Reasons = $reasons; Path = $path; Exists = $exists; BadArgs = $badArgs }
+}
+
+function Get-Severity([int]$score) {
+    if ($score -ge 5) { return '높음' }
+    if ($score -ge 3) { return '중간' }
+    return $null
+}
+
+# ───────────────────────── 발견 항목 ─────────────────────────
+$script:Findings = New-Object System.Collections.Generic.List[object]
+function Add-Finding {
+    param($Severity, $Category, $Title, $Detail, $Target, $Fix, $Data)
+    foreach ($f in $script:Findings) { if ($f.Fix -eq $Fix -and $f.Target -eq $Target -and $Target) { return } }
+    $script:Findings.Add([pscustomobject]@{
+            Severity = $Severity; Category = $Category; Title = $Title; Detail = $Detail
+            Target = $Target; Fix = $Fix; Data = $Data; Status = ''
+        })
+}
+function Get-SevRank($s) { switch ($s) { '높음' { 3 } '중간' { 2 } default { 1 } } }
+
+# ───────────────────────── 검사 모듈 ─────────────────────────
+function Get-SteamPath {
+    $p = (Get-ItemProperty 'HKCU:\Software\Valve\Steam').SteamPath
+    if ($p) { return ($p -replace '/', '\') }
+    foreach ($c in "${env:ProgramFiles(x86)}\Steam", "$env:ProgramFiles\Steam") { if (Test-Path "$c\steam.exe") { return $c } }
+    return $null
+}
+function Get-SteamLibraries([string]$steam) {
+    $libs = @("$steam\steamapps")
+    $vdf = "$steam\steamapps\libraryfolders.vdf"
+    if (Test-Path $vdf) {
+        Select-String -Path $vdf -Pattern '"path"\s+"(.+)"' | ForEach-Object {
+            $libs += (($_.Matches[0].Groups[1].Value -replace '\\\\', '\') + '\steamapps')
+        }
+    }
+    return ($libs | Select-Object -Unique)
+}
+
+# 모드 폴더 코드 위험도 평가
+function Measure-ModFolder([string]$dir) {
+    $score = 0; $hits = @{}
+    $files = Get-ChildItem $dir -Recurse -File | Where-Object { $script:Rules.modFileExtensions -contains $_.Extension.ToLower() -and $_.Length -lt 3MB }
+    foreach ($f in $files) {
+        $txt = [IO.File]::ReadAllText($f.FullName)
+        foreach ($mp in $script:Rules.modPatterns) {
+            if (-not $hits.ContainsKey($mp.desc) -and $txt -match $mp.pattern) { $hits[$mp.desc] = $f.Name; $score += $mp.weight }
+        }
+    }
+    $sev = $null
+    if ($score -ge $script:Rules.modHighScore) { $sev = '높음' } elseif ($score -ge $script:Rules.modMediumScore) { $sev = '중간' }
+    return [pscustomobject]@{ Score = $score; Severity = $sev; Hits = (($hits.GetEnumerator() | ForEach-Object { "$($_.Key)($($_.Value))" }) -join ', ') }
+}
+
+# 규칙 경로의 변수 풀기 (%LOCALAPPDATA% 같은 환경변수 + %STEAM%)
+function Expand-RulePath([string]$p) {
+    $steam = Get-SteamPath
+    if ($p -match '%STEAM%') { if (-not $steam) { return @() } ; $p = $p.Replace('%STEAM%', $steam) }
+    $p = [Environment]::ExpandEnvironmentVariables($p)
+    if ($p -match '[\*\?]') { return @(Get-ChildItem -Path $p -Force | Select-Object -ExpandProperty FullName) }
+    if (Test-Path -LiteralPath $p) { return @($p) }
+    return @()
+}
+
+# 규칙 1개가 이 PC에 해당하는지 확인 -> 해당하는 대상 목록 반환
+function Resolve-Signature($s) {
+    $hits = @()
+    switch ($s.type) {
+        { $_ -in 'file', 'directory' } {
+            foreach ($p in (Expand-RulePath $s.path)) {
+                $isDir = Test-Path -LiteralPath $p -PathType Container
+                if (($s.type -eq 'directory') -ne $isDir) { continue }
+                if ($s.sha256 -and (Get-Sha256 $p) -ne $s.sha256.ToUpper()) { continue }
+                $hits += [pscustomobject]@{ Target = $p; Fix = 'Quarantine'; Data = $null; Desc = $p }
+            }
+        }
+        'registry' {
+            if (-not (Test-Path $s.key)) { break }
+            if ($s.value) {
+                $props = Get-ItemProperty $s.key
+                foreach ($pr in $props.PSObject.Properties) {
+                    if ($pr.Name -match '^PS(Path|ParentPath|ChildName|Drive|Provider)$') { continue }
+                    if ($pr.Name -notlike $s.value) { continue }
+                    if ($s.data -and ([string]$pr.Value) -notmatch $s.data) { continue }
+                    $hits += [pscustomobject]@{ Target = "$($s.key)|$($pr.Name)"; Fix = 'RemoveRun'; Data = @{ Key = $s.key; Name = $pr.Name; Value = [string]$pr.Value; File = (Get-ExePath ([string]$pr.Value)) }; Desc = "$($s.key)\$($pr.Name) = $($pr.Value)" }
+                }
+            }
+            else {
+                $hits += [pscustomobject]@{ Target = $s.key; Fix = 'RemoveRegKey'; Data = @{ Key = $s.key }; Desc = $s.key }
+            }
+        }
+        'service' {
+            foreach ($svc in (Get-CimInstance Win32_Service | Where-Object { $_.Name -like $s.name })) {
+                if ($s.path -and $svc.PathName -notmatch $s.path) { continue }
+                $hits += [pscustomobject]@{ Target = $svc.Name; Fix = 'DisableService'; Data = @{ Name = $svc.Name; StartMode = $svc.StartMode }; Desc = "$($svc.Name): $($svc.PathName)" }
+            }
+        }
+        'task' {
+            foreach ($t in (Get-ScheduledTask | Where-Object { $_.TaskName -like $s.name -and $_.State -ne 'Disabled' })) {
+                $hits += [pscustomobject]@{ Target = ($t.TaskPath + $t.TaskName); Fix = 'DisableTask'; Data = @{ TaskPath = $t.TaskPath; TaskName = $t.TaskName }; Desc = ($t.TaskPath + $t.TaskName) }
+            }
+        }
+        'combo' {
+            # 모든 조건이 동시에 있을 때만 해당 (오탐 방지)
+            $all = @()
+            foreach ($sub in $s.all) {
+                $r = @(Resolve-Signature $sub)
+                if (-not $r.Count) { return @() }
+                $all += $r
+            }
+            $hits = $all
+        }
+    }
+    return $hits
+}
+
+function Scan-Signatures {
+    Say '  · 탐지 규칙 검사 (파일/폴더/레지스트리/서비스/예약작업/조합)'
+    foreach ($s in $script:Rules.signatures) {
+        $hits = @(Resolve-Signature $s)
+        if (-not $hits.Count) { continue }
+        $sev = '중간'
+        if ($s.level -eq 'threat') { $sev = '높음' }
+        foreach ($h in $hits) {
+            Add-Finding $sev '탐지 규칙' "$($s.name): $(Split-Path $h.Desc -Leaf)" "$($h.Desc)`n규칙: $($s.id) $($s.desc)" $h.Target $h.Fix $h.Data
+        }
+    }
+}
+
+function Scan-NetworkIOC {
+    $n = $script:Intel.Domains.Count
+    $msg = '  · 악성 서버 접속 기록 (DNS 기록 / 현재 연결)'
+    if ($n) { $msg += " - 위협 정보 {0:N0}건과 대조" -f ($n + $script:Intel.IPs.Count) }
+    Say $msg
+    foreach ($e in (Get-DnsClientCache | Select-Object -ExpandProperty Entry -Unique)) {
+        $bad = Get-BadDomainName $e
+        if ($bad) {
+            Add-Finding '높음' '악성 서버 접속' "이 PC가 최근 악성 서버에 접속함: $e" "분류: $bad`n접속한 프로그램이 아직 남아 있을 수 있습니다. 다른 항목을 모두 치료하고 재부팅한 뒤 다시 검사하세요." "dns:$e" 'None' $null
+        }
+    }
+    $badIPs = @{}
+    foreach ($ip in $script:Rules.iocIPs) { $badIPs[$ip] = '자체 규칙' }
+    foreach ($c in (Get-NetTCPConnection -State Established)) {
+        $ip = $c.RemoteAddress
+        $name = $null
+        if ($badIPs.ContainsKey($ip)) { $name = $badIPs[$ip] } elseif ($script:Intel.IPs.ContainsKey($ip)) { $name = $script:Intel.IPs[$ip] }
+        if ($name) {
+            $proc = Get-Process -Id $c.OwningProcess
+            Add-Finding '높음' '악성 서버 접속' "지금 악성 서버($ip)와 연결 중: $($proc.Name)" "분류: $name`n프로그램: $($proc.Path)" "conn:$ip" 'None' $null
+            if ($proc.Path -and (Test-UserWritable $proc.Path)) {
+                Add-Finding '높음' '악성 서버 접속' "악성 서버와 통신하는 프로그램: $($proc.Name)" $proc.Path $proc.Path 'Quarantine' $null
+            }
+        }
+    }
+}
+
+function Scan-Startup {
+    Say '  · 시작프로그램(레지스트리/시작폴더/예약작업/서비스)'
+    $keys = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run', 'HKCU:\Software\Microsoft\Windows\CurrentVersion\RunOnce',
+    'HKLM:\Software\Microsoft\Windows\CurrentVersion\Run', 'HKLM:\Software\Microsoft\Windows\CurrentVersion\RunOnce',
+    'HKLM:\Software\WOW6432Node\Microsoft\Windows\CurrentVersion\Run'
+    foreach ($k in $keys) {
+        $props = Get-ItemProperty $k
+        if (-not $props) { continue }
+        foreach ($pr in $props.PSObject.Properties) {
+            if ($pr.Name -match '^PS(Path|ParentPath|ChildName|Drive|Provider)$') { continue }
+            $val = [string]$pr.Value
+            $m = Measure-Entry $val $pr.Name
+            if (-not $m.Exists -and (Test-UserWritable $m.Path)) {
+                Add-Finding '낮음' '시작프로그램' "파일이 없는 시작 항목: $($pr.Name)" $val "$k|$($pr.Name)" 'RemoveRun' @{Key = $k; Name = $pr.Name; Value = $val }
+                continue
+            }
+            $sev = Get-Severity $m.Score
+            if (-not $sev) { continue }
+            $detail = "$val`n이유: " + ($m.Reasons -join ', ')
+            # 정상 프로그램에 위험 옵션만 붙은 경우 -> 옵션만 제거
+            $onlyArgs = ($m.BadArgs.Count -gt 0) -and ($m.Score - 3 * $m.BadArgs.Count -le 0)
+            if ($onlyArgs) {
+                $clean = $val
+                foreach ($b in $m.BadArgs) { $clean = [regex]::Replace($clean, '\s*' + $b + '(\s+\S+)?', '') }
+                Add-Finding $sev '시작프로그램' "위험한 실행 옵션: $($pr.Name)" $detail "$k|$($pr.Name)" 'SetRun' @{Key = $k; Name = $pr.Name; Value = $val; NewValue = $clean.Trim() }
+            }
+            else {
+                Add-Finding $sev '시작프로그램' "의심스러운 자동 실행: $($pr.Name)" $detail "$k|$($pr.Name)" 'RemoveRun' @{Key = $k; Name = $pr.Name; Value = $val; File = $m.Path }
+            }
+        }
+    }
+
+    # 시작 폴더 + 바로가기(.lnk) 옵션 위장
+    $sh = New-Object -ComObject WScript.Shell
+    $lnkDirs = "$env:APPDATA\Microsoft\Windows\Start Menu", "$env:ProgramData\Microsoft\Windows\Start Menu",
+    "$env:USERPROFILE\Desktop", "$env:PUBLIC\Desktop", "$env:APPDATA\Microsoft\Internet Explorer\Quick Launch"
+    $startupDirs = "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\Startup", "$env:ProgramData\Microsoft\Windows\Start Menu\Programs\Startup"
+    foreach ($f in (Get-ChildItem $lnkDirs -Recurse -Filter *.lnk -Force)) {
+        $l = $sh.CreateShortcut($f.FullName)
+        $inStartup = $false
+        foreach ($s in $startupDirs) { if ($f.FullName.StartsWith($s, 'OrdinalIgnoreCase')) { $inStartup = $true } }
+        $cmd = '"' + $l.TargetPath + '" ' + $l.Arguments
+        $m = Measure-Entry $cmd $null
+        if ($m.BadArgs.Count -gt 0) {
+            $clean = $l.Arguments
+            foreach ($b in $m.BadArgs) { $clean = [regex]::Replace($clean, '\s*' + $b + '(\s+\S+)?', '') }
+            Add-Finding '중간' '바로가기' "바로가기에 위험한 옵션: $($f.Name)" "$($f.FullName)`n옵션: $($l.Arguments)" $f.FullName 'FixShortcut' @{Lnk = $f.FullName; Args = $l.Arguments; NewArgs = $clean.Trim() }
+        }
+        elseif ($inStartup) {
+            $sev = Get-Severity $m.Score
+            if ($sev) { Add-Finding $sev '시작프로그램' "의심스러운 시작폴더 항목: $($f.Name)" ($cmd + "`n이유: " + ($m.Reasons -join ', ')) $f.FullName 'Quarantine' $null }
+        }
+    }
+    foreach ($s in $startupDirs) {
+        Get-ChildItem $s -File -Force | Where-Object { $_.Extension -match '\.(exe|bat|cmd|vbs|js|ps1|scr|hta)$' } | ForEach-Object {
+            Add-Finding '중간' '시작프로그램' "시작폴더에 실행파일 직접 있음: $($_.Name)" $_.FullName $_.FullName 'Quarantine' $null
+        }
+    }
+
+    # IFEO 디버거 가로채기: 어떤 프로그램이든 실행될 때 다른 프로그램이 대신 실행되게 하는 수법
+    $ifeo = 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options'
+    $ifeoKeys = @()
+    try { $ifeoKeys = [Microsoft.Win32.Registry]::LocalMachine.OpenSubKey('SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options').GetSubKeyNames() } catch {}
+    foreach ($n in $ifeoKeys) {
+        try {
+            $sub = [Microsoft.Win32.Registry]::LocalMachine.OpenSubKey("SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\$n")
+            $dbg = $sub.GetValue('Debugger')
+            if ($dbg) {
+                $sev = '높음'
+                if ($dbg -match 'vsjitdebugger|windbg|procexp|devenv') { $sev = '낮음' }   # 개발/관리 도구
+                Add-Finding $sev '레지스트리' "실행 가로채기(IFEO): $n" "$n 을 실행하면 대신 실행되는 것: $dbg" "$ifeo\$n|Debugger" 'RemoveRun' @{ Key = "$ifeo\$n"; Name = 'Debugger'; Value = $dbg }
+            }
+        }
+        catch {}
+    }
+
+    # 예약 작업 (Microsoft 기본 작업 제외)
+    foreach ($t in (Get-ScheduledTask | Where-Object { $_.TaskPath -notlike '\Microsoft\*' -and $_.State -ne 'Disabled' })) {
+        foreach ($a in $t.Actions) {
+            if (-not $a.Execute) { continue }
+            $cmd = '"' + $a.Execute + '" ' + $a.Arguments
+            $m = Measure-Entry $cmd $t.TaskName
+            $sev = Get-Severity $m.Score
+            if ($sev) {
+                Add-Finding $sev '예약 작업' "의심스러운 예약 작업: $($t.TaskName)" ($cmd + "`n이유: " + ($m.Reasons -join ', ')) ($t.TaskPath + $t.TaskName) 'DisableTask' @{TaskPath = $t.TaskPath; TaskName = $t.TaskName }
+            }
+        }
+    }
+
+    # 서비스
+    foreach ($svc in (Get-CimInstance Win32_Service | Where-Object { $_.PathName })) {
+        $m = Measure-Entry $svc.PathName $svc.Name
+        if (-not (Test-UserWritable $m.Path) -and $m.Score -lt 10) { continue }
+        $sev = Get-Severity $m.Score
+        if ($sev) {
+            Add-Finding $sev '서비스' "의심스러운 서비스: $($svc.DisplayName)" ($svc.PathName + "`n이유: " + ($m.Reasons -join ', ')) $svc.Name 'DisableService' @{Name = $svc.Name; StartMode = $svc.StartMode }
+        }
+    }
+}
+
+function Scan-Steam([bool]$deep) {
+    $steam = Get-SteamPath
+    if (-not $steam) { return }
+    Say '  · 스팀(원격 조종 통로, DLL 위장, 변조 파일, 창작마당 모드)'
+
+    $flag = Join-Path $steam '.cef-enable-remote-debugging'
+    if (Test-Path -LiteralPath $flag) {
+        Add-Finding '높음' '스팀' '스팀 원격 조종 통로 활성화 파일' "$flag`n스팀을 켤 때마다 다른 프로그램이 스팀을 조종할 수 있는 포트가 열립니다." $flag 'Quarantine' $null
+    }
+    $cfg = Join-Path $steam 'steam.cfg'
+    if ((Test-Path $cfg) -and (Select-String -Path $cfg -Pattern 'BootStrapperInhibit' -Quiet)) {
+        Add-Finding '중간' '스팀' '스팀 자동 업데이트 차단 파일' "$cfg`n변조된 스팀 파일이 원래대로 복구되지 못하게 막습니다." $cfg 'Quarantine' $null
+    }
+    # 스팀 폴더 DLL 위장 (서명 없는 DLL)
+    foreach ($dll in (Get-ChildItem $steam -File -Force -Filter *.dll)) {
+        $sig = Get-Sig $dll.FullName
+        if ($sig.Valid) { continue }
+        $sev = '중간'; $why = '서명 없는 DLL이 스팀 폴더에 있음'
+        if ($script:Rules.hijackDllNames -contains $dll.Name.ToLower()) { $sev = '높음'; $why = "윈도우 DLL 이름($($dll.Name))으로 위장해 스팀 실행 시 같이 로드됨" }
+        Add-Finding $sev '스팀' "스팀 폴더의 의심 DLL: $($dll.Name)" "$($dll.FullName)`n$why (생성 $($dll.CreationTime))" $dll.FullName 'Quarantine' $null
+    }
+    # 스팀 UI 변조
+    $ui = Join-Path $steam 'steamui'
+    if (Test-Path $ui) {
+        foreach ($js in (Get-ChildItem $ui -Recurse -File -Filter *.js)) {
+            foreach ($p in $script:Rules.steamuiPatterns) {
+                if (Select-String -LiteralPath $js.FullName -Pattern $p -Quiet) {
+                    Add-Finding '높음' '스팀' "변조된 스팀 화면 파일: $($js.Name)" "$($js.FullName)`n격리하면 스팀이 다음 실행 때 원본을 다시 받습니다." $js.FullName 'Quarantine' $null
+                    break
+                }
+            }
+        }
+    }
+    # 실행 중인 원격 디버그 포트
+    $dbg = Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match '--remote-debugging-port=(\d+)' }
+    foreach ($p in ($dbg | Group-Object Name)) {
+        $p.Group[0].CommandLine -match '--remote-debugging-port=(\d+)' | Out-Null
+        Add-Finding '중간' '원격 조종' "$($p.Name) 가 원격 조종 포트($($matches[1]))를 열고 실행 중" '위의 스팀/바로가기 항목을 치료한 뒤 프로그램을 다시 켜면 닫힙니다.' "port:$($p.Name)" 'None' $null
+    }
+
+    # 창작마당 모드 코드 검사
+    foreach ($lib in (Get-SteamLibraries $steam)) {
+        $ws = Join-Path $lib 'workshop\content'
+        if (-not (Test-Path $ws)) { continue }
+        foreach ($app in (Get-ChildItem $ws -Directory)) {
+            foreach ($item in (Get-ChildItem $app.FullName -Directory)) {
+                if (-not $deep -and $item.LastWriteTime -lt (Get-Date).AddDays(-$script:Rules.recentDaysFull)) { continue }
+                $r = Measure-ModFolder $item.FullName
+                $sev = $r.Severity
+                if ($sev) {
+                    $list = $r.Hits
+                    Add-Finding $sev '창작마당 모드' "의심스러운 모드: 게임 $($app.Name) / 아이템 $($item.Name)" "$($item.FullName)`n발견: $list`n스팀에서 이 모드 구독을 꼭 취소하세요: https://steamcommunity.com/sharedfiles/filedetails/?id=$($item.Name)" $item.FullName 'Quarantine' $null
+                }
+            }
+        }
+    }
+}
+
+function Scan-Network {
+    Say '  · 프록시 / hosts 파일'
+    $is = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Internet Settings'
+    $v = Get-ItemProperty $is
+    if ($v.ProxyEnable -eq 1 -or $v.AutoConfigURL) {
+        $d = "프록시: $($v.ProxyServer)  자동구성: $($v.AutoConfigURL)"
+        Add-Finding '중간' '네트워크' '인터넷 프록시가 설정되어 있음' "$d`n직접 설정한 게 아니라면 인터넷 내용을 엿보는 악성 설정일 수 있습니다." 'proxy' 'ResetProxy' @{ProxyEnable = $v.ProxyEnable; ProxyServer = $v.ProxyServer; AutoConfigURL = $v.AutoConfigURL }
+    }
+    $hosts = "$env:SystemRoot\System32\drivers\etc\hosts"
+    $bad = @()
+    foreach ($line in (Get-Content $hosts)) {
+        $t = $line.Trim()
+        if (-not $t -or $t.StartsWith('#')) { continue }
+        foreach ($d in $script:Rules.protectedDomains) { if ($t -match ('\s(\S+\.)?' + [regex]::Escape($d) + '(\s|$)')) { $bad += $t; break } }
+    }
+    if ($bad.Count) {
+        Add-Finding '높음' '네트워크' 'hosts 파일이 주요 사이트 주소를 바꿔치기함' ($bad -join "`n") $hosts 'CleanHosts' @{Lines = $bad }
+    }
+}
+
+function Scan-Files([bool]$deep) {
+    $days = $script:Rules.recentDays; $depth = 3
+    if ($deep) { $days = $script:Rules.recentDaysFull; $depth = 6 }
+    Say "  · 최근 ${days}일 사이 사용자 폴더에 생긴 실행파일"
+    $since = (Get-Date).AddDays(-$days)
+    $roots = $env:LOCALAPPDATA, $env:APPDATA, $env:TEMP, $env:ProgramData, $env:PUBLIC, "$env:USERPROFILE\Downloads"
+    foreach ($r in $roots) {
+        $files = Get-ChildItem $r -Recurse -Depth $depth -File -Force | Where-Object { $_.Extension -match '^\.(exe|dll|scr|com|cpl)$' }
+        foreach ($f in $files) {
+            if ((Test-Excluded $f.FullName) -or (Test-Trusted $f.FullName)) { continue }
+            if ($f.Attributes -band [IO.FileAttributes]::ReparsePoint) { continue }
+            $isSysName = $script:Rules.systemNames -contains $f.Name
+            $recent = $f.CreationTime -ge $since
+            if (-not $isSysName -and -not $recent) { continue }
+            $hash = $null
+            if ($recent -or $isSysName) { $hash = Get-Sha256 $f.FullName }
+            $bad = Get-BadHashName $hash
+            if ($bad) {
+                Add-Finding '높음' '알려진 악성코드' "알려진 악성 파일: $($f.Name)" "$($f.FullName)`n$bad" $f.FullName 'Quarantine' @{Hash = $hash }
+                continue
+            }
+            $sig = Get-Sig $f.FullName
+            if ($sig.Valid) { continue }
+            if ($isSysName) {
+                Add-Finding '높음' '위장 파일' "윈도우 시스템 파일 이름 위장: $($f.Name)" "$($f.FullName)`n진짜 $($f.Name)은 Windows 폴더에만 있어야 합니다. 서명도 없습니다." $f.FullName 'Quarantine' @{Hash = $hash }
+            }
+            elseif ($f.Extension -ne '.dll') {
+                Add-Finding '낮음' '최근 파일' "서명 없는 새 실행파일: $($f.Name)" "$($f.FullName) (생성 $($f.CreationTime))`n직접 받은 프로그램이 아니라면 확인이 필요합니다." $f.FullName 'Quarantine' @{Hash = $hash }
+            }
+        }
+    }
+}
+
+function Scan-DefenderHealth {
+    Say '  · Windows Defender 상태 / 예외 설정'
+    $st = Get-MpComputerStatus
+    if (-not $st) {
+        Add-Finding '중간' 'Defender' 'Windows Defender 상태를 읽을 수 없음' '다른 백신이 설치되어 있거나 Defender가 꺼져 있습니다.' 'defender' 'None' $null
+        return
+    }
+    if (-not $st.RealTimeProtectionEnabled) {
+        Add-Finding '높음' 'Defender' '실시간 보호가 꺼져 있음' '악성코드가 백신을 끄는 경우가 많습니다. 치료하면 다시 켭니다. (다른 백신을 쓰는 중이면 정상일 수 있음)' 'rtp' 'EnableRTP' $null
+    }
+    $pref = Get-MpPreference
+    $exList = @()
+    foreach ($x in $pref.ExclusionPath) { if ($x -and $x -notmatch '^N/A') { $exList += [pscustomobject]@{Type = 'Path'; Value = $x } } }
+    foreach ($x in $pref.ExclusionProcess) { if ($x -and $x -notmatch '^N/A') { $exList += [pscustomobject]@{Type = 'Process'; Value = $x } } }
+    foreach ($x in $pref.ExclusionExtension) { if ($x -and $x -notmatch '^N/A') { $exList += [pscustomobject]@{Type = 'Extension'; Value = $x } } }
+    foreach ($e in $exList) {
+        $sev = '중간'
+        if ((Test-UserWritable $e.Value) -or $e.Value -match '^[A-Za-z]:\\?$' -or $e.Type -eq 'Extension') { $sev = '높음' }
+        Add-Finding $sev 'Defender' "Defender 검사 예외: $($e.Value)" "종류: $($e.Type)`n악성코드는 자기 자신을 예외로 등록해 숨습니다. 직접 등록한 게 아니면 제거하세요." "excl:$($e.Type):$($e.Value)" 'RemoveExclusion' @{Type = $e.Type; Value = $e.Value }
+    }
+    if (($pref.ExclusionPath -join '') -match 'N/A') {
+        Say '    (관리자 권한이 아니라 예외 목록을 확인하지 못했습니다)' DarkYellow
+    }
+}
+
+function Invoke-Defender([bool]$deep) {
+    Say '  · Windows Defender 엔진 최신 업데이트'
+    Update-MpSignature | Out-Null
+    $st = Get-MpComputerStatus
+    if ($st) { Say ("    엔진 정의 버전 {0} ({1:yyyy-MM-dd HH:mm})" -f $st.AntivirusSignatureVersion, $st.AntivirusSignatureLastUpdated) DarkGray }
+    $type = 'QuickScan'
+    if ($deep) { $type = 'FullScan'; Say '  · Defender 전체 검사 중... (30분~수 시간 걸릴 수 있습니다)' Yellow }
+    else { Say '  · Defender 빠른 검사 중... (수 분)' }
+    $start = Get-Date
+    Start-MpScan -ScanType $type
+    foreach ($t in (Get-MpThreatDetection | Where-Object { $_.InitialDetectionTime -ge $start.AddDays(-1) })) {
+        $name = (Get-MpThreat | Where-Object ThreatID -eq $t.ThreatID).ThreatName
+        $res = ($t.Resources -join "`n")
+        $done = '처리 완료(Defender가 격리함)'
+        if (-not $t.ActionSuccess) { $done = '처리 실패 - Windows 보안에서 직접 확인 필요' }
+        Add-Finding '높음' 'Defender 탐지' "Defender 탐지: $name" "$res`n$done" "mp:$($t.ThreatID):$res" 'None' $null
+        if ($t.ActionSuccess) { $script:Findings[$script:Findings.Count - 1].Status = 'Defender가 치료함' }
+    }
+}
+
+function Invoke-OnlineLookup {
+    if (-not $script:Config.OnlineHashLookup -or -not $script:Config.MalwareBazaarAuthKey) { return }
+    Say '  · 의심 파일 해시 온라인 조회 (MalwareBazaar)'
+    foreach ($f in $script:Findings) {
+        if ($f.Fix -ne 'Quarantine' -or -not (Test-Path -LiteralPath $f.Target -PathType Leaf)) { continue }
+        $h = $null
+        if ($f.Data -and $f.Data.Hash) { $h = $f.Data.Hash } else { $h = Get-Sha256 $f.Target }
+        if (-not $h) { continue }
+        try {
+            $r = Invoke-RestMethod -Method Post -Uri 'https://mb-api.abuse.ch/api/v1/' -Headers @{ 'Auth-Key' = $script:Config.MalwareBazaarAuthKey } -Body @{ query = 'get_info'; hash = $h } -TimeoutSec 15
+            if ($r.query_status -eq 'ok') {
+                $sigName = $r.data[0].signature
+                $f.Severity = '높음'
+                $f.Detail += "`n[온라인 조회] 전 세계 악성코드 DB에 등록됨: $sigName"
+            }
+        }
+        catch { }
+    }
+}
+
+# ───────────────────────── 격리 / 치료 / 복구 ─────────────────────────
+function New-QEntry($type, $original, $restore) {
+    $id = '{0:yyyyMMdd_HHmmss}_{1}' -f (Get-Date), ([guid]::NewGuid().ToString().Substring(0, 6))
+    $dir = Join-Path $QuarantineDir $id
+    New-Item -ItemType Directory $dir | Out-Null
+    $meta = [ordered]@{ Id = $id; Type = $type; Original = $original; Target = $script:CurrentTarget; Date = (Get-Date).ToString('s'); Restore = $restore }
+    $meta | ConvertTo-Json -Depth 5 | Set-Content (Join-Path $dir 'meta.json') -Encoding UTF8
+    return $dir
+}
+
+function Stop-ProcessesUsing([string]$path) {
+    Get-CimInstance Win32_Process | Where-Object { $_.ExecutablePath -and $_.ExecutablePath.StartsWith($path, 'OrdinalIgnoreCase') } |
+    ForEach-Object { Stop-Process -Id $_.ProcessId -Force }
+}
+
+function Move-ToQuarantine([string]$path) {
+    if (-not (Test-Path -LiteralPath $path)) { return $true }
+    Stop-ProcessesUsing $path
+    $steam = Get-SteamPath
+    if ($steam -and $path.StartsWith($steam, 'OrdinalIgnoreCase')) {
+        Get-Process steam, steamwebhelper | Stop-Process -Force
+        Start-Sleep -Milliseconds 800
+    }
+    $hash = $null
+    if (Test-Path -LiteralPath $path -PathType Leaf) { $hash = Get-Sha256 $path }
+    $dir = New-QEntry 'file' $path @{ Hash = $hash }
+    $dest = Join-Path $dir 'payload'
+    try { Move-Item -LiteralPath $path -Destination $dest -Force -ErrorAction Stop }
+    catch {
+        try { Copy-Item -LiteralPath $path -Destination $dest -Recurse -Force -ErrorAction Stop; Remove-Item -LiteralPath $path -Recurse -Force -ErrorAction Stop }
+        catch { Remove-Item $dir -Recurse -Force; return $false }
+    }
+    # 실행 못 하게 확장자 변경
+    Get-ChildItem $dest -Recurse -File -Force | Where-Object { $_.Extension -match '\.(exe|dll|scr|bat|cmd|ps1|vbs|js|com)$' } |
+    ForEach-Object { Rename-Item -LiteralPath $_.FullName -NewName ($_.Name + '.quar') }
+    if (Test-Path -LiteralPath $dest -PathType Leaf) { if ($dest -notmatch '\.quar$') { Rename-Item $dest 'payload.quar' } }
+    Write-Log "격리: $path"
+    return $true
+}
+
+function Invoke-Fix($f) {
+    $d = $f.Data
+    $script:CurrentTarget = $f.Target
+    switch ($f.Fix) {
+        'Quarantine' { return (Move-ToQuarantine $f.Target) }
+        'EnableRTP' {
+            Set-MpPreference -DisableRealtimeMonitoring $false
+            Write-Log 'Defender 실시간 보호 켬'
+            return [bool](Get-MpComputerStatus).RealTimeProtectionEnabled
+        }
+        'RemoveRegKey' {
+            $dir = New-QEntry 'regkey' $d.Key @{ Key = $d.Key }
+            $regPath = $d.Key -replace '^HKCU:\\', 'HKCU\' -replace '^HKLM:\\', 'HKLM\'
+            reg export $regPath (Join-Path $dir 'backup.reg') /y | Out-Null
+            Remove-Item -Path $d.Key -Recurse -Force
+            Write-Log "레지스트리 키 제거: $($d.Key)"
+            return (-not (Test-Path $d.Key))
+        }
+        'RemoveRun' {
+            New-QEntry 'run' "$($d.Key)\$($d.Name)" @{ Key = $d.Key; Name = $d.Name; Value = $d.Value } | Out-Null
+            Remove-ItemProperty -Path $d.Key -Name $d.Name
+            if ($d.File -and (Test-Path -LiteralPath $d.File) -and (Test-UserWritable $d.File)) { Move-ToQuarantine $d.File | Out-Null }
+            Write-Log "시작항목 제거: $($d.Key)\$($d.Name)"
+            return $true
+        }
+        'SetRun' {
+            New-QEntry 'run' "$($d.Key)\$($d.Name)" @{ Key = $d.Key; Name = $d.Name; Value = $d.Value } | Out-Null
+            Set-ItemProperty -Path $d.Key -Name $d.Name -Value $d.NewValue
+            Write-Log "시작항목 옵션 제거: $($d.Name) -> $($d.NewValue)"
+            return $true
+        }
+        'FixShortcut' {
+            New-QEntry 'shortcut' $d.Lnk @{ Lnk = $d.Lnk; Args = $d.Args } | Out-Null
+            $sh = New-Object -ComObject WScript.Shell
+            $l = $sh.CreateShortcut($d.Lnk); $l.Arguments = $d.NewArgs; $l.Save()
+            Write-Log "바로가기 옵션 제거: $($d.Lnk)"
+            return $true
+        }
+        'DisableTask' {
+            New-QEntry 'task' ($d.TaskPath + $d.TaskName) @{ TaskPath = $d.TaskPath; TaskName = $d.TaskName } | Out-Null
+            Disable-ScheduledTask -TaskPath $d.TaskPath -TaskName $d.TaskName | Out-Null
+            Write-Log "예약작업 비활성화: $($d.TaskName)"
+            return $true
+        }
+        'DisableService' {
+            New-QEntry 'service' $d.Name @{ Name = $d.Name; StartMode = $d.StartMode } | Out-Null
+            Stop-Service -Name $d.Name -Force
+            Set-Service -Name $d.Name -StartupType Disabled
+            Write-Log "서비스 비활성화: $($d.Name)"
+            return $true
+        }
+        'ResetProxy' {
+            New-QEntry 'proxy' 'Internet Settings' $d | Out-Null
+            $is = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Internet Settings'
+            Set-ItemProperty $is -Name ProxyEnable -Value 0
+            Remove-ItemProperty $is -Name AutoConfigURL
+            Write-Log '프록시 초기화'
+            return $true
+        }
+        'CleanHosts' {
+            $hosts = "$env:SystemRoot\System32\drivers\etc\hosts"
+            $dir = New-QEntry 'hosts' $hosts @{}
+            Copy-Item $hosts (Join-Path $dir 'hosts.bak')
+            $new = foreach ($line in (Get-Content $hosts)) { if ($d.Lines -contains $line.Trim()) { '# [ZeroGuard 차단] ' + $line } else { $line } }
+            Set-Content $hosts $new -Encoding ASCII
+            ipconfig /flushdns | Out-Null
+            Write-Log 'hosts 정리'
+            return $true
+        }
+        'RemoveExclusion' {
+            New-QEntry 'exclusion' $d.Value @{ Type = $d.Type; Value = $d.Value } | Out-Null
+            switch ($d.Type) {
+                'Path' { Remove-MpPreference -ExclusionPath $d.Value }
+                'Process' { Remove-MpPreference -ExclusionProcess $d.Value }
+                'Extension' { Remove-MpPreference -ExclusionExtension $d.Value }
+            }
+            Write-Log "Defender 예외 제거: $($d.Value)"
+            return $true
+        }
+        default { return $false }
+    }
+}
+
+function Restore-Entry($dir) {
+    $m = Get-Content (Join-Path $dir 'meta.json') -Raw -Encoding UTF8 | ConvertFrom-Json
+    $r = $m.Restore
+    switch ($m.Type) {
+        'file' {
+            $src = Join-Path $dir 'payload'
+            if (-not (Test-Path $src)) { $src = Join-Path $dir 'payload.quar' }
+            if (Test-Path -LiteralPath $m.Original) { Say "  이미 같은 위치에 파일이 있어 복구하지 않았습니다: $($m.Original)" Yellow; return }
+            Get-ChildItem $src -Recurse -File -Force -Filter *.quar | ForEach-Object { Rename-Item -LiteralPath $_.FullName -NewName ($_.Name -replace '\.quar$', '') }
+            $src2 = $src -replace '\.quar$', ''
+            if (Test-Path $src2) { $src = $src2 }
+            $parent = Split-Path $m.Original -Parent
+            if (-not (Test-Path $parent)) { New-Item -ItemType Directory $parent -Force | Out-Null }
+            Move-Item -LiteralPath $src -Destination $m.Original -Force
+        }
+        'run' {
+            if (-not (Test-Path $r.Key)) { New-Item $r.Key -Force | Out-Null }
+            Set-ItemProperty -Path $r.Key -Name $r.Name -Value $r.Value
+        }
+        'shortcut' { $sh = New-Object -ComObject WScript.Shell; $l = $sh.CreateShortcut($r.Lnk); $l.Arguments = $r.Args; $l.Save() }
+        'task' { Enable-ScheduledTask -TaskPath $r.TaskPath -TaskName $r.TaskName | Out-Null }
+        'service' {
+            $mode = 'Manual'
+            if ($r.StartMode -eq 'Auto') { $mode = 'Automatic' } elseif ($r.StartMode -eq 'Disabled') { $mode = 'Disabled' }
+            Set-Service -Name $r.Name -StartupType $mode
+        }
+        'proxy' {
+            $is = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Internet Settings'
+            Set-ItemProperty $is -Name ProxyEnable -Value ([int]$r.ProxyEnable)
+            if ($r.ProxyServer) { Set-ItemProperty $is -Name ProxyServer -Value $r.ProxyServer }
+            if ($r.AutoConfigURL) { Set-ItemProperty $is -Name AutoConfigURL -Value $r.AutoConfigURL }
+        }
+        'hosts' { Copy-Item (Join-Path $dir 'hosts.bak') $m.Original -Force }
+        'regkey' { reg import (Join-Path $dir 'backup.reg') 2>$null | Out-Null }
+        'exclusion' {
+            switch ($r.Type) {
+                'Path' { Add-MpPreference -ExclusionPath $r.Value }
+                'Process' { Add-MpPreference -ExclusionProcess $r.Value }
+                'Extension' { Add-MpPreference -ExclusionExtension $r.Value }
+            }
+        }
+    }
+    Remove-Item $dir -Recurse -Force
+    Write-Log "복구: $($m.Type) $($m.Original)"
+    Say "  복구 완료: $($m.Original)" Green
+    if ($m.Target) {
+        $a = Read-Host '  다음 검사부터 이 항목을 예외로 둘까요? (Y/N)'
+        if ($a -match '^[Yy]') { Add-ToWhitelist $m.Target; Say '  예외 목록에 추가했습니다.' Green }
+    }
+}
+
+function Show-Whitelist {
+    $w = Get-Whitelist
+    $all = @($w.Targets)
+    if (-not $all.Count) { Say '  예외로 등록된 항목이 없습니다.' Green; Say "  (검사 결과에서 W번호 를 입력하면 예외로 등록됩니다)" DarkGray; return }
+    $i = 0
+    foreach ($t in $all) { $i++; Say ("  [{0}] {1}" -f $i, $t) }
+    $sel = Read-Host "`n  예외에서 뺄 번호 (쉼표로 여러 개, Enter=취소)"
+    if (-not $sel) { return }
+    $remove = @()
+    foreach ($n in ($sel -split ',')) { $k = 0; if ([int]::TryParse($n.Trim(), [ref]$k) -and $k -ge 1 -and $k -le $all.Count) { $remove += $all[$k - 1] } }
+    $w.Targets = @($all | Where-Object { $remove -notcontains $_ })
+    Save-Whitelist $w
+    Say "  $($remove.Count)개를 예외에서 뺐습니다." Green
+}
+
+function Show-Quarantine {
+    $entries = @(Get-ChildItem $QuarantineDir -Directory | Sort-Object Name -Descending)
+    if (-not $entries.Count) { Say '  격리된 항목이 없습니다.' Green; return }
+    $i = 0
+    $metas = foreach ($e in $entries) {
+        $i++
+        $m = Get-Content (Join-Path $e.FullName 'meta.json') -Raw -Encoding UTF8 | ConvertFrom-Json
+        Say ("  [{0}] {1}  {2,-9} {3}" -f $i, ($m.Date -replace 'T', ' '), $m.Type, $m.Original)
+        $e.FullName
+    }
+    $sel = Read-Host "`n  복구할 번호 (쉼표로 여러 개, Enter=취소)"
+    if (-not $sel) { return }
+    foreach ($n in ($sel -split ',')) {
+        $k = 0
+        if ([int]::TryParse($n.Trim(), [ref]$k) -and $k -ge 1 -and $k -le $entries.Count) { Restore-Entry @($metas)[$k - 1] }
+    }
+}
+
+# ───────────────────────── 업데이트 ─────────────────────────
+function Update-Rules([bool]$verbose) {
+    if (-not $script:Config.RulesUrl) {
+        if ($verbose) { Say '  규칙 업데이트 주소(RulesUrl)가 설정되지 않아 로컬 규칙을 사용합니다. (README 참고)' DarkYellow }
+        return
+    }
+    try {
+        $tmp = Join-Path $env:TEMP ('zg_rules_' + [guid]::NewGuid().ToString() + '.json')
+        Invoke-WebRequest -Uri $script:Config.RulesUrl -OutFile $tmp -UseBasicParsing -TimeoutSec 20
+        $new = Get-Content $tmp -Raw -Encoding UTF8 | ConvertFrom-Json
+        if (-not $new.version -or -not $new.modPatterns -or -not $new.systemNames) { throw '규칙 파일 형식이 올바르지 않음' }
+        $cur = $script:Rules.version
+        if ([version]$new.version -gt [version]$cur) {
+            Copy-Item $RulesPath "$RulesPath.bak" -Force
+            Copy-Item $tmp $RulesPath -Force
+            $script:Rules = Get-Rules
+            Say "  탐지 규칙 업데이트: $cur -> $($new.version)" Green
+            Write-Log "규칙 업데이트 $cur -> $($new.version)"
+        }
+        elseif ($verbose) { Say "  탐지 규칙이 최신입니다 ($cur)" Green }
+        Remove-Item $tmp -Force
+    }
+    catch { Say "  규칙 업데이트 실패: $($_.Exception.Message) (기존 규칙 사용)" DarkYellow }
+}
+
+# ───────────────────────── 보고서 ─────────────────────────
+function Write-Report([string]$modeName, [timespan]$elapsed) {
+    $enc = { param($s) [System.Net.WebUtility]::HtmlEncode([string]$s) -replace "`n", '<br>' }
+    $rows = foreach ($f in ($script:Findings | Sort-Object @{e = { Get-SevRank $_.Severity }; Descending = $true })) {
+        $cls = switch ($f.Severity) { '높음' { 'h' } '중간' { 'm' } default { 'l' } }
+        "<tr><td class='$cls'>$($f.Severity)</td><td>$(& $enc $f.Category)</td><td><b>$(& $enc $f.Title)</b><div class='d'>$(& $enc $f.Detail)</div></td><td>$(& $enc $f.Status)</td></tr>"
+    }
+    if (-not $rows) { $rows = "<tr><td colspan='4' style='text-align:center;padding:24px'>발견된 위협이 없습니다.</td></tr>" }
+    $st = Get-MpComputerStatus
+    $html = @"
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>ZeroGuard 검사 보고서</title>
+<style>body{font-family:'Malgun Gothic',sans-serif;margin:32px;color:#222;max-width:1100px}h1{margin:0 0 4px}
+.s{color:#666;margin-bottom:20px}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #ddd;padding:10px;vertical-align:top;text-align:left}
+th{background:#f4f4f4}.h{color:#fff;background:#c62828;font-weight:bold;text-align:center}.m{background:#f9a825;font-weight:bold;text-align:center}
+.l{background:#e0e0e0;text-align:center}.d{color:#555;font-size:13px;margin-top:4px;word-break:break-all}</style></head><body>
+<h1>ZeroGuard 검사 보고서</h1>
+<div class="s">$(Get-Date -Format 'yyyy-MM-dd HH:mm') · $modeName · 소요 $([int]$elapsed.TotalMinutes)분 $($elapsed.Seconds)초 ·
+ZeroGuard $ZG_Version · 규칙 $($script:Rules.version) · Defender 정의 $($st.AntivirusSignatureVersion)</div>
+<table><tr><th style="width:60px">위험도</th><th style="width:110px">분류</th><th>내용</th><th style="width:120px">처리</th></tr>
+$($rows -join "`n")</table></body></html>
+"@
+    $path = Join-Path $ReportDir ('ZeroGuard_{0:yyyyMMdd_HHmm}.html' -f (Get-Date))
+    Set-Content $path $html -Encoding UTF8
+    return $path
+}
+
+# ───────────────────────── 검사 실행 ─────────────────────────
+function Invoke-Scan([bool]$deep) {
+    $script:Findings.Clear()
+    $t0 = Get-Date
+    $modeName = '빠른 검사'
+    if ($deep) { $modeName = '정밀 검사' }
+    Say "`n━━━ ZeroGuard $modeName 시작 ━━━" Cyan
+    if (-not (Test-Admin)) { Say '  ※ 관리자 권한이 아니어서 일부 항목(서비스, Defender 예외 등)을 못 볼 수 있습니다.' DarkYellow }
+    if ($script:Config.AutoUpdateRules) { Update-Rules $false }
+    if ($script:Config.AbuseChAuthKey) { Update-ThreatIntel $false | Out-Null }
+    else { Say '  ※ abuse.ch 인증키가 없어 최신 위협 정보(ThreatFox/URLhaus) 대조는 건너뜁니다. (README 참고)' DarkYellow }
+    Import-ThreatIntel
+    $script:Whitelist = Get-Whitelist
+
+    # 검사 항목 하나가 오류 나도 나머지는 계속 (자동 보호가 멈추면 안 됨)
+    $steps = @(
+        { Scan-Signatures }, { Scan-NetworkIOC }, { Scan-Startup }, { Scan-Steam $deep }, { Scan-Network },
+        { Scan-Files $deep }, { Scan-DefenderHealth }, { if (-not $NoDefender) { Invoke-Defender $deep } }, { Invoke-OnlineLookup }
+    )
+    foreach ($step in $steps) {
+        try { & $step }
+        catch { Write-Log "검사 단계 오류 ($($step.ToString().Trim())): $($_.Exception.Message)"; Say "    (이 단계에서 오류가 나서 건너뜀: $($_.Exception.Message))" DarkYellow }
+    }
+
+    $skipped = @($script:Findings | Where-Object { Test-Whitelisted $_ })
+    $list = @($script:Findings | Where-Object { -not (Test-Whitelisted $_) } | Sort-Object @{e = { Get-SevRank $_.Severity }; Descending = $true })
+    $script:Findings.Clear(); foreach ($f in $list) { $script:Findings.Add($f) }
+    if ($skipped.Count) { Say "  (예외 목록에 있어 건너뛴 항목 $($skipped.Count)건)" DarkGray }
+    Say "`n━━━ 결과 ━━━" Cyan
+    if (-not $list.Count) { Say '  발견된 위협이 없습니다. 깨끗합니다!' Green }
+    $i = 0
+    foreach ($f in $list) {
+        $i++
+        $c = switch ($f.Severity) { '높음' { 'Red' } '중간' { 'Yellow' } default { 'Gray' } }
+        Say ("  [{0}] [{1}] {2}" -f $i, $f.Severity, $f.Title) $c
+        foreach ($ln in ($f.Detail -split "`n")) { Say "       $ln" DarkGray }
+    }
+
+    $fixable = @($list | Where-Object { $_.Fix -ne 'None' })
+    if ($fixable.Count -and -not $ReportOnly) {
+        # 1단계: 묻지 않고 자동 치료 = 높음 전부 + 중간 이상의 레지스트리/자동실행 위험 항목
+        $regFixes = 'RemoveRun', 'SetRun', 'ResetProxy', 'DisableService', 'RemoveExclusion', 'DisableTask', 'RemoveRegKey', 'EnableRTP'
+        $autoTargets = @($fixable | Where-Object { $_.Severity -eq '높음' -or ($_.Severity -eq '중간' -and $regFixes -contains $_.Fix) })
+        if ($autoTargets.Count) {
+            Say "`n  위험 항목 $($autoTargets.Count)건을 자동으로 치료합니다. (높음 등급 + 위험한 레지스트리/자동실행 항목)" White
+            foreach ($f in $autoTargets) {
+                $ok = Invoke-Fix $f
+                if ($ok) { $f.Status = '자동 치료'; Say "  ✔ 치료: $($f.Title)" Green }
+                else { $f.Status = '실패'; Say "  ✘ 실패: $($f.Title) (관리자 권한으로 다시 시도하세요)" Red }
+            }
+            Say '  잘못 치료된 항목은 메뉴 3번에서 되돌릴 수 있습니다.' DarkGray
+        }
+
+        # 2단계: 나머지(중간/낮음)는 물어보기
+        $rest = @($fixable | Where-Object { -not $_.Status })
+        if ($rest.Count -and -not $Auto) {
+            Say "`n  나머지 항목도 치료할까요?" White
+            $i = 0
+            foreach ($f in $rest) { $i++; Say ("  ({0}) [{1}] {2}" -f $i, $f.Severity, $f.Title) }
+            $ans = Read-Host '  번호(예: 1,3) / A=전부 / W번호=예외 등록(예: W2) / Enter=그대로 둠'
+            $targets = @()
+            if ($ans -match '^[Aa]$') { $targets = $rest }
+            elseif ($ans) {
+                foreach ($n in ($ans -split ',')) {
+                    $n = $n.Trim(); $k = 0
+                    if ($n -match '^[Ww](\d+)$') {
+                        $k = [int]$matches[1]
+                        if ($k -ge 1 -and $k -le $rest.Count) { Add-ToWhitelist $rest[$k - 1].Target; $rest[$k - 1].Status = '예외 등록'; Say "  ☆ 예외 등록: $($rest[$k - 1].Title)" Cyan }
+                    }
+                    elseif ([int]::TryParse($n, [ref]$k) -and $k -ge 1 -and $k -le $rest.Count) { $targets += $rest[$k - 1] }
+                }
+            }
+            foreach ($f in $targets) {
+                $ok = Invoke-Fix $f
+                if ($ok) { $f.Status = '치료함'; Say "  ✔ 치료: $($f.Title)" Green }
+                else { $f.Status = '실패'; Say "  ✘ 실패: $($f.Title)" Red }
+            }
+        }
+    }
+    foreach ($f in $list) { if (-not $f.Status) { if ($f.Fix -eq 'None') { $f.Status = '확인 필요' } else { $f.Status = '그대로 둠' } } }
+
+    $report = Write-Report $modeName ((Get-Date) - $t0)
+    $high = @($list | Where-Object { $_.Severity -eq '높음' -and $_.Status -ne '치료함' }).Count
+    Write-Log "$modeName 완료: 발견 $($list.Count)건, 미치료 높음 $high 건, 보고서 $report"
+    Say "`n  보고서: $report" Cyan
+    $fixedCount = @($list | Where-Object { $_.Status -in '자동 치료', '치료함', 'Defender가 치료함' }).Count
+    $leftHigh = @($list | Where-Object { $_.Severity -eq '높음' -and $_.Status -notin '자동 치료', '치료함', 'Defender가 치료함', '예외 등록' }).Count
+    if ($Mode -eq 'auto') {
+        if ($leftHigh -gt 0) { Show-Toast 'ZeroGuard 경고' "위험한 항목 $leftHigh 건을 자동으로 치료하지 못했어요. 바탕화면의 'ZeroGuard 검사'를 실행하거나 보안 담당자에게 알려 주세요." }
+        elseif ($fixedCount -gt 0) { Show-Toast 'ZeroGuard' "위협 $fixedCount 건을 찾아서 치료했어요. 이제 안전해요." }
+    }
+    elseif ($ReportOnly -and $high -gt 0) {
+        Show-Toast 'ZeroGuard 경고' "위험(높음) 항목 $high 건이 발견되었습니다. ZeroGuard를 실행해 치료하세요."
+    }
+    elseif (-not $ReportOnly -and $Mode -eq 'menu') { Start-Process $report }
+}
+
+function Set-Schedule {
+    if (Get-ScheduledTask -TaskName $AutoTaskName) {
+        $a = Read-Host '  자동 보호가 켜져 있습니다. 끌까요? (Y/N)'
+        if ($a -match '^[Yy]') { Unregister-ScheduledTask -TaskName $AutoTaskName -Confirm:$false; Say '  자동 보호를 껐습니다.' Green }
+        return
+    }
+    if (Register-AutoTask (Join-Path $Root 'ZeroGuard.ps1')) { Say '  자동 보호를 켰습니다. (로그인할 때 + 매일 12:30 에 업데이트 → 검사 → 자동 치료)' Green }
+    else { Say '  등록 실패 - 관리자 권한으로 실행하세요.' Red }
+}
+
+# ───────────────────────── 사내 자동 업데이트 (서명 확인) ─────────────────────────
+$PubKeyPath = Join-Path $Root 'update_key.pub.xml'
+$UpdateStatePath = Join-Path $Root 'update_state.txt'
+# 업데이트로 바꿀 수 있는 파일은 이것뿐 (공개키, 설정, 예외 목록은 절대 안 바뀜)
+$AllowedUpdatePaths = '^(ZeroGuard\.ps1|ZeroGuard\.bat|rules\.json|README\.md|LICENSE|Intel/(domains|ips|sha256|updated)\.txt)$'
+
+function Read-SourceBytes([string]$src, [string]$rel) {
+    if ($src -match '^https?://') {
+        $u = $src.TrimEnd('/') + '/' + $rel
+        return (New-Object Net.WebClient).DownloadData($u)
+    }
+    return [IO.File]::ReadAllBytes((Join-Path $src ($rel -replace '/', '\')))
+}
+
+function Test-ReleaseSignature([byte[]]$data, [string]$sigB64) {
+    if (-not (Test-Path $PubKeyPath)) { return $false }
+    try {
+        $xml = Get-Content $PubKeyPath -Raw
+        if ($xml -match '<D>') { return $false }   # 비밀키가 섞인 파일은 거부
+        $rsa = New-Object Security.Cryptography.RSACryptoServiceProvider
+        $rsa.PersistKeyInCsp = $false
+        $rsa.FromXmlString($xml)
+        if ($rsa.KeySize -lt 2048) { return $false }
+        return $rsa.VerifyData($data, [Convert]::FromBase64String($sigB64.Trim()),
+            [Security.Cryptography.HashAlgorithmName]::SHA256, [Security.Cryptography.RSASignaturePadding]::Pkcs1)
+    }
+    catch { return $false }
+}
+
+# 반환: none(설정 없음) / latest / updated / restart(본체 바뀜) / badsig / offline / error
+function Update-Self {
+    $src = $script:Config.UpdateSource
+    if (-not $src) { return 'none' }
+    if ($src -notmatch '^https?://' -and -not (Test-Path (Join-Path $src 'manifest.json'))) { return 'offline' }  # 회사 밖이면 조용히 넘어감
+    $tmp = Join-Path $env:TEMP ('zg_upd_' + [guid]::NewGuid().ToString().Substring(0, 8))
+    New-Item -ItemType Directory $tmp | Out-Null
+    try {
+        $mBytes = Read-SourceBytes $src 'manifest.json'
+        $sig = [Text.Encoding]::ASCII.GetString((Read-SourceBytes $src 'manifest.sig'))
+        if (-not (Test-ReleaseSignature $mBytes $sig)) {
+            Write-Log '업데이트 거부: 서명이 맞지 않음 (누군가 배포 파일을 바꿨을 수 있음)'
+            return 'badsig'
+        }
+        $m = [Text.Encoding]::UTF8.GetString($mBytes).TrimStart([char]0xFEFF) | ConvertFrom-Json
+        $pub = [datetime]::Parse($m.published, $null, [Globalization.DateTimeStyles]::RoundtripKind)
+        if (Test-Path $UpdateStatePath) {
+            $last = [datetime]::Parse((Get-Content $UpdateStatePath -TotalCount 1), $null, [Globalization.DateTimeStyles]::RoundtripKind)
+            if ($pub -le $last) { return 'latest' }   # 옛날 배포본으로 되돌리기 공격 방지
+        }
+        $changed = @()
+        foreach ($f in $m.files) {
+            $rel = [string]$f.path
+            if ($rel -notmatch $AllowedUpdatePaths) { Write-Log "업데이트: 허용되지 않은 파일 무시 $rel"; continue }
+            $dest = Join-Path $Root ($rel -replace '/', '\')
+            $want = ([string]$f.sha256).ToUpper()
+            if ((Test-Path $dest) -and (Get-Sha256 $dest) -eq $want) { continue }
+            $t = Join-Path $tmp ($rel -replace '/', '_')
+            [IO.File]::WriteAllBytes($t, (Read-SourceBytes $src $rel))
+            if ((Get-Sha256 $t) -ne $want) { throw "파일 검증 실패: $rel" }
+            $changed += [pscustomobject]@{ Temp = $t; Dest = $dest; Rel = $rel }
+        }
+        # 전부 검증된 뒤에만 한꺼번에 교체
+        $selfUpdated = $false
+        foreach ($c in $changed) {
+            $dir = Split-Path $c.Dest -Parent
+            if (-not (Test-Path $dir)) { New-Item -ItemType Directory $dir -Force | Out-Null }
+            Copy-Item $c.Temp $c.Dest -Force
+            if ($c.Rel -eq 'ZeroGuard.ps1') { $selfUpdated = $true }
+        }
+        $m.published | Set-Content $UpdateStatePath
+        if ($changed.Count) { Write-Log ("업데이트 적용 ({0}): {1}" -f $m.version, (($changed | ForEach-Object Rel) -join ', ')) }
+        if ($selfUpdated) { return 'restart' }
+        if ($changed.Count) { return 'updated' }
+        return 'latest'
+    }
+    catch { Write-Log "업데이트 실패: $($_.Exception.Message)"; return 'error' }
+    finally { Remove-Item $tmp -Recurse -Force }
+}
+
+# ───────────────────────── 알림 ─────────────────────────
+function Show-Toast([string]$title, [string]$msg) {
+    try {
+        [void][Windows.UI.Notifications.ToastNotificationManager, Windows.UI.Notifications, ContentType = WindowsRuntime]
+        [void][Windows.Data.Xml.Dom.XmlDocument, Windows.Data.Xml.Dom.XmlDocument, ContentType = WindowsRuntime]
+        $x = New-Object Windows.Data.Xml.Dom.XmlDocument
+        $e = [Security.SecurityElement]
+        $x.LoadXml("<toast><visual><binding template='ToastGeneric'><text>$($e::Escape($title))</text><text>$($e::Escape($msg))</text></binding></visual></toast>")
+        $app = '{1AC14E77-02E7-4E5D-B744-2EB1AE5198B7}\WindowsPowerShell\v1.0\powershell.exe'
+        [Windows.UI.Notifications.ToastNotificationManager]::CreateToastNotifier($app).Show([Windows.UI.Notifications.ToastNotification]::new($x))
+    }
+    catch {
+        Add-Type -AssemblyName System.Windows.Forms
+        [System.Windows.Forms.MessageBox]::Show($msg, $title) | Out-Null
+    }
+}
+
+# ───────────────────────── 자동 보호 (예약 작업에서 실행) ─────────────────────────
+$AutoTaskName = 'ZeroGuard 자동 보호'
+
+function Register-AutoTask([string]$psPath) {
+    foreach ($old in 'ZeroGuard 자동검사', $AutoTaskName) { Unregister-ScheduledTask -TaskName $old -Confirm:$false }
+    $act = New-ScheduledTaskAction -Execute 'powershell.exe' -Argument "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File `"$psPath`" -Mode auto"
+    $t1 = New-ScheduledTaskTrigger -AtLogOn; $t1.Delay = 'PT3M'          # 로그인 3분 뒤
+    $t2 = New-ScheduledTaskTrigger -Daily -At '12:30'                     # 매일 낮 (꺼져 있었으면 켜질 때)
+    $set = New-ScheduledTaskSettingsSet -StartWhenAvailable -DontStopIfGoingOnBatteries -AllowStartIfOnBatteries -MultipleInstances IgnoreNew -ExecutionTimeLimit (New-TimeSpan -Hours 3)
+    $pr = New-ScheduledTaskPrincipal -GroupId 'S-1-5-32-545' -RunLevel Highest   # 로그인한 사용자 누구나 (BUILTIN\Users)
+    Register-ScheduledTask -TaskName $AutoTaskName -Action $act -Trigger @($t1, $t2) -Settings $set -Principal $pr -Force | Out-Null
+    return [bool](Get-ScheduledTask -TaskName $AutoTaskName)
+}
+
+function Invoke-AutoProtect {
+    $mtx = New-Object Threading.Mutex($false, 'Global\ZeroGuardAutoProtect')
+    $got = $false
+    try { $got = $mtx.WaitOne(0) } catch [Threading.AbandonedMutexException] { $got = $true }
+    if (-not $got) { return }   # 이미 검사 중
+    $restart = $false
+    try {
+        $u = Update-Self
+        if ($u -eq 'restart') { $restart = $true; return }
+        if ($u -eq 'badsig') { Show-Toast 'ZeroGuard 경고' '업데이트 파일의 서명이 맞지 않아 설치를 막았어요. 보안 담당자에게 알려 주세요.' }
+        $script:Rules = Get-Rules
+        if ($script:Config.RulesUrl) { Update-Rules $false }
+        $script:Auto = $true
+        Invoke-Scan $false
+    }
+    finally {
+        $mtx.ReleaseMutex()
+        if ($restart) {
+            # 새 버전으로 다시 시작 (원래 옵션 그대로 유지)
+            $extra = ''
+            if ($ReportOnly) { $extra += ' -ReportOnly' }
+            if ($NoDefender) { $extra += ' -NoDefender' }
+            Write-Log "새 버전으로 다시 시작$extra"
+            Start-Process powershell.exe -WindowStyle Hidden -ArgumentList "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File `"$(Join-Path $Root 'ZeroGuard.ps1')`" -Mode auto$extra"
+        }
+    }
+}
+
+# ───────────────────────── 설치 / 제거 ─────────────────────────
+$InstallDir = Join-Path $env:ProgramFiles 'ZeroGuard'
+
+function Install-ZeroGuard {
+    if (-not (Test-Admin)) { Say '  관리자 권한이 필요합니다. 설치.bat 으로 실행하세요.' Red; return }
+    Say "`n  ZeroGuard 를 설치합니다..." Cyan
+    New-Item -ItemType Directory $InstallDir -Force | Out-Null
+    foreach ($f in 'ZeroGuard.ps1', 'ZeroGuard.bat', 'rules.json', 'README.md', 'LICENSE', 'update_key.pub.xml') {
+        $s = Join-Path $Root $f
+        if (Test-Path $s) { Copy-Item $s $InstallDir -Force }
+    }
+    if (Test-Path (Join-Path $Root 'Intel')) {
+        New-Item -ItemType Directory (Join-Path $InstallDir 'Intel') -Force | Out-Null
+        Copy-Item (Join-Path $Root 'Intel\*.txt') (Join-Path $InstallDir 'Intel') -Force
+    }
+    if (-not (Test-Path (Join-Path $InstallDir 'update_key.pub.xml'))) { Say '  ※ 서명 공개키(update_key.pub.xml)가 없어 자동 업데이트가 꺼진 상태로 설치됩니다.' DarkYellow }
+
+    # 설정: 설치 패키지의 업데이트 주소(GitHub)를 가져옴. 기존 설정은 유지
+    $cfgPath = Join-Path $InstallDir 'config.json'
+    $cfg = [ordered]@{}
+    if (Test-Path $cfgPath) { (Get-Content $cfgPath -Raw -Encoding UTF8 | ConvertFrom-Json).PSObject.Properties | ForEach-Object { $cfg[$_.Name] = $_.Value } }
+    if ($script:Config.UpdateSource) { $cfg['UpdateSource'] = $script:Config.UpdateSource }
+    $cfg['AbuseChAuthKey'] = ''    # 직원 PC에는 키를 두지 않음
+    $cfg | ConvertTo-Json | Set-Content $cfgPath -Encoding UTF8
+    if (Test-Path (Join-Path $Root 'manifest.json')) {
+        (Get-Content (Join-Path $Root 'manifest.json') -Raw | ConvertFrom-Json).published | Set-Content (Join-Path $InstallDir 'update_state.txt')
+    }
+
+    $ok = Register-AutoTask (Join-Path $InstallDir 'ZeroGuard.ps1')
+    $sh = New-Object -ComObject WScript.Shell
+    $lnk = $sh.CreateShortcut((Join-Path ([Environment]::GetFolderPath('CommonDesktopDirectory')) 'ZeroGuard 검사.lnk'))
+    $lnk.TargetPath = Join-Path $InstallDir 'ZeroGuard.bat'; $lnk.WorkingDirectory = $InstallDir
+    $lnk.IconLocation = "$env:SystemRoot\System32\shell32.dll,77"; $lnk.Save()
+    Write-Log "설치 완료 (업데이트 위치: $($cfg['UpdateSource']))"
+    if ($ok) {
+        Say '  ✔ 설치 완료! 이제 컴퓨터를 켤 때와 매일 한 번 자동으로 업데이트, 검사, 치료합니다.' Green
+        Say '  ✔ 바탕화면의 "ZeroGuard 검사" 로 직접 검사할 수도 있습니다.' Green
+        Start-ScheduledTask -TaskName $AutoTaskName
+        Say '  지금 첫 검사를 백그라운드에서 시작했습니다. 끝나면 알림이 뜹니다.' Gray
+    }
+    else { Say '  ✘ 자동 보호 등록에 실패했습니다.' Red }
+}
+
+function Uninstall-ZeroGuard {
+    if (-not (Test-Admin)) { Say '  관리자 권한이 필요합니다.' Red; return }
+    Unregister-ScheduledTask -TaskName $AutoTaskName -Confirm:$false
+    Remove-Item (Join-Path ([Environment]::GetFolderPath('CommonDesktopDirectory')) 'ZeroGuard 검사.lnk') -Force
+    $q = Join-Path $InstallDir 'Quarantine'
+    $hasQ = (Test-Path $q) -and @(Get-ChildItem $q -Directory).Count
+    Get-ChildItem $InstallDir -Force | Where-Object { -not ($hasQ -and $_.Name -eq 'Quarantine') } | Remove-Item -Recurse -Force
+    if ($hasQ) { Say "  격리된 항목이 있어 $q 는 남겨 두었습니다." DarkYellow }
+    else { Remove-Item $InstallDir -Recurse -Force }
+    Say '  ZeroGuard 를 제거했습니다.' Green
+}
+
+# ───────────────────────── 시작 ─────────────────────────
+$script:Config = Get-Config
+$script:Rules = Get-Rules
+
+if ($Mode -eq 'lib') { return }   # 테스트용: 함수만 불러오기
+switch ($Mode) {
+    'auto' { Invoke-AutoProtect; return }
+    'install' { Install-ZeroGuard; return }
+    'uninstall' { Uninstall-ZeroGuard; return }
+    'quick' { Invoke-Scan $false; return }
+    'full' { Invoke-Scan $true; return }
+    'update' { Update-Rules $true; if ($script:Config.AbuseChAuthKey) { Update-ThreatIntel $true | Out-Null }; Update-MpSignature; Say '  Defender 엔진 업데이트 완료' Green; return }
+    'restore' { Show-Quarantine; return }
+}
+
+while ($true) {
+    Clear-Host
+    $st = Get-MpComputerStatus
+    Say "╔══════════════════════════════════════╗" Cyan
+    Say "║        ZeroGuard  v$ZG_Version  통합 검사기      ║" Cyan
+    Say "╚══════════════════════════════════════╝" Cyan
+    Say ("  탐지 규칙 {0}   Defender 정의 {1}" -f $script:Rules.version, $st.AntivirusSignatureVersion) DarkGray
+    $stamp = Join-Path $IntelDir 'updated.txt'
+    if ($script:Config.AbuseChAuthKey -and (Test-Path $stamp)) { Say ("  위협 정보(abuse.ch) 업데이트: {0}" -f ([datetime]::Parse((Get-Content $stamp -TotalCount 1))).ToString('yyyy-MM-dd HH:mm')) DarkGray }
+    elseif (-not $script:Config.AbuseChAuthKey) { Say '  위협 정보(abuse.ch): 인증키 없음 - config.json 에 AbuseChAuthKey 를 넣으면 켜집니다' DarkYellow }
+    if (-not (Test-Admin)) { Say '  ※ 관리자 권한 아님 - ZeroGuard.bat 으로 실행하는 걸 권장' DarkYellow }
+    Say ''
+    Say '  1. 빠른 검사   (약 3~10분)'
+    Say '  2. 정밀 검사   (Defender 전체 검사 포함, 오래 걸림)'
+    Say '  3. 격리 목록 / 복구'
+    Say '  4. 탐지 규칙 + 백신 엔진 업데이트'
+    Say '  5. 자동 보호 켜기/끄기 (자동 업데이트 + 검사 + 치료)'
+    Say '  6. 예외 목록 보기 / 빼기'
+    Say '  0. 종료'
+    $c = Read-Host "`n  선택"
+    switch ($c) {
+        '1' { Invoke-Scan $false; Read-Host "`n  Enter를 누르면 메뉴로" | Out-Null }
+        '2' { Invoke-Scan $true; Read-Host "`n  Enter를 누르면 메뉴로" | Out-Null }
+        '3' { Show-Quarantine; Read-Host "`n  Enter를 누르면 메뉴로" | Out-Null }
+        '4' {
+            Update-Rules $true
+            if ($script:Config.AbuseChAuthKey) { Update-ThreatIntel $true | Out-Null } else { Say '  abuse.ch 인증키가 없어 위협 정보는 건너뜁니다.' DarkYellow }
+            Update-MpSignature; Say '  Defender 엔진 업데이트 완료' Green; Read-Host "`n  Enter" | Out-Null
+        }
+        '5' { Set-Schedule; Read-Host "`n  Enter" | Out-Null }
+        '6' { Show-Whitelist; Read-Host "`n  Enter" | Out-Null }
+        '0' { return }
+    }
+}

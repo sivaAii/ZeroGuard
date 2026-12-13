@@ -1,0 +1,101 @@
+{
+  "version": "2026.12.13.2",
+  "updated": "2026-12-13",
+  "notes": "ZeroGuard 탐지 규칙. 버전을 올려서 RulesUrl 위치에 올리면 모든 PC가 자동으로 받아갑니다.",
+
+  "signatures_help": "type: file | directory | registry | service | task | combo. level: threat(높음, 자동 치료) | check(중간, 레지스트리/자동실행이면 자동 치료, 아니면 물어봄). 경로에 %LOCALAPPDATA% 같은 환경변수, %STEAM%(스팀 폴더), * 와일드카드 사용 가능. combo 는 all 안의 조건이 전부 있을 때만 탐지.",
+  "signatures": [
+    { "id": "SA-001", "name": "SteamAlert 스팀 계정 탈취", "level": "threat", "type": "directory", "path": "%LOCALAPPDATA%\\SteamAlertDemo", "desc": "가짜 고객센터/자동 좋아요/계정 정보 수집" },
+    { "id": "SA-002", "name": "SteamAlert 스팀 계정 탈취", "level": "threat", "type": "directory", "path": "%LOCALAPPDATA%\\DeskMateHost", "desc": "상주 로더" },
+    { "id": "SA-003", "name": "SteamAlert 스팀 계정 탈취", "level": "threat", "type": "file", "path": "%LOCALAPPDATA%\\ApplicationFrameHost.exe", "desc": "윈도우 파일로 위장한 사본" },
+    { "id": "SA-004", "name": "SteamAlert 자동 실행", "level": "threat", "type": "registry", "key": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Run", "value": "*", "data": "DeskMateHost|SteamAlert|AppData\\\\Local\\\\ApplicationFrameHost\\.exe", "desc": "시작프로그램 등록" },
+    { "id": "SU-001", "name": "스팀 언락 툴(DLL 위장)", "level": "threat", "type": "combo", "desc": "스팀에 코드 주입 + 중국 서버 통신",
+      "all": [ { "type": "file", "path": "%STEAM%\\sdko.dll" }, { "type": "file", "path": "%STEAM%\\cons" } ] },
+    { "id": "SU-002", "name": "스팀 언락 툴(게임 목록)", "level": "check", "type": "combo", "desc": "언락 툴이 쓰는 게임 목록",
+      "all": [ { "type": "directory", "path": "%STEAM%\\online" }, { "type": "file", "path": "%STEAM%\\online\\AppList.txt" } ] },
+    { "id": "GN-001", "name": "시작폴더 스크립트", "level": "check", "type": "file", "path": "%APPDATA%\\Microsoft\\Windows\\Start Menu\\Programs\\Startup\\*.vbs", "desc": "시작 시 스크립트 자동 실행" },
+    { "id": "GN-002", "name": "시작폴더 스크립트", "level": "check", "type": "file", "path": "%APPDATA%\\Microsoft\\Windows\\Start Menu\\Programs\\Startup\\*.js", "desc": "시작 시 스크립트 자동 실행" },
+    { "id": "GN-003", "name": "Winlogon 변조", "level": "threat", "type": "registry", "key": "HKCU:\\Software\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon", "value": "Shell", "data": ".", "desc": "로그인할 때 다른 프로그램 실행 (사용자 영역엔 원래 없음)" },
+    { "id": "GN-004", "name": "IFEO 디버거 가로채기", "level": "threat", "type": "registry", "key": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Image File Execution Options\\MsMpEng.exe", "value": "Debugger", "data": ".", "desc": "백신 실행을 다른 프로그램으로 가로챔" }
+  ],
+  "exceptions": [],
+
+  "sharedHostingDomains": [
+    "github.com", "githubusercontent.com", "github.io", "gitlab.com", "bitbucket.org", "discord.com", "discordapp.com",
+    "discordapp.net", "dropbox.com", "dropboxusercontent.com", "google.com", "googleusercontent.com", "googleapis.com",
+    "drive.google.com", "onedrive.live.com", "1drv.ms", "sharepoint.com", "live.com", "microsoft.com", "windows.net",
+    "amazonaws.com", "cloudfront.net", "azureedge.net", "mediafire.com", "mega.nz", "pastebin.com", "telegram.org", "t.me",
+    "steamcommunity.com", "steampowered.com", "cloudflare.com", "workers.dev", "pages.dev", "naver.com", "kakao.com",
+    "youtube.com", "facebook.com", "twitter.com", "x.com", "archive.org", "sourceforge.net"
+  ],
+  "iocHashes": {
+    "5317FE23A62750D3D5AD65F9168DF0931D44FC2AD8DAA1EF0861C5CF2D7634BA": "SteamAlert/DeskMate 스팀 계정 탈취 악성코드",
+    "36143981AC4AF0D53D73E3E707B6FA72237F079E711F40538997734A031153FA": "SteamAlert/DeskMate 스팀 계정 탈취 악성코드(구버전)",
+    "37994A24752D7AD7C4359ACCF2F839F7B8ED68FD342E96DE5D0B7DF0BF07C753": "SteamAlert/DeskMate 스팀 계정 탈취 악성코드(사본)"
+  },
+  "iocDomains": ["dfdsfsdfsd.top", "vfc88.cn", "clkml.cn"],
+  "iocIPs": ["143.92.52.31"],
+
+  "systemNames": [
+    "svchost.exe", "ApplicationFrameHost.exe", "csrss.exe", "lsass.exe", "winlogon.exe",
+    "explorer.exe", "dwm.exe", "taskhostw.exe", "RuntimeBroker.exe", "SecurityHealthSystray.exe",
+    "SecurityHealthService.exe", "smss.exe", "services.exe", "conhost.exe", "dllhost.exe",
+    "sihost.exe", "ctfmon.exe", "spoolsv.exe", "wininit.exe", "MsMpEng.exe", "audiodg.exe",
+    "fontdrvhost.exe", "SearchIndexer.exe", "WmiPrvSE.exe", "smartscreen.exe"
+  ],
+  "systemLikeValueNames": ["^SecurityHealth", "^Windows ?(Defender|Update|Security)", "^Microsoft ?(Update|Security)", "^svchost", "^System ?Host"],
+
+  "suspiciousArgs": [
+    { "pattern": "-cef-enable-debugging", "desc": "스팀 원격 조종(디버그) 모드" },
+    { "pattern": "--remote-debugging-port", "desc": "브라우저 원격 조종 포트" },
+    { "pattern": "-e(nc|ncodedcommand)?\\s+[A-Za-z0-9+/=]{20,}", "desc": "암호화된 PowerShell 명령" },
+    { "pattern": "frombase64string", "desc": "숨겨진(Base64) 코드 실행" },
+    { "pattern": "\\bmshta(\\.exe)?\\b", "desc": "mshta로 스크립트 실행" },
+    { "pattern": "-w(indowstyle)?\\s+hidden", "desc": "숨긴 창으로 실행" },
+    { "pattern": "\\biex\\b|invoke-expression|downloadstring", "desc": "인터넷에서 코드 받아 실행" },
+    { "pattern": "certutil.*-urlcache|bitsadmin.*/transfer", "desc": "윈도우 도구로 파일 몰래 다운로드" }
+  ],
+
+  "hijackDllNames": [
+    "dwmapi.dll", "version.dll", "versions.dll", "winmm.dll", "winhttp.dll", "user32.dll", "hid.dll",
+    "dinput8.dll", "xinput1_3.dll", "xinput1_4.dll", "wsock32.dll", "sdko.dll", "iphlpapi.dll",
+    "dbghelp.dll", "cryptbase.dll", "uxtheme.dll"
+  ],
+  "steamuiPatterns": ["SteamAlert", "127\\.0\\.0\\.1:81[0-9]{2}/x\\.js"],
+
+  "modFileExtensions": [".cs", ".lua", ".js", ".py", ".ps1", ".bat", ".cmd", ".vbs"],
+  "modPatterns": [
+    { "pattern": "Process\\.Start|ShellExecute|CreateProcess", "weight": 2, "desc": "다른 프로그램 실행" },
+    { "pattern": "WebClient|HttpClient|HttpWebRequest|WebRequest\\.Create|UnityWebRequest|WinHttp", "weight": 1, "desc": "인터넷 통신" },
+    { "pattern": "DownloadFile|WriteAllBytes", "weight": 2, "desc": "파일 저장/다운로드" },
+    { "pattern": "https?://[^\"'\\s]+\\.(exe|dll|scr|bat|ps1)", "weight": 3, "desc": "실행파일 다운로드 주소" },
+    { "pattern": "FromBase64String|Convert\\.FromBase64", "weight": 1, "desc": "숨겨진(Base64) 데이터" },
+    { "pattern": "Assembly\\.Load", "weight": 2, "desc": "코드를 메모리에 올려 실행" },
+    { "pattern": "SpecialFolder\\.(LocalApplicationData|ApplicationData|Startup|CommonApplicationData)", "weight": 1, "desc": "AppData/시작프로그램 폴더 접근" },
+    { "pattern": "CurrentVersion\\\\+Run", "weight": 3, "desc": "시작프로그램 등록" },
+    { "pattern": "remote-debugging|cef-enable", "weight": 3, "desc": "스팀/브라우저 원격 조종" },
+    { "pattern": "cmd\\.exe|powershell", "weight": 2, "desc": "명령창/PowerShell 실행" },
+    { "pattern": "(0x[0-9A-Fa-f]{2}\\s*,\\s*){40,}", "weight": 2, "desc": "난독화된 바이트 데이터" },
+    { "pattern": "steamLoginSecure|sessionid|ssfn", "weight": 3, "desc": "스팀 로그인 정보 접근" }
+  ],
+  "modHighScore": 7,
+  "modMediumScore": 4,
+
+  "protectedDomains": [
+    "steamcommunity.com", "steampowered.com", "steamcontent.com", "microsoft.com", "windowsupdate.com",
+    "google.com", "naver.com", "kakao.com", "discord.com", "battle.net", "epicgames.com", "nexon.com"
+  ],
+
+  "trustedPaths": [
+    "\\\\AppData\\\\Local\\\\Microsoft\\\\WindowsApps\\\\",
+    "\\\\AppData\\\\Local\\\\Discord\\\\Update\\.exe$",
+    "^[A-Za-z]:\\\\ProgramData\\\\Microsoft\\\\Windows Defender\\\\"
+  ],
+
+  "recentDays": 14,
+  "recentDaysFull": 60,
+  "excludePaths": [
+    "\\\\Temp\\\\claude\\\\", "\\\\node_modules\\\\", "\\\\Packages\\\\", "\\\\User Data\\\\",
+    "\\\\CrashDumps\\\\", "\\\\ZeroGuard\\\\Quarantine\\\\", "\\\\Microsoft\\\\Windows Defender\\\\"
+  ]
+}

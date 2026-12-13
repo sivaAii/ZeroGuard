@@ -1,0 +1,75 @@
+ZeroGuard 소프트웨어 사용권 계약 (독점 라이선스)
+ZeroGuard Software License (Proprietary)
+
+Copyright (c) 2026 sivaAii. All rights reserved.
+저작권 (c) 2026 sivaAii. 모든 권리 보유.
+
+────────────────────────────────────────────────────────────
+한국어
+────────────────────────────────────────────────────────────
+
+이 저장소와 그 안의 모든 파일(프로그램 코드, 탐지 규칙, 배포 파일, 문서, 이하 "소프트웨어")의
+저작권과 모든 권리는 저작권자에게 있습니다. 이 저장소가 공개되어 있는 것은 사내 PC의 자동
+업데이트를 위한 것이며, 어떠한 권리도 허락하는 것이 아닙니다. 이 소프트웨어는 오픈소스가 아닙니다.
+
+1. 허락된 사용
+   저작권자가 명시적으로 허락한 조직과 그 구성원만, 그 조직이 관리하는 컴퓨터에 소프트웨어를
+   설치하고 실행하며 자동 업데이트를 받을 수 있습니다.
+
+2. 금지 사항 (저작권자의 사전 서면 허락 없이는 전부 금지)
+   가. 복제: 허락된 사용에 필요한 설치를 제외한 복사, 보관, 미러링
+   나. 개작: 수정, 번역, 변형, 일부를 떼어 다른 프로그램에 넣는 행위(끼워넣기), 2차적 저작물 작성
+   다. 배포: 다른 사이트, 저장소, 카페, 블로그, 토렌트, 메신저 등을 통한 재배포, 공유, 판매, 대여
+   라. 상업적 이용: 유료 서비스, 제품, 영업 활동에 사용하거나 포함하는 행위
+   마. 역설계: 탐지 규칙이나 서명 체계를 우회하거나 무력화하기 위한 분석
+   바. 표시 제거: 저작권 표시, 이 라이선스, 서명 파일을 지우거나 바꾸는 행위
+   사. 인공지능 학습: 소프트웨어를 인공지능 모델의 학습 데이터로 쓰는 행위
+
+3. 보증의 부인
+   소프트웨어는 "있는 그대로" 제공되며, 모든 악성코드의 탐지나 치료를 보증하지 않습니다.
+   상품성, 특정 목적에의 적합성, 오탐(정상 파일을 위협으로 판단)이 없음을 보증하지 않습니다.
+
+4. 책임의 제한
+   법이 허용하는 최대 범위에서, 저작권자는 소프트웨어의 사용 또는 사용 불능으로 생긴 데이터 손실,
+   업무 중단, 시스템 손상 등 어떠한 손해에 대해서도 책임지지 않습니다.
+
+5. 계약의 종료
+   이 라이선스를 어기면 사용 권한은 즉시, 별도 통지 없이 종료되며 소프트웨어를 모두 삭제해야 합니다.
+   저작권자는 저작권법 등 관련 법률에 따른 민사, 형사상 조치를 취할 수 있습니다.
+
+6. 제3자 자료
+   위협 정보 일부는 abuse.ch(ThreatFox, URLhaus)의 공개 자료(CC0)를 가공한 것입니다.
+   해당 자료에 대한 권리는 원 제공자에게 있으며, 이 라이선스는 그 자료에 대한 권리를 주장하지 않습니다.
+
+7. 준거법 및 관할
+   이 라이선스는 대한민국 법률을 따르며, 분쟁은 저작권자 주소지 관할 법원을 제1심 법원으로 합니다.
+
+사용 허락 문의: https://github.com/sivaAii
+
+────────────────────────────────────────────────────────────
+English
+────────────────────────────────────────────────────────────
+
+All rights in this repository and every file in it (program code, detection rules, release files and
+documentation, the "Software") are reserved by the copyright holder. The repository is public only so
+that authorized computers can receive automatic updates. No license or right is granted by its
+availability. This Software is NOT open source.
+
+1. Permitted use. Only organizations expressly authorized by the copyright holder, and their members,
+   may install and run the Software, and receive its automatic updates, on computers they manage.
+2. Prohibited without prior written permission: copying (beyond installation for permitted use),
+   mirroring, modifying, translating, creating derivative works, incorporating any part into other
+   software, redistributing, sublicensing, selling, renting, commercial use, reverse engineering to
+   bypass or defeat the detection rules or the update signature system, removing or altering copyright
+   notices, this license or signature files, and using the Software as training data for AI models.
+3. NO WARRANTY. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, INCLUDING ANY WARRANTY
+   THAT IT DETECTS OR REMOVES ALL MALWARE, OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, OR
+   FREEDOM FROM FALSE POSITIVES.
+4. LIMITATION OF LIABILITY. TO THE MAXIMUM EXTENT PERMITTED BY LAW, THE COPYRIGHT HOLDER IS NOT LIABLE FOR
+   ANY DAMAGES ARISING FROM THE USE OF OR INABILITY TO USE THE SOFTWARE, INCLUDING DATA LOSS, BUSINESS
+   INTERRUPTION OR SYSTEM DAMAGE.
+5. Termination. Any breach terminates all permission immediately and without notice; all copies must be
+   deleted. The copyright holder may pursue all civil and criminal remedies available under law.
+6. Third-party data. Parts of the threat data are derived from abuse.ch public data (CC0). Rights in that
+   data belong to its providers and are not claimed by this license.
+7. Governing law. This license is governed by the laws of the Republic of Korea.

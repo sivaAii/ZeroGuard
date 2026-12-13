@@ -1,0 +1,13 @@
+# 각 PC 전용 파일 (올리지 않음)
+config.json
+whitelist.json
+update_state.txt
+zeroguard.log
+Quarantine/
+Reports/
+/Intel/
+
+# 비밀키는 절대 올리지 않음
+*서명비밀키*
+*signing_key*
+*.private.xml

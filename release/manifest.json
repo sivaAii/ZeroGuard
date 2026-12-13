@@ -1,0 +1,26 @@
+{
+    "version":  "1.0.0 / 규칙 2026.12.13.2",
+    "published":  "2026-12-13T14:14:49.2787584Z",
+    "files":  [
+                  {
+                      "path":  "LICENSE",
+                      "sha256":  "8A45E1BB3212F3C25E3B31DD404A4277CB0713F283F2A83852C540B7F6E6CB15"
+                  },
+                  {
+                      "path":  "README.md",
+                      "sha256":  "F2B14DC4E5DF72814EEE78A8555C32AC4B7EF6E5FA211A9B5A3B92871CC27286"
+                  },
+                  {
+                      "path":  "rules.json",
+                      "sha256":  "4AEA3AAAF3AE49AB63D54D2075F6EB496E561AEC03C9B06300F7C05BFCD7BB11"
+                  },
+                  {
+                      "path":  "ZeroGuard.bat",
+                      "sha256":  "BF53D66CC97769D56C9C5325926BB5CBC2FB2151C6052913200A120C4DC39F75"
+                  },
+                  {
+                      "path":  "ZeroGuard.ps1",
+                      "sha256":  "32ABA3A2FBECACE396C6832D5CB685F9B66AF58B1D46DAE5F79B9ED53C88BF7C"
+                  }
+              ]
+}

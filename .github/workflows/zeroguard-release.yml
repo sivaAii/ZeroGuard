@@ -1,0 +1,43 @@
+name: ZeroGuard 자동 배포
+
+on:
+  schedule:
+    - cron: '17 */6 * * *'      # 6시간마다 최신 위협 정보로 갱신
+  workflow_dispatch:             # Actions 탭에서 수동 실행
+  push:
+    branches: [main]
+    paths: ['ZeroGuard.ps1', 'ZeroGuard.bat', 'rules.json', 'README.md', 'LICENSE', 'update_key.pub.xml', '설치.bat', '제거.bat', 'tools/**']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: zeroguard-release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 위협 정보 받기 + 서명
+        shell: powershell
+        env:
+          ABUSECH_KEY: ${{ secrets.ABUSECH_KEY }}
+          ZG_SIGNING_KEY: ${{ secrets.ZG_SIGNING_KEY }}
+          ZG_UPDATE_SOURCE: https://raw.githubusercontent.com/${{ github.repository }}/main/release
+        run: .\tools\Publish-Release.ps1
+
+      - name: release 폴더 올리기
+        shell: bash
+        run: |
+          git config user.name "zeroguard-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add release
+          if git diff --cached --quiet; then
+            echo "변경 없음"
+          else
+            git commit -m "배포 업데이트 $(date -u +%Y-%m-%dT%H:%MZ)"
+            git push
+          fi
