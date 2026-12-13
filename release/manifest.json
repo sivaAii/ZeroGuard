@@ -1,6 +1,6 @@
 {
     "version":  "1.0.0 / 규칙 2026.12.13.3",
-    "published":  "2026-12-13T15:04:22.2297382Z",
+    "published":  "2026-12-13T15:14:23.3115769Z",
     "files":  [
                   {
                       "path":  "LICENSE",
@@ -20,15 +20,15 @@
                   },
                   {
                       "path":  "ZeroGuard.ps1",
-                      "sha256":  "2139AA9ABA02A927D58D162F3303FB011383813210D3A1F5D98BC52DD1AA58B2"
+                      "sha256":  "6BAC396D6C9025CE4243DAF664FFC00091277DF61F5E2794FF2B1297316483BD"
                   },
                   {
                       "path":  "Intel/domains.txt",
-                      "sha256":  "234AA6540D50728172818A4CB221C70DA4E252678A8F82512AD63024D09D41BE"
+                      "sha256":  "F1CB87C226C82781CB7D97092B1CDF70B13CD469387A8843ED890C6FD3B3D9FF"
                   },
                   {
                       "path":  "Intel/ips.txt",
-                      "sha256":  "09F528F961472D99DEC007F99A0514391B8C7C578362B256664004136FB006C5"
+                      "sha256":  "AAB933F7B16AF262DE6CA2B272C8B5F5C647DE8296580DF484A17F8FA1489B51"
                   },
                   {
                       "path":  "Intel/sha256.txt",
@@ -36,7 +36,7 @@
                   },
                   {
                       "path":  "Intel/updated.txt",
-                      "sha256":  "A89316477EF0B6D22ABBDA5744E052A8FE629EBCE18A9221991D09254D474C43"
+                      "sha256":  "46331BECE92B094F91B9DD135B01F27ED63E12DF375C3828BB3A1313B765FCD3"
                   }
               ]
 }

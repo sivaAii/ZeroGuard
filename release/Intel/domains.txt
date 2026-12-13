@@ -889,6 +889,7 @@ j.ks30.org	Vidar	2026-12-13
 j.lurus.net	Vidar	2026-12-13
 j.mdn85.org	Vidar	2026-12-13
 j1.batu777login.org	Vidar	2026-12-13
+j5.belok4d.org	Vidar	2026-12-13
 ja-automoveis.pt	StrelaStealer	2026-12-13
 jackets-alt-pal-retailers.trycloudflare.com	GammaLoad	2026-12-13
 jake-circles-sustainability-hawaii.trycloudflare.com	GammaLoad	2026-12-13
@@ -1972,6 +1973,7 @@ warwickbarnesplumbing.com	Unknown Loader	2026-12-13
 watching-jokes-mae-together.trycloudflare.com	GammaLoad	2026-12-13
 wavel.apple03cloudstore.com	MacSync	2026-12-13
 wb2jsaux.hookupbuzz.org	ClearFake	2026-12-13
+wc.mi69.org	Vidar	2026-12-13
 wcru.xsrv.jp	StrelaStealer	2026-12-13
 wdbswg7s.master-polagacor.guru	ClearFake	2026-12-13
 web.hansang.me	Unknown malware	2026-12-13
@@ -2077,6 +2079,7 @@ www.krungsriv1.com	URLhaus: malware_download	2026-12-13
 www.landofbunnies.com	StrelaStealer	2026-12-13
 www.learn.zilesenine.ro	StrelaStealer	2026-12-13
 www.leberousse.ch	ClearFake	2026-12-13
+www.lightcord.net	URLhaus: malware_download	2026-12-13
 www.loja.legadoreformado.com	StrelaStealer	2026-12-13
 www.madjar.de	StrelaStealer	2026-12-13
 www.mallesautobody.com	StrelaStealer	2026-12-13
