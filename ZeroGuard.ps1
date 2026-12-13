@@ -1120,6 +1120,26 @@ function Invoke-Scan([bool]$deep) {
     $high = @($list | Where-Object { $_.Severity -eq '높음' -and $_.Status -notin '치료함', '자동 치료', 'Defender가 치료함', '예외 등록' }).Count
     Write-Log "$modeName 완료: 발견 $($list.Count)건, 미치료 높음 $high 건, 보고서 $report"
     Say "`n  보고서: $report" Cyan
+
+    # 탐지 기록 누적 저장 (Reports\탐지기록.csv, 엑셀로 열 수 있음)
+    $histFile = Join-Path $ReportDir '탐지기록.csv'
+    $now = Get-Date -Format 'yyyy-MM-dd HH:mm:ss'
+    $hist = foreach ($f in $list) { [pscustomobject]@{ 시각 = $now; 검사 = $modeName; 등급 = $f.Severity; 분류 = $f.Category; 내용 = $f.Title; 대상 = [string]$f.Target; 처리 = $f.Status } }
+    if (-not $hist) { $hist = [pscustomobject]@{ 시각 = $now; 검사 = $modeName; 등급 = '-'; 분류 = '-'; 내용 = '발견된 위협 없음'; 대상 = ''; 처리 = '' } }
+    try { $hist | Export-Csv $histFile -Append -NoTypeInformation -Encoding UTF8; Say "  탐지 기록: $histFile" Cyan } catch { Write-Log "탐지 기록 저장 실패: $($_.Exception.Message)" }
+
+    # 악성코드(높음/중간) 감지 시 창 배경을 빨갛게
+    $threats = @($list | Where-Object { $_.Severity -in '높음', '중간' })
+    if ($threats.Count -and $Mode -ne 'auto') {
+        try { $Host.UI.RawUI.BackgroundColor = 'DarkRed'; $Host.UI.RawUI.ForegroundColor = 'White'; Clear-Host } catch {}
+        Say "`n  ██████████████████████████████████████████" White
+        Say "    ⚠  위협 $($threats.Count)건 감지!  (치료함 $(@($threats | Where-Object { $_.Status -in '자동 치료', '치료함', 'Defender가 치료함' }).Count)건)" White
+        Say "  ██████████████████████████████████████████" White
+        foreach ($f in $threats) { Say ("   [{0}] {1}  →  {2}" -f $f.Severity, $f.Title, $f.Status) White }
+        Say "`n  보고서: $report" White
+        Say "  탐지 기록: $histFile" White
+    }
+    elseif ($Mode -ne 'auto') { Say "`n  ✔ 악성코드가 발견되지 않았습니다." Green }
     $fixedCount = @($list | Where-Object { $_.Status -in '자동 치료', '치료함', 'Defender가 치료함' }).Count
     $leftHigh = @($list | Where-Object { $_.Severity -eq '높음' -and $_.Status -notin '자동 치료', '치료함', 'Defender가 치료함', '예외 등록' }).Count
     if ($Mode -eq 'auto') {
@@ -1352,6 +1372,7 @@ switch ($Mode) {
 
 $first = $true   # 처음 열면 정밀 검사부터 자동 시작
 while ($true) {
+    try { $Host.UI.RawUI.BackgroundColor = 'Black'; $Host.UI.RawUI.ForegroundColor = 'Gray' } catch {}
     Clear-Host
     $st = Get-MpComputerStatus
     Say "╔══════════════════════════════════════╗" Cyan
