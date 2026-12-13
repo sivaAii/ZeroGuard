@@ -47,8 +47,10 @@ function Get-Config {
         AutoUpdateRules      = $true
         AbuseChAuthKey       = ''      # https://auth.abuse.ch 에서 무료 발급 (ThreatFox/URLhaus/MalwareBazaar 공용)
         IntelUpdateHours     = 6       # 위협 정보 목록을 몇 시간마다 새로 받을지
-        ThreatFoxUrl         = 'https://threatfox-api.abuse.ch/v2/files/exports/{KEY}/full.csv.zip'
-        URLhausUrl           = 'https://urlhaus-api.abuse.ch/v2/files/exports/{KEY}/recent.csv'
+        ThreatFoxApi         = 'https://threatfox-api.abuse.ch/api/v1/'
+        ThreatFoxDays        = 7       # ThreatFox API 는 최대 7일 치
+        URLhausApi           = 'https://urlhaus-api.abuse.ch/v1/urls/recent/'
+        IntelKeepDays        = 180     # 이 기간 동안 다시 안 보인 항목은 목록에서 뺌
         OnlineHashLookup     = $true   # 의심 파일 해시를 MalwareBazaar 에 조회 (키가 있을 때만, 해시값만 전송)
         MalwareBazaarAuthKey = ''      # (구버전 호환) 비어 있으면 AbuseChAuthKey 사용
     }
@@ -114,6 +116,18 @@ function Write-IntelError([string]$feed, $err, [string]$key) {
     if ($env:GITHUB_ACTIONS) { Write-Host "::warning title=$feed 받기 실패::$msg" }
 }
 
+# 위협 정보 파일 한 줄 = 값<TAB>악성코드 이름<TAB>마지막으로 본 날짜
+function Read-IntelFile([string]$path) {
+    $h = @{}
+    if (Test-Path $path) {
+        foreach ($l in [IO.File]::ReadAllLines($path)) {
+            $p = $l.Split("`t")
+            if ($p.Count -ge 2 -and $p[0]) { $d = ''; if ($p.Count -ge 3) { $d = $p[2] }; $h[$p[0]] = @($p[1], $d) }
+        }
+    }
+    return $h
+}
+
 function Update-ThreatIntel([bool]$force) {
     $key = $script:Config.AbuseChAuthKey
     if (-not $key) { return $false }
@@ -123,70 +137,78 @@ function Update-ThreatIntel([bool]$force) {
         if (((Get-Date) - $last).TotalHours -lt $script:Config.IntelUpdateHours) { return $true }
     }
     Say '  · 최신 위협 정보 받는 중 (ThreatFox / URLhaus)'
-    $domains = @{}; $ips = @{}; $hashes = @{}
+    # API 는 최근 며칠 치만 주므로, 이전 목록에 계속 쌓고 오래된 것은 지움
+    $today = (Get-Date).ToString('yyyy-MM-dd')
+    $domains = Read-IntelFile (Join-Path $IntelDir 'domains.txt')
+    $ips = Read-IntelFile (Join-Path $IntelDir 'ips.txt')
+    $hashes = Read-IntelFile (Join-Path $IntelDir 'sha256.txt')
+    $before = $domains.Count + $ips.Count + $hashes.Count
+    $newCount = 0
     $ok = $false
-    $tmp = Join-Path $env:TEMP ('zg_intel_' + [guid]::NewGuid().ToString().Substring(0, 8))
-    New-Item -ItemType Directory $tmp | Out-Null
+    $hdr = @{ 'Auth-Key' = $key }
+    $ua = "ZeroGuard/$ZG_Version"
+
     try {
-        # ThreatFox: 악성 도메인 / IP / 파일 해시 (최근 6개월)
-        $zip = Join-Path $tmp 'tf.zip'
-        Invoke-WebRequest -Uri ($script:Config.ThreatFoxUrl -replace '\{KEY\}', $key) -OutFile $zip -UseBasicParsing -TimeoutSec 180 -UserAgent "ZeroGuard/$ZG_Version"
-        Expand-Archive $zip -DestinationPath "$tmp\tf" -Force
-        $csv = Get-ChildItem "$tmp\tf" -Recurse -Filter *.csv | Select-Object -First 1
-        if ($csv) {
-            $hdr = 'first_seen', 'ioc_id', 'ioc_value', 'ioc_type', 'threat_type', 'fk_malware', 'malware_alias', 'malware_printable', 'last_seen', 'confidence', 'reference', 'tags', 'anonymous', 'reporter'
-            $lines = [IO.File]::ReadAllLines($csv.FullName) | Where-Object { $_ -and -not $_.StartsWith('#') }
-            foreach ($r in ($lines | ConvertFrom-Csv -Header $hdr)) {
-                $v = ([string]$r.ioc_value).Trim().ToLower(); $name = $r.malware_printable
-                switch -Wildcard ($r.ioc_type) {
-                    'domain' { if (-not (Test-SharedHost $v)) { $domains[$v] = $name } }
-                    'ip:port' { $ips[($v -split ':')[0]] = $name }
-                    'url' { try { $h = ([uri]$v).Host; if ($h -match '^\d+\.\d+\.\d+\.\d+$') { $ips[$h] = $name } elseif (-not (Test-SharedHost $h)) { $domains[$h] = $name } } catch {} }
-                    'sha256_hash' { $hashes[$v.ToUpper()] = $name }
-                }
+        # ThreatFox: 최근 악성 도메인 / IP / URL / 파일 해시
+        $r = Invoke-RestMethod -Method Post -Uri $script:Config.ThreatFoxApi -Headers $hdr -UserAgent $ua -TimeoutSec 120 `
+            -ContentType 'application/json' -Body ('{"query":"get_iocs","days":' + [int]$script:Config.ThreatFoxDays + '}')
+        if ($r.query_status -ne 'ok') { throw "응답 상태: $($r.query_status)" }
+        foreach ($i in $r.data) {
+            $v = ([string]$i.ioc).Trim().ToLower(); $name = [string]$i.malware_printable
+            if (-not $v) { continue }
+            $newCount++
+            switch ($i.ioc_type) {
+                'domain' { if (-not (Test-SharedHost $v)) { $domains[$v] = @($name, $today) } }
+                'ip:port' { $ips[($v -split ':')[0]] = @($name, $today) }
+                'url' { try { $h = ([uri]$v).Host; if ($h -match '^\d+\.\d+\.\d+\.\d+$') { $ips[$h] = @($name, $today) } elseif (-not (Test-SharedHost $h)) { $domains[$h] = @($name, $today) } } catch {} }
+                'sha256_hash' { $hashes[$v.ToUpper()] = @($name, $today) }
             }
-            $ok = $true
         }
+        $ok = $true
     }
     catch { Write-IntelError 'ThreatFox' $_ $key }
     try {
         # URLhaus: 최근 악성코드 유포 주소
-        $uh = Join-Path $tmp 'uh.csv'
-        Invoke-WebRequest -Uri ($script:Config.URLhausUrl -replace '\{KEY\}', $key) -OutFile $uh -UseBasicParsing -TimeoutSec 180 -UserAgent "ZeroGuard/$ZG_Version"
-        $hdr = 'id', 'dateadded', 'url', 'url_status', 'last_online', 'threat', 'tags', 'urlhaus_link', 'reporter'
-        $lines = [IO.File]::ReadAllLines($uh) | Where-Object { $_ -and -not $_.StartsWith('#') }
-        foreach ($r in ($lines | ConvertFrom-Csv -Header $hdr)) {
+        $r = Invoke-RestMethod -Method Post -Uri $script:Config.URLhausApi -Headers $hdr -UserAgent $ua -TimeoutSec 120
+        if ($r.query_status -ne 'ok') { throw "응답 상태: $($r.query_status)" }
+        foreach ($u in $r.urls) {
             try {
-                $h = ([uri]$r.url).Host.ToLower()
-                $name = 'URLhaus: ' + $r.threat
-                if ($h -match '^\d+\.\d+\.\d+\.\d+$') { $ips[$h] = $name } elseif (-not (Test-SharedHost $h)) { $domains[$h] = $name }
+                $h = ([uri]([string]$u.url)).Host.ToLower()
+                if (-not $h) { continue }
+                $newCount++
+                $name = 'URLhaus: ' + $u.threat
+                if ($h -match '^\d+\.\d+\.\d+\.\d+$') { $ips[$h] = @($name, $today) } elseif (-not (Test-SharedHost $h)) { $domains[$h] = @($name, $today) }
             }
             catch {}
         }
         $ok = $true
     }
     catch { Write-IntelError 'URLhaus' $_ $key }
-    Remove-Item $tmp -Recurse -Force
 
     if ($ok) {
+        # 오래된 항목 정리 (날짜 없는 옛 형식은 오늘 날짜로)
+        $cut = (Get-Date).AddDays(-[int]$script:Config.IntelKeepDays).ToString('yyyy-MM-dd')
         $enc = New-Object Text.UTF8Encoding $false
-        [IO.File]::WriteAllLines((Join-Path $IntelDir 'domains.txt'), [string[]]($domains.GetEnumerator() | ForEach-Object { "$($_.Key)`t$($_.Value)" }), $enc)
-        [IO.File]::WriteAllLines((Join-Path $IntelDir 'ips.txt'), [string[]]($ips.GetEnumerator() | ForEach-Object { "$($_.Key)`t$($_.Value)" }), $enc)
-        [IO.File]::WriteAllLines((Join-Path $IntelDir 'sha256.txt'), [string[]]($hashes.GetEnumerator() | ForEach-Object { "$($_.Key)`t$($_.Value)" }), $enc)
+        foreach ($pair in @(@($domains, 'domains.txt'), @($ips, 'ips.txt'), @($hashes, 'sha256.txt'))) {
+            $tbl = $pair[0]
+            $out = foreach ($k in @($tbl.Keys | Sort-Object)) {
+                $v = $tbl[$k]; $d = $v[1]; if (-not $d) { $d = $today }
+                if ($d -ge $cut) { "$k`t$($v[0])`t$d" }
+            }
+            [IO.File]::WriteAllLines((Join-Path $IntelDir $pair[1]), [string[]]@($out), $enc)
+        }
         (Get-Date).ToString('o') | Set-Content $stamp
-        Say ("    도메인 {0:N0}개 / IP {1:N0}개 / 파일 해시 {2:N0}개 업데이트" -f $domains.Count, $ips.Count, $hashes.Count) DarkGray
-        Write-Log "위협정보 업데이트: 도메인 $($domains.Count), IP $($ips.Count), 해시 $($hashes.Count)"
+        $total = $domains.Count + $ips.Count + $hashes.Count
+        Say ("    새로 받은 항목 {0:N0}개 / 누적 도메인 {1:N0} · IP {2:N0} · 해시 {3:N0}" -f $newCount, $domains.Count, $ips.Count, $hashes.Count) DarkGray
+        Write-Log "위협정보 업데이트: 받음 $newCount, 누적 $before -> $total"
     }
     return $ok
 }
 
 function Import-ThreatIntel {
     foreach ($pair in @(@('Domains', 'domains.txt'), @('IPs', 'ips.txt'), @('Hashes', 'sha256.txt'))) {
-        $f = Join-Path $IntelDir $pair[1]
         $h = @{}
-        if (Test-Path $f) {
-            foreach ($line in [IO.File]::ReadAllLines($f)) { $i = $line.IndexOf("`t"); if ($i -gt 0) { $h[$line.Substring(0, $i)] = $line.Substring($i + 1) } }
-        }
+        foreach ($e in (Read-IntelFile (Join-Path $IntelDir $pair[1])).GetEnumerator()) { $h[$e.Key] = $e.Value[0] }
         $script:Intel[$pair[0]] = $h
     }
     $stamp = Join-Path $IntelDir 'updated.txt'
