@@ -579,7 +579,7 @@ function Scan-Startup {
     # 예약 작업 (Microsoft 기본 작업 제외)
     foreach ($t in (Get-ScheduledTask | Where-Object { $_.TaskPath -notlike '\Microsoft\*' -and $_.State -ne 'Disabled' })) {
         # ZeroGuard 자신의 자동 보호 작업은 건너뜀 (이름과 실행 파일 위치가 둘 다 맞을 때만)
-        $own = $t.TaskName -eq $AutoTaskName -and (@($t.Actions | Where-Object { $_.Arguments -like "*$(Join-Path $InstallDir 'ZeroGuard.ps1')*" -or $_.Arguments -like "*$(Join-Path $Root 'ZeroGuard.ps1')*" }).Count -gt 0)
+        $own = $t.TaskName -in $AutoTaskName, $WatchTaskName -and (@($t.Actions | Where-Object { $_.Arguments -like "*$(Join-Path $InstallDir 'ZeroGuard.ps1')*" -or $_.Arguments -like "*$(Join-Path $Root 'ZeroGuard.ps1')*" }).Count -gt 0)
         if ($own) { continue }
         foreach ($a in $t.Actions) {
             if (-not $a.Execute) { continue }
@@ -1672,6 +1672,8 @@ function Test-SelfIntact {
         Show-Toast 'ZeroGuard 경고' '누군가 ZeroGuard 자동 보호를 끄려고 했어요. 다시 켰어요. 악성코드일 수 있으니 검사를 돌려 주세요.'
         return $false
     }
+    $wt = Get-ScheduledTask -TaskName $WatchTaskName
+    if ($wt -and $wt.State -eq 'Disabled') { Enable-ScheduledTask -TaskName $WatchTaskName | Out-Null; Write-Log '자기 보호: 실시간 감시 작업이 꺼져 있어 다시 켬' }
     return $true
 }
 
