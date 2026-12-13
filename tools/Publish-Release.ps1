@@ -33,9 +33,13 @@ if ($env:ABUSECH_KEY) {
     $ErrorActionPreference = 'Continue'
     $IntelDir = Join-Path $OutDir 'Intel'
     $script:Config.AbuseChAuthKey = $env:ABUSECH_KEY
-    if (-not (Update-ThreatIntel $true)) { Write-Warning '위협 정보 받기 실패 - 이전 위협 정보를 그대로 씁니다.' }
+    if (-not (Update-ThreatIntel $true)) { Write-Host '::warning title=위협 정보::받기 실패 - 이전 위협 정보를 그대로 씁니다.' }
+    else {
+        $cnt = foreach ($n in 'domains', 'ips', 'sha256') { "$n " + @([IO.File]::ReadAllLines((Join-Path $IntelDir "$n.txt"))).Count }
+        Write-Host "::notice title=위협 정보::$($cnt -join ' / ')"
+    }
 }
-else { Write-Warning 'ABUSECH_KEY 가 없어 위협 정보는 업데이트하지 않습니다.' }
+else { Write-Host '::warning title=위협 정보::ABUSECH_KEY 가 없어 위협 정보는 업데이트하지 않습니다.' }
 
 # ── 2) 배포 파일 복사 ──
 foreach ($f in 'ZeroGuard.ps1', 'ZeroGuard.bat', 'rules.json', 'README.md', 'LICENSE') {
