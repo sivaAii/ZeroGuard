@@ -2075,7 +2075,7 @@ www.jensallthat.kguerguis.com	StrelaStealer	2026-12-13
 www.kiyumi.org	ClearFake	2026-12-13
 www.konstantin-goerlich.de	StrelaStealer	2026-12-13
 www.koupparisbottling.com	StrelaStealer	2026-12-13
-www.krungsriv1.com	URLhaus: malware_download	2026-12-13
+www.krungsriv1.com	Unknown malware	2026-12-13
 www.landofbunnies.com	StrelaStealer	2026-12-13
 www.learn.zilesenine.ro	StrelaStealer	2026-12-13
 www.leberousse.ch	ClearFake	2026-12-13

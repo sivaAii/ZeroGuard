@@ -660,6 +660,133 @@ function Scan-Steam([bool]$deep) {
     }
 }
 
+# ───────────────────────── 브라우저 (방문 기록 / 확장 프로그램) ─────────────────────────
+# 방문 기록은 PC 안에서 악성 사이트 목록과 대조만 하고, 일치한 주소 말고는 어디에도 남기지 않음
+function Get-BrowserProfiles {
+    $la = $env:LOCALAPPDATA
+    $roots = [ordered]@{
+        '크롬' = "$la\Google\Chrome\User Data"; '엣지' = "$la\Microsoft\Edge\User Data"
+        '웨일' = "$la\Naver\Naver Whale\User Data"; '브레이브' = "$la\BraveSoftware\Brave-Browser\User Data"
+    }
+    foreach ($b in $roots.Keys) {
+        if (-not (Test-Path $roots[$b])) { continue }
+        foreach ($d in (Get-ChildItem $roots[$b] -Directory | Where-Object { $_.Name -eq 'Default' -or $_.Name -like 'Profile *' })) {
+            [pscustomobject]@{ Browser = $b; Kind = 'chromium'; Dir = $d.FullName; Name = "$b ($($d.Name))" }
+        }
+    }
+    foreach ($d in (Get-ChildItem "$env:APPDATA\Mozilla\Firefox\Profiles" -Directory)) {
+        [pscustomobject]@{ Browser = '파이어폭스'; Kind = 'firefox'; Dir = $d.FullName; Name = "파이어폭스 ($($d.Name))" }
+    }
+}
+
+# 브라우저가 켜져 있어도 읽을 수 있게 공유 모드로 읽음
+function Read-SharedText([string]$path) {
+    if (-not (Test-Path -LiteralPath $path)) { return '' }
+    try {
+        $fs = [IO.File]::Open($path, 'Open', 'Read', 'ReadWrite, Delete')
+        try { $ms = New-Object IO.MemoryStream; $fs.CopyTo($ms); return [Text.Encoding]::GetEncoding(28591).GetString($ms.ToArray()) }
+        finally { $fs.Dispose() }
+    }
+    catch { return '' }
+}
+
+function Get-ExtName([string]$extDir, $manifest) {
+    $n = [string]$manifest.name
+    if ($n -match '^__MSG_(.+)__$') {
+        $key = $matches[1]
+        foreach ($loc in @('ko', 'en', 'en_US', [string]$manifest.default_locale)) {
+            $mf = Join-Path $extDir "_locales\$loc\messages.json"
+            if ($loc -and (Test-Path $mf)) {
+                try { $m = Get-Content $mf -Raw -Encoding UTF8 | ConvertFrom-Json; foreach ($pr in $m.PSObject.Properties) { if ($pr.Name -ieq $key) { return $pr.Value.message } } } catch {}
+            }
+        }
+    }
+    return $n
+}
+
+function Scan-Browser {
+    $profiles = @(Get-BrowserProfiles)
+    if (-not $profiles.Count) { Say '  · 브라우저: 검사할 브라우저 없음' DarkGray; return }
+    Say ("  · 브라우저 방문 기록 / 확장 프로그램 ({0})" -f (($profiles.Browser | Select-Object -Unique) -join ', '))
+
+    # 1) 방문 기록 → 악성 사이트 대조
+    $rx = [regex]'https?://([A-Za-z0-9.-]+\.[A-Za-z]{2,})'
+    foreach ($pf in $profiles) {
+        $file = if ($pf.Kind -eq 'chromium') { Join-Path $pf.Dir 'History' } else { Join-Path $pf.Dir 'places.sqlite' }
+        $txt = (Read-SharedText $file) + (Read-SharedText ($file + $(if ($pf.Kind -eq 'chromium') { '-journal' } else { '-wal' })))
+        if (-not $txt) { continue }
+        $hosts = @{}
+        foreach ($m in $rx.Matches($txt)) { $hosts[$m.Groups[1].Value.ToLower()] = 1 }
+        $txt = $null
+        foreach ($h in $hosts.Keys) {
+            $bad = Get-BadDomainName $h
+            if ($bad) {
+                Add-Finding '중간' '브라우저' "방문 기록에 악성 사이트: $h" "$($pf.Name)`n분류: $bad`n이 사이트에서 받은 파일이 있다면 지우고, 그 사이트에 입력한 비밀번호는 바꾸세요." "history:$h" 'None' $null
+            }
+        }
+    }
+
+    # 2) 확장 프로그램
+    $risky = 'cookies', 'webRequest', 'webRequestBlocking', 'debugger', 'nativeMessaging', 'proxy', 'management', 'declarativeNetRequest', 'scripting', 'clipboardRead', 'history', 'downloads'
+    foreach ($pf in ($profiles | Where-Object { $_.Kind -eq 'chromium' })) {
+        $settings = $null
+        foreach ($pfile in 'Secure Preferences', 'Preferences') {
+            try { $j = (Read-SharedText (Join-Path $pf.Dir $pfile)); if ($j) { $s = ([Text.Encoding]::UTF8.GetString([Text.Encoding]::GetEncoding(28591).GetBytes($j)) | ConvertFrom-Json).extensions.settings; if ($s) { $settings = $s; break } } } catch {}
+        }
+        $extRoot = Join-Path $pf.Dir 'Extensions'
+        $ids = @()
+        if (Test-Path $extRoot) { $ids += (Get-ChildItem $extRoot -Directory).Name }
+        if ($settings) { foreach ($pr in $settings.PSObject.Properties) { if ($pr.Value.path -and [IO.Path]::IsPathRooted([string]$pr.Value.path)) { $ids += $pr.Name } } }
+        foreach ($id in ($ids | Select-Object -Unique)) {
+            if ($id -eq 'Temp') { continue }
+            $st = $null; if ($settings) { $st = $settings.$id }
+            # 확장 폴더 찾기 (스토어 설치 = Extensions\id\버전, 직접 설치 = 설정의 path)
+            $dir = $null
+            if ($st -and $st.path -and [IO.Path]::IsPathRooted([string]$st.path)) { $dir = [string]$st.path }
+            elseif (Test-Path (Join-Path $extRoot $id)) { $dir = (Get-ChildItem (Join-Path $extRoot $id) -Directory | Sort-Object LastWriteTime -Descending | Select-Object -First 1).FullName }
+            if (-not $dir -or -not (Test-Path (Join-Path $dir 'manifest.json'))) { continue }
+            try { $mf = Get-Content (Join-Path $dir 'manifest.json') -Raw -Encoding UTF8 | ConvertFrom-Json } catch { continue }
+            if ($st -and $st.location -eq 5) { continue }   # 브라우저 내장 구성요소
+            $name = Get-ExtName $dir $mf
+            if ($script:Rules.badExtensionIds.$id) {
+                Add-Finding '높음' '브라우저' "악성 확장 프로그램: $name" "$($pf.Name) / ID $id`n분류: $($script:Rules.badExtensionIds.$id)" $dir 'Quarantine' $null
+                continue
+            }
+            $perms = @($mf.permissions) + @($mf.host_permissions) + @($mf.optional_permissions) | Where-Object { $_ -is [string] }
+            $allSites = @($perms | Where-Object { $_ -in '<all_urls>', '*://*/*', 'http://*/*', 'https://*/*' }).Count -gt 0
+            if (-not $allSites -and $mf.content_scripts) { $allSites = @($mf.content_scripts.matches | Where-Object { $_ -in '<all_urls>', '*://*/*', 'http://*/*', 'https://*/*' }).Count -gt 0 }
+            $bad = @($perms | Where-Object { $risky -contains $_ })
+            $fromStore = $true
+            if ($st) { $fromStore = [bool]$st.from_webstore -or ([string]$mf.update_url -match 'clients2\.google\.com|edge\.microsoft\.com|store\.whale\.naver\.com') }
+            elseif ($mf.update_url -notmatch 'clients2\.google\.com|edge\.microsoft\.com|store\.whale\.naver\.com') { $fromStore = $false }
+            $score = 0; $why = @()
+            if (-not $fromStore) { $score += 3; $why += '스토어가 아닌 곳에서 몰래 설치됨' }
+            if ($allSites) { $score += 2; $why += '모든 사이트의 내용을 읽고 바꿀 수 있음' }
+            if ($bad.Count) { $score += [Math]::Min(3, $bad.Count); $why += "위험 권한: $($bad -join ', ')" }
+            if ($mf.background -and -not $fromStore) { $score += 1 }
+            $detail = "$($pf.Name) / ID $id`n$($why -join ' / ')`n폴더: $dir"
+            if ($score -ge 7 -and -not $fromStore) { Add-Finding '높음' '브라우저' "의심스러운 확장 프로그램: $name" $detail $dir 'Quarantine' $null }
+            elseif ($score -ge 5 -and -not $fromStore) { Add-Finding '중간' '브라우저' "확인 필요한 확장 프로그램: $name" ($detail + "`n직접 설치한 게 아니라면 브라우저 확장 프로그램 메뉴에서 삭제하세요.") $dir 'Quarantine' $null }
+            elseif ($score -ge 5) { Add-Finding '낮음' '브라우저' "권한이 많은 확장 프로그램: $name" ($detail + "`n스토어에서 받은 것이지만 권한이 많습니다. 쓰지 않으면 삭제하세요.") "ext:$id" 'None' $null }   # 여러 프로필에 같은 확장이 있으면 한 번만
+        }
+    }
+
+    # 3) 정책으로 강제 설치된 확장 (악성코드가 지우지 못하게 쓰는 수법)
+    $pol = @{ '크롬' = 'Google\Chrome'; '엣지' = 'Microsoft\Edge'; '웨일' = 'Naver\Whale'; '브레이브' = 'BraveSoftware\Brave' }
+    foreach ($b in $pol.Keys) {
+        foreach ($hive in 'HKLM', 'HKCU') {
+            $k = "${hive}:\Software\Policies\$($pol[$b])\ExtensionInstallForcelist"
+            if (-not (Test-Path $k)) { continue }
+            $props = (Get-ItemProperty $k).PSObject.Properties | Where-Object { $_.Name -notlike 'PS*' }
+            foreach ($pr in $props) {
+                $v = [string]$pr.Value
+                $store = $v -match ';https://(clients2\.google\.com|edge\.microsoft\.com|store\.whale\.naver\.com)/' -or $v -notmatch ';'
+                if ($store) { Add-Finding '낮음' '브라우저' "정책으로 강제 설치된 확장 ($b): $(($v -split ';')[0])" "$k`n회사에서 설정한 게 아니라면 확인이 필요합니다." "$k\$($pr.Name)" 'None' $null }
+                else { Add-Finding '높음' '브라우저' "외부 주소에서 강제 설치되는 확장 ($b)" "$k`n값: $v`n악성코드가 사용자가 지우지 못하게 확장을 심는 수법입니다." "$k\$($pr.Name)" 'RemoveRun' @{ Key = $k; Name = $pr.Name; Value = $v } }
+            }
+        }
+    }
+}
 function Scan-Network {
     Say '  · 프록시 / hosts 파일'
     $is = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Internet Settings'
@@ -1092,7 +1219,7 @@ function Invoke-Scan([bool]$deep) {
 
     # 검사 항목 하나가 오류 나도 나머지는 계속 (자동 보호가 멈추면 안 됨)
     $steps = @(
-        { Scan-Signatures }, { Scan-NetworkIOC }, { Scan-Startup }, { Scan-Steam $deep }, { Scan-Network },
+        { Scan-Signatures }, { Scan-NetworkIOC }, { Scan-Startup }, { Scan-Steam $deep }, { Scan-Network }, { Scan-Browser },
         { Scan-Files $deep }, { Scan-DefenderHealth }, { if (-not $NoDefender) { Invoke-Defender $deep } }, { Invoke-OnlineLookup }
     )
     foreach ($step in $steps) {

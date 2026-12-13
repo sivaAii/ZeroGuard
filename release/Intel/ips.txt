@@ -5668,6 +5668,7 @@
 43.167.209.39	Unknown malware	2026-12-13
 43.167.21.243	Unknown malware	2026-12-13
 43.167.212.69	Unknown malware	2026-12-13
+43.167.221.204	Cobalt Strike	2026-12-13
 43.167.224.217	Unknown malware	2026-12-13
 43.167.235.101	Unknown malware	2026-12-13
 43.167.237.75	Unknown malware	2026-12-13
