@@ -371,7 +371,7 @@ cf-web-restapi.cfd	Amadey	2026-12-13
 cfwww.cfd	Unknown RAT	2026-12-13
 cgr.cloflare-codes.beer	IClickFix	2026-12-13
 cgra27jd.hookuplens.org	ClearFake	2026-12-13
-challan.mparivahan.cfd	URLhaus: malware_download	2026-12-13
+challan.mparivahan.cfd	Unknown malware	2026-12-13
 challenged-lens-premium-week.trycloudflare.com	GammaLoad	2026-12-13
 champions-like-departure-tolerance.trycloudflare.com	GammaLoad	2026-12-13
 chan-blair-republicans-mine.trycloudflare.com	GammaLoad	2026-12-13

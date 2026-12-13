@@ -6,3 +6,4 @@ if %errorlevel% neq 0 (
   exit /b
 )
 powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0ZeroGuard.ps1" %*
+if %errorlevel% neq 0 pause

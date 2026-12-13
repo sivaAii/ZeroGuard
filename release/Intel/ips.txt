@@ -1744,6 +1744,7 @@
 14.18.250.208	Remcos	2026-12-13
 14.204.16.34	Unknown malware	2026-12-13
 14.23.112.54	Unknown malware	2026-12-13
+14.236.71.149	URLhaus: malware_download	2026-12-13
 14.36.39.134	Unknown malware	2026-12-13
 140.112.29.12	Unknown malware	2026-12-13
 140.143.157.74	VShell	2026-12-13
@@ -2924,7 +2925,7 @@
 172.86.75.220	Unknown Loader	2026-12-13
 172.86.80.31	Unknown malware	2026-12-13
 172.86.84.205	Unknown malware	2026-12-13
-172.86.86.49	URLhaus: malware_download	2026-12-13
+172.86.86.49	Unknown malware	2026-12-13
 172.86.86.86	Unknown malware	2026-12-13
 172.87.24.45	Unknown malware	2026-12-13
 172.93.209.161	Unknown malware	2026-12-13
@@ -4159,7 +4160,7 @@
 210.126.232.211	Unknown malware	2026-12-13
 210.16.163.118	Unknown malware	2026-12-13
 210.16.66.106	Unknown malware	2026-12-13
-210.208.106.68	Mirai	2026-12-13
+210.208.106.68	URLhaus: malware_download	2026-12-13
 210.208.110.147	URLhaus: malware_download	2026-12-13
 210.208.110.172	URLhaus: malware_download	2026-12-13
 210.208.110.221	Mozi	2026-12-13
