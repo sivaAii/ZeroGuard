@@ -9,6 +9,7 @@
 0water.tattoo	Remus	2026-12-18
 1.btccry.com	Unknown malware	2026-12-18
 1.slavaprikolov.com	Unknown RAT	2026-12-13
+10.69bm.top	Unknown malware	2026-12-18
 104d53e6.jpsfinancial.co.uk	ClearFake	2026-12-18
 1074866875-1-5.9l7k4i259h64ucdr588qcckv3llg0000022oimak14gt2e404gmnbtc40uku.t1.ghost-relay.net	Unknown malware	2026-12-18
 1074866875-2-5.6r2o3210hgoik1gglo5caejk0pbccomn6obechh6uu00kjf9n1shiepa88it.t1.ghost-relay.net	Unknown malware	2026-12-18
@@ -194,11 +195,12 @@
 15b7ed1b.lumaarredamenti.com	ClearFake	2026-12-18
 163-5-159-244.nip.io	Unknown malware	2026-12-18
 16e9d550.marknicholsoninc.com	ClearFake	2026-12-18
-179.43.175.22.nip.io	Unknown malware	2026-12-18
+179.43.175.22.nip.io	Unknown RAT	2026-12-18
 17f04aa6.goldkeybenefits.com	ClearFake	2026-12-18
 192169451.com	Unknown Loader	2026-12-18
 192169540.com	Unknown Loader	2026-12-18
 195.178.110.200.sslip.io	Unknown Loader	2026-12-16
+19tcp4va.nusantara88-jp.com	ClearFake	2026-12-18
 1buhxttb.limelightcomedy.com	ClearFake	2026-12-18
 1ee748fa.marshalassociates.com	ClearFake	2026-12-18
 1khjl1bx.angieeverhart.com	ClearFake	2026-12-18
@@ -269,6 +271,7 @@
 47377a1f.slotsensi138.com	ClearFake	2026-12-18
 49eb57de.marknicholsoninc.com	ClearFake	2026-12-18
 4cvvw1ql.marshalassociates.com	ClearFake	2026-12-18
+4g4lf38c.moteljoanne.com	ClearFake	2026-12-18
 4h7ph60y.iqcentre.org	ClearFake	2026-12-17
 4mzqg1lt.jpsfinancial.co.uk	ClearFake	2026-12-18
 4og4xlid.meibuhr.com	ClearFake	2026-12-18
@@ -308,6 +311,8 @@
 6v0c0w7m520jdv5.icu	Coruna	2026-12-18
 725d4640.kaisar888alt.fun	ClearFake	2026-12-18
 74ro9zqd.luxurycommercialbath.com	ClearFake	2026-12-18
+77-239-124-172.sslip.io	Mirai	2026-12-18
+77-239-124-175.sslip.io	Mirai	2026-12-18
 77b197ac.kaisar888alt.fun	ClearFake	2026-12-18
 789betnet.cloud	AsyncRAT	2026-12-18
 789win0x.com	AsyncRAT	2026-12-18
@@ -455,6 +460,7 @@ aglabservice.com	Unknown malware	2026-12-18
 agritradeco.com	Unknown malware	2026-12-18
 agroshop.my	ClearFake	2026-12-18
 agroteknic.com	Unknown malware	2026-12-18
+ahfayui.eu.cc	Ghost RAT	2026-12-18
 ahmaddigitals.com	IClickFix	2026-12-18
 ahmadfruitfarm.com	IClickFix	2026-12-18
 ahmed99.serveo.net	NjRAT	2026-12-18
@@ -506,6 +512,7 @@ al-shboul.com	IClickFix	2026-12-18
 altaabeer.com	ClearFake	2026-12-18
 alumni.ths100.in	IClickFix	2026-12-18
 alveronixet.website	WARDENStealer	2026-12-18
+amads.buzz	magecart	2026-12-18
 amae.in	IClickFix	2026-12-18
 amazon-promo.one	NeedleStealer	2026-12-18
 amber-sketch-badger-sloor.pro	IClickFix	2026-12-18
@@ -517,8 +524,13 @@ anfrage.pro-ec.de	Unknown Loader	2026-12-13
 angelsbooking.com	ClearFake	2026-12-18
 anggunstudio.com	IClickFix	2026-12-18
 angieeverhart.com	ClearFake	2026-12-18
+angkasa138angun.space	ClearFake	2026-12-18
+angkasa138mbew.site	ClearFake	2026-12-18
+angkasa138mwek.site	ClearFake	2026-12-18
+angkasatu38loh.cyou	ClearFake	2026-12-18
 anhanhtiemlen.com	Unknown Stealer	2026-12-13
 animecashflow.pics	Unknown malware	2026-12-18
+anisimjewellery.com	ClearFake	2026-12-18
 ankanstudio.com	IClickFix	2026-12-18
 annaandjojotravelandtours.com	IClickFix	2026-12-18
 announced-surgeon-possibilities-insider.trycloudflare.com	GammaLoad	2026-12-13
@@ -531,6 +543,7 @@ any-cylinder.com	StrelaStealer	2026-12-18
 anywherewewander.com	StrelaStealer	2026-12-18
 ap.bigaslot.org	Vidar	2026-12-18
 ap.fa736.xyz	Unknown malware	2026-12-18
+apartmentsspecials.com	Unknown malware	2026-12-18
 apedlow.help	Remus	2026-12-18
 apexfilehosting.xyz	Unknown Stealer	2026-12-14
 apexg7.help	Remus	2026-12-13
@@ -554,18 +567,27 @@ api-net.cfd	Amadey	2026-12-13
 api-runelite.net	Unknown Stealer	2026-12-18
 apk.penpalapp.me	Unknown malware	2026-12-18
 apka1.mewin.cc	Unknown malware	2026-12-18
+apluswomen.com	ClearFake	2026-12-18
 apokalyptolab77.com	Unknown malware	2026-12-18
 app.adg1688g.com	AsyncRAT	2026-12-18
 app.bombeiros.pt	StrelaStealer	2026-12-18
 app.caheating.co.uk	AsyncRAT	2026-12-18
 app.samu168.vip	AsyncRAT	2026-12-18
+app.warmridge66.today	RevStealer	2026-12-18
 appletechnos.com	Unknown Loader	2026-12-13
+aprice.tech	ClearFake	2026-12-18
+apsestates.co.uk	ClearFake	2026-12-18
 apt.geometragroup.ru	Cobalt Strike	2026-12-18
 aqringagook.website	WARDENStealer	2026-12-17
 aqua04.tattoo	URLhaus: malware_download	2026-12-16
+aquafixdrainage.com	ClearFake	2026-12-18
 aquanorm.com.tr	StrelaStealer	2026-12-18
+aquasidra.com	Unknown malware	2026-12-18
+arabamisat.com.tr	ClearFake	2026-12-18
 arabblind.org	IClickFix	2026-12-18
 arabic-repetitor.ru	Unknown malware	2026-12-18
+arabization-translation.net	ClearFake	2026-12-18
+arabkeysa.com	ClearFake	2026-12-18
 aramex.eq-track-au.com	magecart	2026-12-18
 aramex.et-track-au.com	magecart	2026-12-18
 aramex.ey-track-au.com	magecart	2026-12-18
@@ -574,7 +596,11 @@ aramex.wf-track-au.com	magecart	2026-12-18
 aramex.wy-track-au.com	magecart	2026-12-18
 aratna.com	IClickFix	2026-12-16
 archecomex.com	Satacom	2026-12-16
+archiv-der-unveroeffentlichten-texte.de	ClearFake	2026-12-18
 ardaycaawiye.net	ClearFake	2026-12-18
+areyangroup.com	ClearFake	2026-12-18
+arezooletafat.com	ClearFake	2026-12-18
+armadaleapparel.com.au	Unknown malware	2026-12-18
 armor-cms-amino-tier.trycloudflare.com	GammaLoad	2026-12-13
 armwrestlers.club	WARDENStealer	2026-12-17
 aromaterapiamt.com.br	Unknown Loader	2026-12-13
@@ -583,6 +609,7 @@ arte.ridey.cc	Unknown malware	2026-12-18
 artemis.darncats.ca	StrelaStealer	2026-12-18
 artex.1818my.com	Unknown malware	2026-12-18
 artex.audit.evmlib.com	Unknown malware	2026-12-18
+artex.backend.top1frost.pl	Unknown malware	2026-12-18
 artex.bkmg.com	Unknown malware	2026-12-18
 artex.bojemoi.me	Unknown malware	2026-12-18
 artex.ciellolabs.com	Unknown malware	2026-12-18
@@ -641,6 +668,7 @@ avgtechsol.com	IClickFix	2026-12-18
 avqeltronmixa.website	WARDENStealer	2026-12-18
 avscan.info	ClearFake	2026-12-14
 awards-undefined-img-spotlight.trycloudflare.com	GammaLoad	2026-12-13
+awhfos.eu.cc	Ghost RAT	2026-12-18
 awnotaryamarillo.com	IClickFix	2026-12-18
 ax.muai.cc.cd	Unknown malware	2026-12-18
 ay.betslot2.org	Vidar	2026-12-18
@@ -799,6 +827,7 @@ biksports78.org	Vidar	2026-12-18
 bilik4dlogin.org	Vidar	2026-12-18
 billpro.in	IClickFix	2026-12-17
 biltrenovation.co.uk	Unknown Loader	2026-12-13
+binatang88.org	Vidar	2026-12-18
 binor138.org	Vidar	2026-12-18
 bintang018.com	Vidar	2026-12-18
 bintang180.org	Vidar	2026-12-18
@@ -807,6 +836,7 @@ bioenvironmentservices.com	Remus	2026-12-18
 bioliv.co	AsyncRAT	2026-12-18
 biomountain.in	StrelaStealer	2026-12-18
 biomusclenutrition.com	IClickFix	2026-12-18
+bion189.org	Vidar	2026-12-18
 biotokko.store	IClickFix	2026-12-18
 biovestin.eu	Unknown Loader	2026-12-13
 bisbehaustechnik.ch	Unknown malware	2026-12-18
@@ -833,12 +863,14 @@ blog.talesofkingtut.com	AsyncRAT	2026-12-18
 blog.tuznat.com	StrelaStealer	2026-12-18
 blood-soft.com	URLhaus: malware_download	2026-12-17
 bloxtool.lat	Unknown malware	2026-12-18
+bloxybot.tech	Unknown malware	2026-12-18
 blue07.tattoo	Remus	2026-12-18
 bluebirdschildcare.uk	ClearFake	2026-12-18
 blueprintvisionsstudio.infinityfreeapp.com	ClearFake	2026-12-16
 bluesclues.xyz	CyberStrikeAI	2026-12-18
 blueskiesnm.com	IClickFix	2026-12-18
 blugor.cantaforte.cfd	Astaroth	2026-12-16
+bmafhahl.eu.cc	Ghost RAT	2026-12-18
 bmtuk.com	Unknown Loader	2026-12-13
 bobbyhairsalon.com.au	IClickFix	2026-12-18
 bocainternationalhairlines.com	IClickFix	2026-12-18
@@ -931,7 +963,7 @@ c2.m.sekabet530.com	AsyncRAT	2026-12-18
 c2.m.wellwin68.com	AsyncRAT	2026-12-18
 c2.qq88.london	AsyncRAT	2026-12-18
 c2.sofyabet67.com	AsyncRAT	2026-12-18
-c2.taunahi.sbs	Unknown Stealer	2026-12-18
+c2.taunahi.sbs	URLhaus: malware_download	2026-12-18
 c2.vip.funs24.me	AsyncRAT	2026-12-18
 c2.vip.nhacaiokvip.com	AsyncRAT	2026-12-18
 c2.virabet90.com	AsyncRAT	2026-12-18
@@ -1038,6 +1070,7 @@ champions-like-departure-tolerance.trycloudflare.com	GammaLoad	2026-12-13
 chan-blair-republicans-mine.trycloudflare.com	GammaLoad	2026-12-13
 changing-tunnel-eau-arbitration.trycloudflare.com	GammaLoad	2026-12-13
 chanshiy.com	WARDENStealer	2026-12-15
+chat.tsukuru.my.id	Unknown malware	2026-12-18
 cheatscan.club	SantaStealer	2026-12-14
 cherry7.tattoo	URLhaus: malware_download	2026-12-16
 chewjetty.com	IClickFix	2026-12-18
@@ -1082,6 +1115,7 @@ cn.aliyun.com	Cobalt Strike	2026-12-18
 cn.bentol76.org	Vidar	2026-12-18
 cn3usb.com	Amadey	2026-12-13
 co6.bintang018.com	Vidar	2026-12-18
+coastleme.biz	IcedID	2026-12-18
 cobyf35.sg-host.com	IClickFix	2026-12-16
 cody77.noip.at	AsyncRAT	2026-12-17
 coeuau.com	Amadey	2026-12-13
@@ -1171,6 +1205,7 @@ cyagestoresinmobiliarios.com	Unknown Loader	2026-12-13
 cybertools.com.pk	IClickFix	2026-12-18
 cyber-violin-skating-teeth.trycloudflare.com	GammaLoad	2026-12-13
 cyprius.app	Unidentified 001	2026-12-18
+cypruns.com	IcedID	2026-12-18
 cyuop.co	Unidentified 001	2026-12-18
 cyuop.com	Unidentified 001	2026-12-18
 czit.io	Unknown Loader	2026-12-13
@@ -1195,12 +1230,14 @@ daga88.casa	IClickFix	2026-12-16
 daga88.place	AsyncRAT	2026-12-18
 dagatructiep.cc	AsyncRAT	2026-12-18
 dahel.com.br	StrelaStealer	2026-12-18
+dahosuday.eu.cc	Ghost RAT	2026-12-18
 daili.8skw.com	SpyNote	2026-12-18
 daili.n3ws.net	SpyNote	2026-12-18
 dailydigitalkits.com	IClickFix	2026-12-18
 damarakain.com	IClickFix	2026-12-18
 danelserrano.com	ClearFake	2026-12-14
 danielleleme.com.br	IClickFix	2026-12-18
+daola.hkg.bcebos.com	Ghost RAT	2026-12-18
 darkgods.website	WARDENStealer	2026-12-18
 darna-group.com	Unknown Loader	2026-12-13
 dashi88.com	AsyncRAT	2026-12-18
@@ -1236,6 +1273,7 @@ denge.com.br	Unknown Loader	2026-12-13
 denizli.mynetsohbet.co	AsyncRAT	2026-12-18
 dermatologneneman.pl	Unknown Loader	2026-12-13
 desia.eu	Unknown Loader	2026-12-13
+desided.biz	IcedID	2026-12-18
 desifarm.store	IClickFix	2026-12-18
 design.beerbicepsskillhouse.in	IClickFix	2026-12-18
 designroom.studio	IClickFix	2026-12-18
@@ -1257,6 +1295,7 @@ dfsooxkiskks.info	WARDENStealer	2026-12-18
 dg.berlian988.org	Vidar	2026-12-18
 dgparandeh.com	Unknown Loader	2026-12-13
 dh.bejitoto.org	Vidar	2026-12-16
+dhasdasu.eu.cc	Ghost RAT	2026-12-18
 di.bdak178.org	Vidar	2026-12-15
 diams-sky.mom	WARDENStealer	2026-12-18
 dictatex.ai	IClickFix	2026-12-18
@@ -1358,6 +1397,7 @@ e.mi69.org	Vidar	2026-12-18
 e.msbet.org	Vidar	2026-12-18
 e.msf77.org	Vidar	2026-12-18
 e.new77.org	Vidar	2026-12-18
+e01mzn3e.free.tryportwarp.cc	XWorm	2026-12-18
 e1.bayangbola.org	Vidar	2026-12-14
 e1dry4eo.marknicholsoninc.com	ClearFake	2026-12-18
 e2fbdce9.lordnking.com	ClearFake	2026-12-18
@@ -1405,6 +1445,7 @@ egl.betpaus138.org	Vidar	2026-12-18
 egv.bbmw777.org	Vidar	2026-12-14
 egyptianlawyer.net	Unknown Loader	2026-12-13
 ehegisnightmare.icu	Unknown malware	2026-12-18
+ehvl9eu1.angieeverhart.com	ClearFake	2026-12-18
 eikarrramba.de	IClickFix	2026-12-18
 eiwfn.cfd	Amadey	2026-12-13
 eiwfn.sbs	Amadey	2026-12-13
@@ -1653,6 +1694,7 @@ gaherformacionyempleo.es	Unknown Loader	2026-12-13
 gaigmien.pro	IClickFix	2026-12-18
 gaking88.cam	AsyncRAT	2026-12-18
 galenabartizan.info	SmartApeSG	2026-12-18
+gallaupcoil.cfd	CyberStrikeAI	2026-12-18
 game.khaoyailabradors.com	AsyncRAT	2026-12-18
 game.zeed365.vip	AsyncRAT	2026-12-18
 gameae888.com	AsyncRAT	2026-12-18
@@ -1675,6 +1717,7 @@ geolinguistics.info	IClickFix	2026-12-14
 georgesmultihome.com	IClickFix	2026-12-18
 germanicmancare.com	ClearFake	2026-12-16
 gesangsunterricht-sprecherziehung.friederike-hapel.de	StrelaStealer	2026-12-18
+gettap.biz.id	Unknown malware	2026-12-18
 getweddingphotographer.com	IClickFix	2026-12-18
 gg.bbq4dd.org	Vidar	2026-12-14
 ghazalp.ae	IClickFix	2026-12-18
@@ -1702,6 +1745,7 @@ go2tohp.xyz	Remus	2026-12-13
 go999vip.com	AsyncRAT	2026-12-18
 gob.beton889.org	Vidar	2026-12-18
 gofile.is	URLhaus: malware_download	2026-12-15
+goldengrovehomesteadccc.com.au	StrelaStealer	2026-12-18
 goldinvestorhub.org	Poseidon	2026-12-13
 golocalaruba.com	IClickFix	2026-12-14
 golosvybor26.online	Unknown malware	2026-12-18
@@ -1725,6 +1769,7 @@ grandholidaysegypt.com	Unknown Loader	2026-12-13
 greatmindzxgd.duckdns.org	Remcos	2026-12-13
 grecoshouse.it	Unknown Loader	2026-12-13
 greenality.ch	ClearFake	2026-12-17
+greenandhealthnews.info	StrelaStealer	2026-12-18
 greenfrogmechanical.co.uk	AsyncRAT	2026-12-18
 greengold.info	Unknown Loader	2026-12-13
 greenideas.com.ro	IClickFix	2026-12-18
@@ -1756,6 +1801,8 @@ gwed-g.org	IClickFix	2026-12-18
 gy.bentol76.org	Vidar	2026-12-18
 gypsyskiss.net	ClearFake	2026-12-18
 h.belandafc.org	Vidar	2026-12-17
+h.opa86.org	Vidar	2026-12-18
+h0.binatang88.org	Vidar	2026-12-18
 h0ig4equ.meibuhr.com	ClearFake	2026-12-18
 h1.bayatogel.org	Vidar	2026-12-14
 h1.ks30.org	Vidar	2026-12-14
@@ -1773,6 +1820,7 @@ halabedi.org	ClearFake	2026-12-18
 halencepharma.com	Unknown Loader	2026-12-13
 hamburg-mai-formal-spotlight.trycloudflare.com	GammaLoad	2026-12-13
 hancui.com	IClickFix	2026-12-18
+hanno.topicsjp.com	StrelaStealer	2026-12-18
 hapciuhapciu.com	Unknown RAT	2026-12-18
 happyseniordogcare.com	IClickFix	2026-12-18
 hardwickstore.co.uk	Unknown Loader	2026-12-13
@@ -1785,6 +1833,7 @@ hawahouse.com	StrelaStealer	2026-12-18
 hboparty.us	IClickFix	2026-12-18
 hclsdr.duckdns.org	Remcos	2026-12-18
 hco.betung4d.org	Vidar	2026-12-18
+hdaouash.eu.cc	Ghost RAT	2026-12-18
 hdstreamzz.org.in	Unknown Loader	2026-12-13
 headbots.team	URLhaus: malware_download	2026-12-17
 hear-clip-heavily-cluster.trycloudflare.com	GammaLoad	2026-12-13
@@ -1852,6 +1901,7 @@ hunoenwf.com	Unknown Webinject	2026-12-16
 hunslfa.com	Unknown Webinject	2026-12-16
 huntwithbutch.com	ClearFake	2026-12-18
 hurricanewoodwork.com	ClearFake	2026-12-16
+hv.bion189.org	Vidar	2026-12-18
 hydraulic-restore-product-plastic.trycloudflare.com	GammaLoad	2026-12-13
 hyeqd09q.marshalassociates.com	ClearFake	2026-12-17
 hyp4u.space	Unknown Loader	2026-12-13
@@ -1909,8 +1959,10 @@ immediate-governments-merger-all.trycloudflare.com	GammaLoad	2026-12-13
 immodeal.ag	StrelaStealer	2026-12-18
 immune-rio-tribal-virtue.trycloudflare.com	GammaLoad	2026-12-13
 imobiliare-olx.st	Cobalt Strike	2026-12-17
+impcor.ch	ClearFake	2026-12-18
 impeccablesmokes.com	IClickFix	2026-12-18
 imperialmarmores.com	Unknown Loader	2026-12-13
+importhe.com	IcedID	2026-12-18
 impt.co.kr	StrelaStealer	2026-12-13
 imthereallord-36375.portmap.host	XWorm	2026-12-18
 in.challan.win	Unknown malware	2026-12-18
@@ -2051,6 +2103,7 @@ jojekoskesh.space	Unknown malware	2026-12-18
 joostwesseling.com	StrelaStealer	2026-12-14
 jorgehurtadogrueso.es	StrelaStealer	2026-12-14
 jour-you.eu	StrelaStealer	2026-12-14
+jp-sec.kitten443.dev	Unknown malware	2026-12-18
 jpsfinancial.co.uk	ClearFake	2026-12-17
 jq56ngqa.mdswpa.org.uk	ClearFake	2026-12-18
 jrfintel.com	Unknown malware	2026-12-18
@@ -2082,7 +2135,9 @@ k.ks30.org	Vidar	2026-12-14
 k.leo78.org	Vidar	2026-12-14
 k.mata1.net	Vidar	2026-12-16
 k.md386.org	Vidar	2026-12-18
+k.opa86.org	Vidar	2026-12-18
 k7.bayangbola.org	Vidar	2026-12-14
+k7j6itcd.halabedi.org	ClearFake	2026-12-18
 k7n5077i.livestreamingtogel.com	ClearFake	2026-12-18
 k8.og55.org	Vidar	2026-12-18
 k9.bejototto.org	Vidar	2026-12-16
@@ -2187,6 +2242,7 @@ kvstudionails.com	Unknown Loader	2026-12-13
 kw.biksports78.org	Vidar	2026-12-18
 ky.bigaslot.org	Vidar	2026-12-18
 l.bento124.net	Vidar	2026-12-18
+l.bintang180.org	Vidar	2026-12-18
 l.gb9.me	Unknown malware	2026-12-14
 l.kpods.org	Vidar	2026-12-13
 l.mata1.net	Vidar	2026-12-15
@@ -2203,6 +2259,7 @@ laboramusic.org	IClickFix	2026-12-18
 laeti-berlin.com	Unknown Loader	2026-12-13
 lagbua.pro	IClickFix	2026-12-18
 lagozen.brunabufalieri.psc.br	StrelaStealer	2026-12-18
+lahfadau.eu.cc	Ghost RAT	2026-12-18
 lakberendezom.com	IClickFix	2026-12-17
 lake-herbal-dui-ave.trycloudflare.com	GammaLoad	2026-12-13
 lalaks.com	Unknown Webinject	2026-12-16
@@ -2430,6 +2487,7 @@ m.betpuan588.com	AsyncRAT	2026-12-18
 m.betsilin775.com	AsyncRAT	2026-12-18
 m.betzula320.com	AsyncRAT	2026-12-18
 m.bibubet317.com	AsyncRAT	2026-12-18
+m.bion189.org	Vidar	2026-12-18
 m.bosbobetkita.com	AsyncRAT	2026-12-18
 m.casinobetzone385.com	AsyncRAT	2026-12-18
 m.casinobonanza289.com	AsyncRAT	2026-12-18
@@ -2596,6 +2654,7 @@ mantac2.duckdns.org	Mirai	2026-12-18
 manual.ctisistemas.com.br	StrelaStealer	2026-12-18
 manualdoton.com.br	Unknown Loader	2026-12-13
 manually-narrow-unnecessary-vertex.trycloudflare.com	GammaLoad	2026-12-13
+maofha.eu.cc	Ghost RAT	2026-12-18
 map.ind.br	Unknown Loader	2026-12-13
 maple-kite-4827.dynv6.net	Unknown malware	2026-12-18
 maplevector.net	Unknown malware	2026-12-14
@@ -2612,6 +2671,7 @@ mas67.org	Vidar	2026-12-14
 masaze-gabriela.cz	ClearFake	2026-12-16
 masdescapelans.com	ClearFake	2026-12-18
 masharikiadvocates.co.ug	Unknown Loader	2026-12-13
+mashda.eu.cc	Ghost RAT	2026-12-18
 masonicregalia.us	ClearFake	2026-12-18
 massage27a.ch	StrelaStealer	2026-12-13
 mastalenthr.com	Unknown malware	2026-12-17
@@ -2746,6 +2806,7 @@ mnemosynepop.com	ClearFake	2026-12-18
 mobilyavedekor.com	IClickFix	2026-12-18
 modernbusinessco.com	ClearFake	2026-12-18
 moduleise.com	Amadey	2026-12-13
+mon.id.lv	Unknown malware	2026-12-18
 mon-banana-03.cfd	ClearFake	2026-12-13
 mondabenteuer.de	Unknown Loader	2026-12-13
 moneyinter.com	IClickFix	2026-12-14
@@ -2768,6 +2829,7 @@ mparivahan-bill.info	Unknown malware	2026-12-18
 mparivahanchallan.org	Unknown malware	2026-12-18
 mparivahanchallan0001.duckdns.org	Unknown malware	2026-12-18
 mparivahan-challanlink.org	Unknown malware	2026-12-18
+mparivahangovt.org	Unknown malware	2026-12-18
 mparivahaninfo.services	Unknown malware	2026-12-18
 mparivahannextgen.pro	Unknown malware	2026-12-18
 mparivahannextgen.top	Unknown malware	2026-12-18
@@ -2792,6 +2854,7 @@ muckcoding.com	PureRAT	2026-12-18
 muckdeveloper.com	PureRAT	2026-12-18
 mukaramandco.com	IClickFix	2026-12-18
 mukkik.forum	WARDENStealer	2026-12-18
+multiblox.cc	URLhaus: malware_download	2026-12-18
 multiblox.fun	Unknown malware	2026-12-18
 multirbx.foo	URLhaus: malware_download	2026-12-14
 multiroblox.cc	Unknown Stealer	2026-12-14
@@ -2801,6 +2864,7 @@ mundodigitalecuador.com	IClickFix	2026-12-16
 mustangls.com	Unknown Loader	2026-12-13
 mvbjewellers.com	Unknown Loader	2026-12-13
 mx.bdy108.org	Vidar	2026-12-17
+mx.gallaupcoil.cfd	CyberStrikeAI	2026-12-18
 mxs66eey.hookupbuzz.org	ClearFake	2026-12-18
 mx-station-llc.com	Unknown malware	2026-12-18
 my.idspider.net	Unknown malware	2026-12-18
@@ -2833,6 +2897,7 @@ n0.bejototto.org	Vidar	2026-12-16
 n1.bengbengtogel.net	Vidar	2026-12-18
 n3.kpods.org	Vidar	2026-12-13
 n3ws.net	SpyNote	2026-12-18
+n4.bion189.org	Vidar	2026-12-18
 n6.betogel168.xyz	Vidar	2026-12-18
 n7.baton69.com	Vidar	2026-12-13
 n9.beartoto.net	Vidar	2026-12-17
@@ -2846,6 +2911,7 @@ nakaoseityaen.net	Unknown Loader	2026-12-13
 namman.org	StrelaStealer	2026-12-13
 nanas-pizzeria.com	ClearFake	2026-12-18
 nancyliving.com	Unknown Loader	2026-12-13
+nanovolution.ch	ClearFake	2026-12-18
 nashpol.com	ClearFake	2026-12-18
 nasiol305.com	Unknown Loader	2026-12-13
 nations-less-led-gather.trycloudflare.com	GammaLoad	2026-12-13
@@ -2856,6 +2922,7 @@ ncd.tw	AsyncRAT	2026-12-18
 ndunn.com	ClearFake	2026-12-18
 ne4d.org	Vidar	2026-12-18
 neekatdancecompany.com	IClickFix	2026-12-18
+nekowork.lunacloud.digital	Unknown malware	2026-12-18
 nellu.com.br	Unknown Loader	2026-12-13
 nellyelliott.co.uk	ClearFake	2026-12-18
 nemverutubet.com	StrelaStealer	2026-12-18
@@ -2917,6 +2984,7 @@ ntfy.sh	URLhaus: malware_download	2026-12-16
 ntp-sync-wan.com	WARDENStealer	2026-12-17
 ntqfotreqts.com	FAKEUPDATES	2026-12-18
 nura-energy.co.za	StrelaStealer	2026-12-15
+nusantara88-jp.com	ClearFake	2026-12-18
 nx33.org	Vidar	2026-12-18
 nyaimi.com	WARDENStealer	2026-12-18
 o.belati188.org	Vidar	2026-12-18
@@ -2987,6 +3055,7 @@ onwbp4kg.mdswpa.org.uk	ClearFake	2026-12-18
 oobinson.lol	KongTuke	2026-12-14
 op.bestoto.net	Vidar	2026-12-18
 opa86.org	Vidar	2026-12-18
+opakshk.eu.cc	Ghost RAT	2026-12-18
 openlab.studio	IClickFix	2026-12-18
 openport.pw	Unknown RAT	2026-12-15
 opoad.com	Unknown Webinject	2026-12-16
@@ -3118,6 +3187,8 @@ playuno.fr	Unknown Stealer	2026-12-18
 plots-initial-constitution-allowance.trycloudflare.com	GammaLoad	2026-12-13
 pluginapi.rest	WARDENStealer	2026-12-17
 plugin-freeze-significant-cooperation.trycloudflare.com	GammaLoad	2026-12-13
+poasud.eu.cc	Ghost RAT	2026-12-18
+pocindeed.duckdns.org	Unknown malware	2026-12-18
 podgondola.eu	Unknown Loader	2026-12-13
 podologie-klinkert.de	StrelaStealer	2026-12-13
 poetimelessjewelcalculator.com	ClearFake	2026-12-18
@@ -3210,6 +3281,7 @@ pukibauer.com	IClickFix	2026-12-18
 punktbudowy.pl	ClearFake	2026-12-16
 puntakana.dcusp.com	StrelaStealer	2026-12-13
 pureformulang.com	ClearFake	2026-12-15
+puretheme.purecreations.pl	StrelaStealer	2026-12-18
 push.shortad.net	Unknown Loader	2026-12-18
 pvn.barus777.org	Vidar	2026-12-14
 pxleo5fbca7141b5.com	vo1d	2026-12-18
@@ -3250,6 +3322,7 @@ quiet-bloom-crane-quee.pro	IClickFix	2026-12-18
 quietstone.fun	Unknown Stealer	2026-12-18
 quirkdigitalmarketing.net	StrelaStealer	2026-12-18
 qulal.homes	WARDENStealer	2026-12-17
+quoweu.eu.cc	Ghost RAT	2026-12-18
 quracom.nl	Unknown Loader	2026-12-13
 qwencode.co.com	IClickFix	2026-12-14
 qwen-code-assets.oss-cn-hangzhou.aliyuncs.com	IClickFix	2026-12-14
@@ -3281,16 +3354,20 @@ rankmasterseo.tech	IClickFix	2026-12-18
 raptureinsight.patchdriverdevelopment.ca	StrelaStealer	2026-12-13
 rareevo-mvp-core.vercel.app	Unknown malware	2026-12-14
 rasamanagement.ir	Unknown Stealer	2026-12-13
+rat.rat2026.best	Ghost RAT	2026-12-18
 ratedbronzecrafts.com	Unknown malware	2026-12-13
 rathat.me	Unknown malware	2026-12-18
 ravneetsinghco.com	IClickFix	2026-12-18
 rayahtv.com	IClickFix	2026-12-18
 rbdone.pics	WARDENStealer	2026-12-14
 rbxmulti.club	Unknown malware	2026-12-18
+rbxmulti.co	URLhaus: malware_download	2026-12-18
 rbxmulti.space	Unknown malware	2026-12-18
 rbxmulti.xyz	Unknown malware	2026-12-18
 rbxnexus.pro	URLhaus: malware_download	2026-12-14
 rbxo.net	Unknown malware	2026-12-18
+rbxtool.me	URLhaus: malware_download	2026-12-18
+rbxtoolbox.org	Unknown malware	2026-12-18
 rbxtools.to	Unknown malware	2026-12-18
 rcs.servererr.beer	Unknown malware	2026-12-18
 rd7sroovbhpj.epicraidplay.com	Unknown malware	2026-12-18
@@ -3305,6 +3382,7 @@ realrim.com	MacSync	2026-12-17
 rebeccaparry.co.uk	StrelaStealer	2026-12-13
 rebekkakuratli.fun	ClearFake	2026-12-18
 rebornreal.com	Vidar	2026-12-18
+recantoastral.com.br	StrelaStealer	2026-12-18
 recimass.cl	StrelaStealer	2026-12-13
 recogesrl.it	StrelaStealer	2026-12-13
 recrent.beer	IClickFix	2026-12-13
@@ -3507,6 +3585,7 @@ sertatesgert.com	WARDENStealer	2026-12-18
 sert-info.icu	Amadey	2026-12-13
 serve.clearmark.today	RevStealer	2026-12-18
 serves-preston-build-volvo.trycloudflare.com	GammaLoad	2026-12-13
+serviceglobal-digitalsolution.com	Unknown malware	2026-12-18
 sesplastltd.com	IClickFix	2026-12-18
 setorderta.rest	Unknown Stealer	2026-12-14
 sets-hundreds-ball-associates.trycloudflare.com	GammaLoad	2026-12-13
@@ -3599,6 +3678,7 @@ smp1pilangkenceng.sch.id	StrelaStealer	2026-12-14
 smrtmall.com	Unknown malware	2026-12-18
 smtp.yandex.com	Agent Tesla	2026-12-18
 snailcache.website	WARDENStealer	2026-12-18
+snipca.usa.cc	Pony	2026-12-18
 snoopdodging.work	WARDENStealer	2026-12-18
 snwzhb2a.depereselect.org	ClearFake	2026-12-14
 so.bets808.org	Vidar	2026-12-18
@@ -3716,6 +3796,7 @@ surprising-deemed-tracked-slightly.trycloudflare.com	GammaLoad	2026-12-13
 survey.olivegardenhotel.gr	StrelaStealer	2026-12-13
 survival-analog-cherry-reflected.trycloudflare.com	GammaLoad	2026-12-13
 sushiandfriends.de	Unknown Stealer	2026-12-13
+sv3689.net	AsyncRAT	2026-12-18
 sv5academy.com	IClickFix	2026-12-18
 svci3mof.edgewatermassagenewstar.com	ClearFake	2026-12-18
 sw.bengbengtogel.net	Vidar	2026-12-18
@@ -3797,6 +3878,7 @@ telegra.ph	Unknown Stealer	2026-12-18
 telegram.me	Vidar	2026-12-18
 telemetry-node.me	Unknown malware	2026-12-14
 telete.in	Raccoon	2026-12-18
+telkomm.id	Unknown malware	2026-12-18
 tenoritecatacomb.net	SmartApeSG	2026-12-18
 teplyak.ru	Unknown Loader	2026-12-13
 tepper-wessels.de	Unknown Loader	2026-12-13
@@ -4008,6 +4090,7 @@ updpkg.net	OtterCandy	2026-12-18
 updusastrvervs.top	ClearFake	2026-12-14
 upload-wefiles.com	Agent Tesla	2026-12-18
 uq.bintang018.com	Vidar	2026-12-18
+uqyoeur.eu.cc	Ghost RAT	2026-12-18
 urban-eatery.com	Unknown Stealer	2026-12-13
 urbanisticagarol.com	IClickFix	2026-12-18
 uri-myself-spatial-provides.trycloudflare.com	GammaLoad	2026-12-13
@@ -4098,6 +4181,7 @@ visokiywkaf.ru	Lumma Stealer	2026-12-18
 vitis-wine.com	Unknown Loader	2026-12-13
 viversagrafica.com.ar	StrelaStealer	2026-12-14
 vivosat.com	Unknown Loader	2026-12-13
+vj.og55.org	Vidar	2026-12-18
 vk88-vn.net	IClickFix	2026-12-18
 vmi3727218.contaboserver.net	php.shin_webshell	2026-12-13
 vmi3744069.contaboserver.net	php.shin_webshell	2026-12-15
@@ -4153,6 +4237,8 @@ walkingpaws.co	IClickFix	2026-12-18
 walkinwisdom.vision.edu	StrelaStealer	2026-12-18
 wallmona.com	Unknown RAT	2026-12-14
 walt-directed-pleased-sometimes.trycloudflare.com	GammaLoad	2026-12-13
+wandaol.hkg.bcebos.com	Ghost RAT	2026-12-18
+wapza-79-127-222-209.run.pinggy-free.link	Unknown Loader	2026-12-18
 warmal.net	Amadey	2026-12-13
 warwickbarnesplumbing.com	Unknown Loader	2026-12-13
 watching-jokes-mae-together.trycloudflare.com	GammaLoad	2026-12-13
@@ -4273,8 +4359,14 @@ www.allin-dia.com	ClearFake	2026-12-18
 www.almasfoundation.com	ClearFake	2026-12-18
 www.altyazili.pro	ClearFake	2026-12-18
 www.amazinganimalbooks.com	StrelaStealer	2026-12-14
+www.anklighting-usa.com	ClearFake	2026-12-18
+www.antikaaliyoruz.com	Unknown malware	2026-12-18
+www.apexfasteners.co.za	ClearFake	2026-12-18
 www.api-point-cf.cfd	Amadey	2026-12-13
+www.aplushomecareagency.com	ClearFake	2026-12-18
 www.apppanda.xyz	Unknown malware	2026-12-18
+www.aprinting.com.my	ClearFake	2026-12-18
+www.architectritu.com	ClearFake	2026-12-18
 www.armamat.ch	ClearFake	2026-12-14
 www.armor3d.bzh	StrelaStealer	2026-12-14
 www.arqing.studio	ClearFake	2026-12-18
@@ -4430,6 +4522,7 @@ www.pwodi.org	StrelaStealer	2026-12-14
 www.qh66.vip	AsyncRAT	2026-12-18
 www.qq88.london	AsyncRAT	2026-12-18
 www.rahmican.com	IClickFix	2026-12-18
+www.rbxdash.net	Unknown malware	2026-12-18
 www.restapi-cf-web.cfd	Amadey	2026-12-13
 www.restapi-cf-web-com.cfd	Amadey	2026-12-13
 www.resturant360.42web.io	ClearFake	2026-12-18
@@ -4449,6 +4542,7 @@ www.scgrandiimpianti.it	StrelaStealer	2026-12-18
 www.sebastianoscordato.it	StrelaStealer	2026-12-14
 www.sellingtheemirates.tv	ClearFake	2026-12-18
 www.sengrandplace.com	IClickFix	2026-12-18
+www.serviceglobal-digitalsolution.com	Unknown malware	2026-12-18
 www.shbetvip.kim	AsyncRAT	2026-12-18
 www.shc-swiss.nl	ClearFake	2026-12-18
 www.simpletosucceed.com	StrelaStealer	2026-12-14
@@ -4477,6 +4571,7 @@ www.tinselandwhiskey.com	StrelaStealer	2026-12-18
 www.tokukago.jp	Unknown malware	2026-12-18
 www.trameo.de	ClearFake	2026-12-14
 www.trianguloscreenonline.com.br	StrelaStealer	2026-12-14
+www.tsr-group.ch	ClearFake	2026-12-18
 www.tucsonhope.org	StrelaStealer	2026-12-14
 www.tvunna.com	StrelaStealer	2026-12-14
 www.urbimar.cl	Unknown malware	2026-12-18
@@ -4519,11 +4614,13 @@ x5.barudak288.com	Vidar	2026-12-13
 x5.mlb8.org	Vidar	2026-12-18
 x7.bayangbola.org	Vidar	2026-12-14
 x9n9.waps-pggaming.com	Coruna	2026-12-18
+xalgorix-pentest.additiv.dev	Unknown malware	2026-12-18
 xc.batera78.org	Vidar	2026-12-13
 xcblrqx7.hurricanewoodwork.com	ClearFake	2026-12-16
 xf.biksports78.org	Vidar	2026-12-18
 xg.bintang018.com	Vidar	2026-12-18
 xh.betjek42.net	Vidar	2026-12-18
+xi.binatang88.org	Vidar	2026-12-18
 xightne.click	Remus	2026-12-18
 xin88.osaka	IClickFix	2026-12-16
 xinma3.shop	ValleyRAT	2026-12-18
@@ -4567,6 +4664,7 @@ y.mg788.org	Vidar	2026-12-18
 y.mnd58.org	Vidar	2026-12-18
 y.ne4d.org	Vidar	2026-12-18
 y1.beta180.org	Vidar	2026-12-18
+y1.og55.org	Vidar	2026-12-18
 y1.yuink.tw	StrelaStealer	2026-12-14
 y3.binor138.org	Vidar	2026-12-18
 y5.betslot2.org	Vidar	2026-12-18
@@ -4585,6 +4683,7 @@ yenneta.com	Unknown Loader	2026-12-13
 yf.beartoto.net	Vidar	2026-12-17
 yfcnamcdu.com	Unknown Webinject	2026-12-16
 yinyangyogini.com	IClickFix	2026-12-18
+ym4.bion189.org	Vidar	2026-12-18
 yn.betung4d.org	Vidar	2026-12-18
 yodprokla0512.rest	WARDENStealer	2026-12-15
 yogabodylife.pl	Unknown Loader	2026-12-13
@@ -4592,6 +4691,7 @@ yono7777.com	Unknown malware	2026-12-18
 yookuytyb.vip	WARDENStealer	2026-12-18
 youtb5st.top	AMOS	2026-12-18
 yprius.co	Unidentified 001	2026-12-18
+yqoweu.eu.cc	Ghost RAT	2026-12-18
 yr.betogel168.xyz	Vidar	2026-12-18
 yrokistorii.ru	Lumma Stealer	2026-12-18
 yu.bikhoki.cc	Vidar	2026-12-18
@@ -4599,6 +4699,7 @@ yu155jl3.linkbandarjudi.com	ClearFake	2026-12-18
 yuliyayantsevich.by	StrelaStealer	2026-12-14
 yunmengqing.cn	Unknown malware	2026-12-18
 yx.bengawanjp88.org	Vidar	2026-12-18
+yz.bintang180.org	Vidar	2026-12-18
 z.bengawan87.org	Vidar	2026-12-17
 z.mc180.org	Vidar	2026-12-18
 z.mdn68.org	Vidar	2026-12-18
@@ -4627,14 +4728,17 @@ zc.bbq4dd.org	Vidar	2026-12-14
 zc.bento124.net	Vidar	2026-12-18
 zdazs.com	Unknown Webinject	2026-12-16
 ze.belati188.org	Vidar	2026-12-18
+ze.bion189.org	Vidar	2026-12-18
 zenmenswear.in	IClickFix	2026-12-18
 zergoboing.website	WARDENStealer	2026-12-18
 zetaiavia.website	WARDENStealer	2026-12-18
 zexvornaliqta.website	WARDENStealer	2026-12-13
 zf.benkel69.com	Vidar	2026-12-18
+zhitaodan.sbs	CyberStrikeAI	2026-12-18
 ziaratoafrica.com	IClickFix	2026-12-18
 zj.barudak288.com	Vidar	2026-12-13
 zjflimnh.duckdns.org	Remcos	2026-12-15
+zjouad.eu.cc	Ghost RAT	2026-12-18
 zm.bekeltoto.org	Vidar	2026-12-17
 zo63.win	IClickFix	2026-12-18
 zonxh.shop	Remus	2026-12-18

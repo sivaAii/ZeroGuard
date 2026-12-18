@@ -1,6 +1,6 @@
 {
     "version":  "1.0.0 / 규칙 2026.12.14.2",
-    "published":  "2026-12-18T05:13:39.2004160Z",
+    "published":  "2026-12-18T12:37:03.9371555Z",
     "files":  [
                   {
                       "path":  "LICENSE",
@@ -24,19 +24,19 @@
                   },
                   {
                       "path":  "Intel/domains.txt",
-                      "sha256":  "7F8FFE6A441CE6CE9E748CDA4A01A99D10D6D927E0A9D54FED7F6C141288DF32"
+                      "sha256":  "493360613E20E1056DB954C81735844E7833EBC0BE4A082A37D9BC21D87FCCED"
                   },
                   {
                       "path":  "Intel/ips.txt",
-                      "sha256":  "47C0D2D9B3074A0631898118BFA919EBF4A2934B8260A965D2A043EF2FFE7FE2"
+                      "sha256":  "2FAADAE190E25E16331AA581DAA0CD9DFB1A7BA6865907C4B3C030D268AA8480"
                   },
                   {
                       "path":  "Intel/sha256.txt",
-                      "sha256":  "8237EC1817F3A0F64840005148E6533B52F02AB3A54AA71099CAE6C34D236A5D"
+                      "sha256":  "0F7A5366A39F1C1960FF42CEB73F756A42018E33777000A0BB500E7D17607FFE"
                   },
                   {
                       "path":  "Intel/updated.txt",
-                      "sha256":  "F7DCDC6147B1B0A4300DC30F0B1F21D5968D9CE622AA124FCCE7295C505642C5"
+                      "sha256":  "57EECFF55D2E98AEFE6410481397CA7B272C0D492006E736016B6D39D3B87023"
                   }
               ]
 }
