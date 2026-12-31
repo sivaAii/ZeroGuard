@@ -56,6 +56,8 @@
 1.171.28.15	URLhaus: malware_download	2026-12-25
 1.171.41.66	URLhaus: malware_download	2026-12-13
 1.179.200.148	Unknown malware	2026-12-31
+1.179.245.251	URLhaus: malware_download	2026-12-31
+1.188.253.156	URLhaus: malware_download	2026-12-31
 1.224.187.32	Unknown malware	2026-12-31
 1.255.226.188	Unknown malware	2026-12-17
 1.29.47.135	Unknown malware	2026-12-14
@@ -76,12 +78,14 @@
 1.62.227.18	URLhaus: malware_download	2026-12-23
 1.62.87.122	Mirai	2026-12-29
 1.70.76.114	Mirai	2026-12-31
+1.70.76.209	URLhaus: malware_download	2026-12-31
 1.71.249.133	URLhaus: malware_download	2026-12-27
 1.92.101.103	VShell	2026-12-18
 1.92.103.193	Unknown malware	2026-12-26
 1.92.106.231	Unknown malware	2026-12-25
 1.92.109.191	Unknown malware	2026-12-31
 1.92.146.52	Unknown malware	2026-12-18
+1.94.176.168	Unknown malware	2026-12-31
 1.94.219.224	Unknown malware	2026-12-25
 1.94.237.33	Unknown malware	2026-12-27
 1.94.31.224	Unknown malware	2026-12-18
@@ -245,8 +249,9 @@
 101.47.7.125	Unknown malware	2026-12-30
 101.47.8.181	Unknown malware	2026-12-15
 101.53.224.132	URLhaus: malware_download	2026-12-19
+101.53.225.126	Mozi	2026-12-31
 101.53.225.142	Mozi	2026-12-31
-101.53.225.203	Mozi	2026-12-21
+101.53.225.203	Mozi	2026-12-31
 101.53.228.185	Mozi	2026-12-13
 101.53.233.94	Unknown malware	2026-12-31
 101.55.59.160	Unknown malware	2026-12-19
@@ -311,7 +316,7 @@
 102.220.160.200	Unknown malware	2026-12-25
 102.220.161.120	Unknown malware	2026-12-23
 102.220.161.167	Unknown malware	2026-12-31
-102.220.161.192	Kaiji	2026-12-31
+102.220.161.192	URLhaus: malware_download	2026-12-31
 102.220.161.210	PureRAT	2026-12-31
 102.220.161.237	Sliver	2026-12-31
 102.220.161.48	Unknown malware	2026-12-31
@@ -357,6 +362,7 @@
 102.41.93.74	Mozi	2026-12-13
 102.98.200.202	NetSupportManager RAT	2026-12-23
 102.98.75.196	NetSupportManager RAT	2026-12-31
+103.1.224.50	Unknown malware	2026-12-31
 103.1.224.58	Unknown malware	2026-12-21
 103.1.224.74	Unknown malware	2026-12-31
 103.1.225.123	Unknown malware	2026-12-31
@@ -396,6 +402,7 @@
 103.106.191.49	Unknown malware	2026-12-31
 103.107.181.95	Unknown malware	2026-12-15
 103.108.67.188	Unknown malware	2026-12-31
+103.11.62.146	Mozi	2026-12-31
 103.11.62.147	URLhaus: malware_download	2026-12-19
 103.110.19.60	Mozi	2026-12-15
 103.110.22.67	URLhaus: malware_download	2026-12-28
@@ -490,6 +497,7 @@
 103.118.247.172	Unknown malware	2026-12-31
 103.118.247.204	Unknown malware	2026-12-25
 103.118.247.231	Unknown malware	2026-12-31
+103.118.255.215	URLhaus: malware_download	2026-12-31
 103.119.1.207	Unknown malware	2026-12-15
 103.119.15.155	Unknown malware	2026-12-29
 103.119.16.35	Unknown malware	2026-12-24
@@ -501,6 +509,7 @@
 103.119.17.71	Unknown malware	2026-12-30
 103.119.17.74	Unknown malware	2026-12-31
 103.119.237.50	Unknown malware	2026-12-31
+103.119.237.54	Unknown malware	2026-12-31
 103.12.149.16	Unknown malware	2026-12-19
 103.12.149.241	ValleyRAT	2026-12-22
 103.12.149.48	Unknown malware	2026-12-24
@@ -661,7 +670,7 @@
 103.17.118.70	Unknown malware	2026-12-16
 103.170.155.77	AdaptixC2	2026-12-18
 103.170.217.184	BeaverTail	2026-12-22
-103.171.168.74	URLhaus: malware_download	2026-12-31
+103.171.168.74	Mozi	2026-12-31
 103.172.186.141	URLhaus: malware_download	2026-12-27
 103.172.186.171	URLhaus: malware_download	2026-12-20
 103.172.186.175	URLhaus: malware_download	2026-12-19
@@ -678,6 +687,7 @@
 103.176.24.137	PureRAT	2026-12-29
 103.179.143.36	Unknown malware	2026-12-31
 103.179.211.68	Unknown malware	2026-12-30
+103.179.240.227	URLhaus: malware_download	2026-12-31
 103.179.44.114	Unknown malware	2026-12-24
 103.179.44.24	Unknown malware	2026-12-31
 103.18.14.62	Unknown malware	2026-12-31
@@ -691,9 +701,11 @@
 103.185.248.183	Unknown malware	2026-12-24
 103.185.249.199	Unknown malware	2026-12-14
 103.186.0.248	Unknown malware	2026-12-14
+103.186.77.139	Mozi	2026-12-31
 103.186.77.17	Mozi	2026-12-22
 103.186.77.64	Unknown malware	2026-12-29
 103.186.77.65	Unknown malware	2026-12-30
+103.186.77.68	URLhaus: malware_download	2026-12-31
 103.186.77.70	Mozi	2026-12-21
 103.187.199.91	Mozi	2026-12-13
 103.187.27.149	Unknown RAT	2026-12-30
@@ -734,6 +746,7 @@
 103.205.58.66	Unknown malware	2026-12-24
 103.210.21.45	Unknown malware	2026-12-17
 103.210.236.160	Unknown malware	2026-12-23
+103.211.32.112	Unknown malware	2026-12-31
 103.212.186.245	Unknown malware	2026-12-31
 103.212.186.87	Unknown malware	2026-12-28
 103.212.187.73	Unknown malware	2026-12-31
@@ -852,6 +865,8 @@
 103.244.172.140	Mozi	2026-12-18
 103.244.172.177	URLhaus: malware_download	2026-12-24
 103.244.172.191	Mozi	2026-12-31
+103.244.172.194	Mozi	2026-12-31
+103.244.172.219	Mozi	2026-12-31
 103.244.172.55	URLhaus: malware_download	2026-12-18
 103.244.90.49	Unknown malware	2026-12-31
 103.245.231.165	Unknown malware	2026-12-31
@@ -872,7 +887,9 @@
 103.26.13.103	Unknown malware	2026-12-31
 103.26.82.112	Mozi	2026-12-31
 103.26.82.190	Mozi	2026-12-31
+103.26.83.151	Mozi	2026-12-31
 103.26.83.28	URLhaus: malware_download	2026-12-30
+103.26.86.147	Mozi	2026-12-31
 103.26.86.47	Unknown malware	2026-12-30
 103.27.108.106	Sliver	2026-12-16
 103.27.108.195	Unknown malware	2026-12-29
@@ -898,6 +915,8 @@
 103.39.16.60	Unknown malware	2026-12-14
 103.39.16.61	Unknown malware	2026-12-14
 103.39.16.62	Unknown malware	2026-12-14
+103.39.77.221	Unknown malware	2026-12-31
+103.39.77.28	Unknown malware	2026-12-31
 103.39.78.32	Unknown malware	2026-12-22
 103.39.78.89	Unknown malware	2026-12-25
 103.39.79.61	Unknown malware	2026-12-31
@@ -928,6 +947,7 @@
 103.47.145.226	URLhaus: malware_download	2026-12-23
 103.47.81.156	Unknown malware	2026-12-15
 103.50.254.188	Unknown malware	2026-12-30
+103.52.114.138	Unknown Loader	2026-12-31
 103.52.115.59	Unknown malware	2026-12-15
 103.52.153.187	Unknown malware	2026-12-31
 103.52.155.130	Unknown malware	2026-12-30
@@ -960,6 +980,7 @@
 103.67.252.185	Unknown malware	2026-12-31
 103.67.252.190	Unknown malware	2026-12-31
 103.67.252.200	Unknown malware	2026-12-31
+103.67.252.209	Unknown malware	2026-12-31
 103.67.252.215	Unknown malware	2026-12-31
 103.67.252.219	Unknown malware	2026-12-31
 103.67.252.225	Unknown malware	2026-12-31
@@ -990,6 +1011,7 @@
 103.70.77.242	Unknown malware	2026-12-13
 103.70.77.30	Unknown malware	2026-12-23
 103.70.87.32	Mozi	2026-12-22
+103.72.84.149	Mozi	2026-12-31
 103.73.161.144	Unknown malware	2026-12-31
 103.75.118.119	Unknown malware	2026-12-23
 103.75.126.81	Unknown malware	2026-12-18
@@ -1000,10 +1022,11 @@
 103.79.184.179	Unknown malware	2026-12-14
 103.79.77.16	Unknown malware	2026-12-21
 103.82.120.154	URLhaus: malware_download	2026-12-14
+103.82.120.207	Mozi	2026-12-31
 103.82.120.229	Mozi	2026-12-16
 103.82.120.52	Mozi	2026-12-31
 103.82.121.184	Mozi	2026-12-31
-103.82.121.206	Mozi	2026-12-13
+103.82.121.206	Mozi	2026-12-31
 103.82.24.101	Unknown malware	2026-12-18
 103.82.26.116	PureRAT	2026-12-24
 103.82.54.24	Unknown malware	2026-12-23
@@ -1029,6 +1052,8 @@
 103.97.177.92	VShell	2026-12-27
 103.98.37.158	Mozi	2026-12-19
 103.98.37.218	URLhaus: malware_download	2026-12-27
+103.99.196.61	Mozi	2026-12-31
+103.99.196.62	Mozi	2026-12-31
 103.99.197.121	Mozi	2026-12-19
 103.99.197.183	Mozi	2026-12-21
 104.105.18.52	Sliver	2026-12-31
@@ -1085,6 +1110,7 @@
 104.194.138.28	OtterCookie	2026-12-14
 104.194.155.212	Unknown malware	2026-12-20
 104.194.214.26	Unknown Loader	2026-12-22
+104.204.221.28	Unknown malware	2026-12-31
 104.204.64.78	Mirai	2026-12-30
 104.204.68.79	Unknown malware	2026-12-31
 104.204.71.219	Unknown malware	2026-12-31
@@ -1112,12 +1138,15 @@
 104.215.180.34	Unknown malware	2026-12-30
 104.218.49.235	Unknown malware	2026-12-31
 104.219.250.126	Unknown malware	2026-12-31
+104.219.250.37	NjRAT	2026-12-31
 104.223.119.145	Unknown malware	2026-12-31
 104.223.119.147	Unknown malware	2026-12-20
 104.223.119.3	Unknown malware	2026-12-21
+104.223.62.102	VShell	2026-12-31
 104.224.162.32	Unknown malware	2026-12-31
 104.225.145.144	Unknown malware	2026-12-26
 104.225.152.11	Unknown malware	2026-12-21
+104.233.0.10	URLhaus: malware_download	2026-12-31
 104.233.0.22	Unknown malware	2026-12-31
 104.233.0.25	URLhaus: malware_download	2026-12-22
 104.233.0.31	Unknown malware	2026-12-31
@@ -1144,6 +1173,7 @@
 104.234.124.163	Unknown malware	2026-12-31
 104.234.167.17	Unknown malware	2026-12-29
 104.234.167.237	Unknown malware	2026-12-31
+104.234.167.61	Unknown malware	2026-12-31
 104.234.167.80	Unknown malware	2026-12-18
 104.234.172.11	Unknown malware	2026-12-31
 104.234.172.129	Unknown malware	2026-12-31
@@ -1154,6 +1184,7 @@
 104.238.133.6	Unknown RAT	2026-12-18
 104.238.35.189	Unknown malware	2026-12-14
 104.243.21.138	Unknown malware	2026-12-31
+104.243.39.21	Unknown malware	2026-12-31
 104.244.89.63	Unknown malware	2026-12-31
 104.244.90.94	Unknown malware	2026-12-14
 104.245.107.222	Unknown malware	2026-12-31
@@ -1220,6 +1251,7 @@
 104.64.208.96	Unknown malware	2026-12-31
 104.8.80.138	Mozi	2026-12-31
 105.103.170.155	Havoc	2026-12-15
+105.154.81.74	Mozi	2026-12-31
 105.155.114.195	Unknown RAT	2026-12-31
 105.156.194.162	Unknown RAT	2026-12-31
 105.156.201.112	Unknown RAT	2026-12-31
@@ -1228,8 +1260,10 @@
 105.157.105.121	Unknown RAT	2026-12-31
 105.157.242.198	Unknown malware	2026-12-21
 105.157.38.34	DCRat	2026-12-25
+105.157.99.148	Unknown malware	2026-12-31
 105.158.148.240	Unknown RAT	2026-12-31
 105.184.10.65	URLhaus: malware_download	2026-12-22
+105.184.114.36	Mozi	2026-12-31
 105.184.126.5	URLhaus: malware_download	2026-12-20
 105.184.131.121	URLhaus: malware_download	2026-12-16
 105.184.137.174	URLhaus: malware_download	2026-12-27
@@ -1249,7 +1283,7 @@
 105.184.43.32	Mozi	2026-12-13
 105.184.43.69	Mirai	2026-12-28
 105.184.45.113	URLhaus: malware_download	2026-12-30
-105.184.51.244	URLhaus: malware_download	2026-12-31
+105.184.51.244	Mozi	2026-12-31
 105.184.51.80	URLhaus: malware_download	2026-12-29
 105.184.52.219	URLhaus: malware_download	2026-12-18
 105.184.57.199	Mirai	2026-12-31
@@ -1264,6 +1298,7 @@
 105.184.88.39	URLhaus: malware_download	2026-12-17
 105.184.9.243	Mozi	2026-12-25
 105.186.100.210	URLhaus: malware_download	2026-12-26
+105.186.118.57	Mozi	2026-12-31
 105.186.144.109	Mirai	2026-12-23
 105.186.144.41	URLhaus: malware_download	2026-12-26
 105.186.146.120	URLhaus: malware_download	2026-12-20
@@ -1272,7 +1307,7 @@
 105.186.165.12	URLhaus: malware_download	2026-12-20
 105.186.165.25	Mozi	2026-12-27
 105.186.171.229	URLhaus: malware_download	2026-12-17
-105.186.172.130	URLhaus: malware_download	2026-12-23
+105.186.172.130	Mozi	2026-12-31
 105.186.173.128	URLhaus: malware_download	2026-12-14
 105.186.183.112	URLhaus: malware_download	2026-12-17
 105.186.184.22	Mozi	2026-12-31
@@ -1296,6 +1331,7 @@
 105.186.99.58	Mirai	2026-12-21
 105.186.99.79	URLhaus: malware_download	2026-12-26
 105.187.28.214	Mirai	2026-12-24
+105.187.28.99	Mozi	2026-12-31
 105.187.30.21	URLhaus: malware_download	2026-12-31
 105.187.33.180	URLhaus: malware_download	2026-12-20
 105.187.39.217	Mozi	2026-12-31
@@ -1306,12 +1342,13 @@
 105.224.193.7	Mozi	2026-12-31
 105.224.222.124	URLhaus: malware_download	2026-12-18
 105.224.234.169	URLhaus: malware_download	2026-12-20
+105.224.243.77	URLhaus: malware_download	2026-12-31
 105.224.48.112	URLhaus: malware_download	2026-12-26
 105.224.57.67	Mozi	2026-12-23
 105.224.60.46	URLhaus: malware_download	2026-12-18
 105.224.7.169	Mozi	2026-12-31
 105.224.76.229	URLhaus: malware_download	2026-12-30
-105.224.79.121	Mirai	2026-12-31
+105.224.79.121	URLhaus: malware_download	2026-12-31
 105.224.79.28	URLhaus: malware_download	2026-12-18
 105.225.107.162	Mirai	2026-12-23
 105.225.107.254	URLhaus: malware_download	2026-12-17
@@ -1346,6 +1383,7 @@
 105.225.72.220	URLhaus: malware_download	2026-12-21
 105.225.9.149	URLhaus: malware_download	2026-12-26
 105.225.92.142	URLhaus: malware_download	2026-12-18
+105.225.96.140	URLhaus: malware_download	2026-12-31
 105.226.6.149	URLhaus: malware_download	2026-12-22
 105.226.8.146	URLhaus: malware_download	2026-12-21
 105.98.245.69	URLhaus: malware_download	2026-12-30
@@ -1404,6 +1442,7 @@
 106.13.7.173	Unknown malware	2026-12-14
 106.13.74.88	VShell	2026-12-18
 106.14.163.152	Unknown malware	2026-12-14
+106.14.179.99	Remcos	2026-12-31
 106.14.188.79	Unknown malware	2026-12-14
 106.14.240.33	Unknown malware	2026-12-13
 106.14.242.136	Tsunami	2026-12-31
@@ -1462,6 +1501,7 @@
 106.54.213.252	Unknown malware	2026-12-15
 106.54.218.129	Unknown malware	2026-12-13
 106.54.221.119	Unknown malware	2026-12-14
+106.54.222.125	Unknown malware	2026-12-31
 106.54.241.250	VShell	2026-12-18
 106.54.244.47	Unknown malware	2026-12-31
 106.54.251.22	Unknown malware	2026-12-15
@@ -1520,6 +1560,7 @@
 107.148.46.145	Unknown malware	2026-12-31
 107.148.77.133	Unknown malware	2026-12-30
 107.148.78.207	Unknown malware	2026-12-31
+107.148.97.194	Unknown malware	2026-12-31
 107.149.102.66	Unknown malware	2026-12-31
 107.149.103.97	Unknown malware	2026-12-15
 107.149.104.96	Unknown malware	2026-12-31
@@ -1529,6 +1570,7 @@
 107.149.123.217	Unknown malware	2026-12-31
 107.149.132.51	Unknown malware	2026-12-31
 107.149.143.211	Unknown malware	2026-12-22
+107.149.143.241	Unknown malware	2026-12-31
 107.149.158.192	Unknown malware	2026-12-25
 107.149.158.203	Unknown malware	2026-12-31
 107.149.158.204	Unknown malware	2026-12-30
@@ -1538,6 +1580,7 @@
 107.149.188.24	Unknown malware	2026-12-31
 107.149.188.65	Unknown malware	2026-12-31
 107.149.250.118	Unknown malware	2026-12-31
+107.149.250.121	Unknown malware	2026-12-31
 107.149.250.34	Unknown malware	2026-12-31
 107.149.250.36	Unknown malware	2026-12-31
 107.149.65.140	Unknown malware	2026-12-31
@@ -1674,7 +1717,7 @@
 108.165.20.70	Unknown malware	2026-12-14
 108.165.23.80	Unknown malware	2026-12-31
 108.165.29.181	Unknown malware	2026-12-31
-108.165.29.183	Unknown malware	2026-12-24
+108.165.29.183	Unknown malware	2026-12-31
 108.165.31.242	Unknown malware	2026-12-25
 108.165.31.253	Unknown malware	2026-12-24
 108.165.64.204	Unknown malware	2026-12-29
@@ -1703,6 +1746,7 @@
 108.187.0.13	Unknown malware	2026-12-18
 108.187.0.17	Unknown malware	2026-12-19
 108.187.0.18	Unknown malware	2026-12-17
+108.187.0.22	Unknown malware	2026-12-31
 108.187.0.8	Unknown malware	2026-12-19
 108.187.37.143	Unknown malware	2026-12-31
 108.187.6.36	Unknown malware	2026-12-15
@@ -1763,6 +1807,7 @@
 109.229.223.127	Unknown malware	2026-12-31
 109.230.236.222	Mirai	2026-12-21
 109.234.74.248	PureRAT	2026-12-31
+109.234.74.33	PureRAT	2026-12-31
 109.234.74.48	PureRAT	2026-12-24
 109.236.44.241	Unknown malware	2026-12-31
 109.236.46.199	Mozi	2026-12-31
@@ -1790,14 +1835,14 @@
 109.248.11.226	Unknown malware	2026-12-23
 109.248.235.88	URLhaus: malware_download	2026-12-22
 109.63.118.152	URLhaus: malware_download	2026-12-30
-109.63.118.181	URLhaus: malware_download	2026-12-28
+109.63.118.181	URLhaus: malware_download	2026-12-31
 109.63.118.182	URLhaus: malware_download	2026-12-31
-109.63.118.184	URLhaus: malware_download	2026-12-30
+109.63.118.184	URLhaus: malware_download	2026-12-31
 109.63.118.187	URLhaus: malware_download	2026-12-30
 109.63.118.189	URLhaus: malware_download	2026-12-30
 109.63.118.191	URLhaus: malware_download	2026-12-31
-109.63.118.194	URLhaus: malware_download	2026-12-28
-109.63.118.196	URLhaus: malware_download	2026-12-30
+109.63.118.194	URLhaus: malware_download	2026-12-31
+109.63.118.196	URLhaus: malware_download	2026-12-31
 109.63.118.197	URLhaus: malware_download	2026-12-29
 109.63.118.200	URLhaus: malware_download	2026-12-30
 109.63.119.209	URLhaus: malware_download	2026-12-29
@@ -1831,7 +1876,9 @@
 110.38.12.142	Mozi	2026-12-14
 110.38.13.60	Mozi	2026-12-18
 110.38.14.245	Unknown malware	2026-12-31
+110.38.14.58	Mozi	2026-12-31
 110.38.15.174	URLhaus: malware_download	2026-12-30
+110.38.15.211	Mozi	2026-12-31
 110.38.240.206	Mozi	2026-12-15
 110.38.247.131	Mozi	2026-12-28
 110.38.247.224	Mozi	2026-12-30
@@ -1874,6 +1921,7 @@
 110.77.147.11	Unknown malware	2026-12-14
 110.81.121.57	URLhaus: malware_download	2026-12-23
 110.81.122.4	URLhaus: malware_download	2026-12-21
+110.83.152.114	URLhaus: malware_download	2026-12-31
 110.83.154.87	URLhaus: malware_download	2026-12-26
 110.86.160.170	Mirai	2026-12-31
 110.86.161.224	URLhaus: malware_download	2026-12-24
@@ -1897,6 +1945,8 @@
 111.170.35.101	VShell	2026-12-31
 111.170.36.63	Unknown malware	2026-12-31
 111.173.119.60	Meterpreter	2026-12-22
+111.178.123.187	URLhaus: malware_download	2026-12-31
+111.184.103.68	Mozi	2026-12-31
 111.184.208.168	Mozi	2026-12-31
 111.185.195.179	URLhaus: malware_download	2026-12-26
 111.196.128.242	Unknown malware	2026-12-20
@@ -1905,6 +1955,7 @@
 111.197.118.182	Unknown malware	2026-12-23
 111.198.60.168	Unknown malware	2026-12-14
 111.201.121.16	Unknown malware	2026-12-13
+111.221.255.68	Mozi	2026-12-31
 111.227.128.245	Unknown malware	2026-12-31
 111.228.13.231	Unknown malware	2026-12-14
 111.228.2.171	Unknown malware	2026-12-20
@@ -1974,6 +2025,7 @@
 111.90.143.21	XMRIG	2026-12-28
 111.90.145.115	Unknown malware	2026-12-20
 111.90.150.103	Unknown malware	2026-12-29
+111.91.22.160	Unknown malware	2026-12-31
 111.91.23.189	Unknown malware	2026-12-28
 111.92.152.193	Mozi	2026-12-31
 111.92.154.13	Mozi	2026-12-25
@@ -2016,6 +2068,7 @@
 112.123.133.82	Unknown malware	2026-12-23
 112.123.142.203	Unknown malware	2026-12-30
 112.124.36.130	Unknown malware	2026-12-31
+112.124.42.247	Unknown malware	2026-12-31
 112.124.42.69	VShell	2026-12-22
 112.124.69.207	Unknown malware	2026-12-14
 112.126.62.80	Unknown malware	2026-12-28
@@ -2023,6 +2076,7 @@
 112.126.84.212	Unknown malware	2026-12-18
 112.126.89.229	Unknown malware	2026-12-14
 112.135.110.239	Quasar RAT	2026-12-29
+112.135.184.88	Hajime	2026-12-31
 112.164.200.6	Unknown malware	2026-12-29
 112.171.112.166	Unknown malware	2026-12-29
 112.192.46.29	Mozi	2026-12-28
@@ -2083,6 +2137,7 @@
 112.247.8.252	URLhaus: malware_download	2026-12-20
 112.247.84.93	URLhaus: malware_download	2026-12-31
 112.248.103.196	Mirai	2026-12-18
+112.248.104.219	Mozi	2026-12-31
 112.248.107.32	URLhaus: malware_download	2026-12-20
 112.248.108.253	URLhaus: malware_download	2026-12-17
 112.248.113.162	URLhaus: malware_download	2026-12-19
@@ -2139,6 +2194,7 @@
 113.218.140.2	Unknown malware	2026-12-17
 113.218.141.193	Unknown malware	2026-12-14
 113.218.141.92	Unknown malware	2026-12-19
+113.218.235.145	Mozi	2026-12-31
 113.219.0.123	Unknown malware	2026-12-14
 113.219.15.230	Unknown malware	2026-12-25
 113.219.16.3	Unknown malware	2026-12-19
@@ -2244,6 +2300,7 @@
 114.219.160.217	Unknown malware	2026-12-19
 114.223.215.184	Unknown malware	2026-12-18
 114.223.226.185	Unknown malware	2026-12-30
+114.223.61.150	Unknown malware	2026-12-31
 114.225.173.118	Unknown malware	2026-12-28
 114.225.175.27	Unknown malware	2026-12-31
 114.225.203.122	Unknown malware	2026-12-31
@@ -2303,6 +2360,7 @@
 115.120.243.33	URLhaus: malware_download	2026-12-30
 115.120.33.0	Unknown malware	2026-12-13
 115.140.32.165	Unknown malware	2026-12-30
+115.146.126.125	Unknown malware	2026-12-31
 115.159.101.177	Unknown malware	2026-12-15
 115.159.101.185	Unknown malware	2026-12-14
 115.159.145.141	Unknown malware	2026-12-18
@@ -2342,6 +2400,7 @@
 115.194.6.7	URLhaus: malware_download	2026-12-31
 115.195.177.80	Mozi	2026-12-31
 115.195.238.51	Unknown malware	2026-12-18
+115.197.117.114	URLhaus: malware_download	2026-12-31
 115.197.120.221	Unknown malware	2026-12-15
 115.197.203.98	Mozi	2026-12-31
 115.197.64.201	Unknown malware	2026-12-20
@@ -2392,14 +2451,17 @@
 115.49.232.183	Mozi	2026-12-31
 115.49.31.210	URLhaus: malware_download	2026-12-17
 115.49.6.225	URLhaus: malware_download	2026-12-19
+115.49.69.128	URLhaus: malware_download	2026-12-31
 115.49.72.43	Unknown malware	2026-12-31
 115.49.73.162	URLhaus: malware_download	2026-12-23
 115.49.74.162	URLhaus: malware_download	2026-12-14
 115.49.74.35	URLhaus: malware_download	2026-12-27
 115.49.75.235	URLhaus: malware_download	2026-12-20
+115.49.78.219	URLhaus: malware_download	2026-12-31
 115.49.88.245	URLhaus: malware_download	2026-12-23
 115.50.0.72	URLhaus: malware_download	2026-12-16
 115.50.10.39	URLhaus: malware_download	2026-12-29
+115.50.106.150	URLhaus: malware_download	2026-12-31
 115.50.106.211	URLhaus: malware_download	2026-12-15
 115.50.109.223	URLhaus: malware_download	2026-12-17
 115.50.17.35	URLhaus: malware_download	2026-12-30
@@ -2418,6 +2480,7 @@
 115.50.68.25	Mozi	2026-12-31
 115.50.69.119	URLhaus: malware_download	2026-12-15
 115.50.71.168	Mozi	2026-12-31
+115.50.71.62	URLhaus: malware_download	2026-12-31
 115.50.87.178	URLhaus: malware_download	2026-12-17
 115.50.99.17	URLhaus: malware_download	2026-12-18
 115.51.1.78	URLhaus: malware_download	2026-12-19
@@ -2436,6 +2499,7 @@
 115.52.254.65	URLhaus: malware_download	2026-12-20
 115.52.34.30	URLhaus: malware_download	2026-12-28
 115.52.64.104	Mozi	2026-12-29
+115.53.200.100	URLhaus: malware_download	2026-12-31
 115.53.201.12	Mirai	2026-12-22
 115.53.218.4	Mozi	2026-12-19
 115.53.219.165	URLhaus: malware_download	2026-12-17
@@ -2472,6 +2536,7 @@
 115.56.146.225	URLhaus: malware_download	2026-12-20
 115.56.147.128	URLhaus: malware_download	2026-12-26
 115.56.152.206	URLhaus: malware_download	2026-12-29
+115.56.152.243	URLhaus: malware_download	2026-12-31
 115.56.153.66	Mozi	2026-12-21
 115.56.154.62	Mozi	2026-12-19
 115.56.159.118	URLhaus: malware_download	2026-12-26
@@ -2540,12 +2605,14 @@
 116.138.200.165	URLhaus: malware_download	2026-12-31
 116.138.202.124	URLhaus: malware_download	2026-12-17
 116.138.242.232	URLhaus: malware_download	2026-12-22
+116.138.44.50	URLhaus: malware_download	2026-12-31
 116.139.242.171	URLhaus: malware_download	2026-12-30
 116.139.242.99	Mirai	2026-12-31
 116.139.42.4	URLhaus: malware_download	2026-12-31
 116.140.12.235	Mirai	2026-12-16
 116.140.24.87	URLhaus: malware_download	2026-12-18
 116.147.106.254	Unknown malware	2026-12-18
+116.148.242.103	Unknown malware	2026-12-31
 116.167.44.43	Mirai	2026-12-29
 116.168.185.21	URLhaus: malware_download	2026-12-22
 116.181.16.94	Unknown malware	2026-12-25
@@ -2673,6 +2740,7 @@
 118.107.16.63	AdaptixC2	2026-12-24
 118.107.18.100	Unknown malware	2026-12-31
 118.107.18.101	Unknown malware	2026-12-31
+118.107.18.102	Unknown malware	2026-12-31
 118.107.18.103	Unknown malware	2026-12-31
 118.107.18.104	Unknown malware	2026-12-29
 118.107.18.105	Unknown malware	2026-12-31
@@ -2690,6 +2758,7 @@
 118.107.18.117	Unknown malware	2026-12-31
 118.107.18.118	Unknown malware	2026-12-31
 118.107.18.119	Unknown malware	2026-12-31
+118.107.18.120	Unknown malware	2026-12-31
 118.107.18.121	Unknown malware	2026-12-31
 118.107.18.122	Unknown malware	2026-12-31
 118.107.18.123	Unknown malware	2026-12-31
@@ -2738,6 +2807,7 @@
 118.145.238.111	Unknown malware	2026-12-31
 118.145.245.42	Unknown malware	2026-12-29
 118.145.80.149	Unknown malware	2026-12-30
+118.161.139.86	Mozi	2026-12-31
 118.163.99.134	Mozi	2026-12-13
 118.167.248.94	Unknown malware	2026-12-18
 118.178.106.134	Unknown malware	2026-12-20
@@ -2746,6 +2816,7 @@
 118.178.184.175	Unknown malware	2026-12-22
 118.178.224.93	VShell	2026-12-30
 118.178.229.36	Cobalt Strike	2026-12-24
+118.184.172.1	Unknown malware	2026-12-31
 118.190.105.136	Remcos	2026-12-17
 118.190.204.115	Cobalt Strike	2026-12-24
 118.193.37.157	Unknown malware	2026-12-15
@@ -2850,6 +2921,7 @@
 119.152.228.110	Mozi	2026-12-13
 119.152.236.90	Mozi	2026-12-29
 119.152.240.92	Mozi	2026-12-19
+119.157.79.17	Mozi	2026-12-31
 119.160.214.163	Unknown malware	2026-12-31
 119.160.214.167	URLhaus: malware_download	2026-12-30
 119.162.164.119	Mirai	2026-12-31
@@ -2861,15 +2933,18 @@
 119.178.216.157	URLhaus: malware_download	2026-12-18
 119.179.108.173	URLhaus: malware_download	2026-12-30
 119.179.216.224	URLhaus: malware_download	2026-12-19
+119.179.250.73	Mozi	2026-12-31
 119.179.254.31	Mozi	2026-12-24
 119.179.66.18	Mozi	2026-12-14
 119.180.52.5	Mozi	2026-12-20
-119.183.17.22	URLhaus: malware_download	2026-12-27
+119.183.17.22	URLhaus: malware_download	2026-12-31
 119.183.26.253	URLhaus: malware_download	2026-12-27
 119.183.43.9	Mirai	2026-12-31
+119.183.60.250	URLhaus: malware_download	2026-12-31
 119.185.182.211	URLhaus: malware_download	2026-12-27
 119.185.241.96	Mozi	2026-12-14
 119.186.157.0	URLhaus: malware_download	2026-12-14
+119.186.188.118	URLhaus: malware_download	2026-12-31
 119.186.206.147	URLhaus: malware_download	2026-12-21
 119.186.208.120	Mozi	2026-12-31
 119.187.216.31	Mirai	2026-12-25
@@ -2912,9 +2987,15 @@
 119.3.229.139	VShell	2026-12-18
 119.3.251.24	URLhaus: malware_download	2026-12-23
 119.30.116.54	Mozi	2026-12-26
+119.30.117.134	Mozi	2026-12-31
+119.30.117.4	Mozi	2026-12-31
+119.30.118.219	Mozi	2026-12-31
 119.30.118.24	Mozi	2026-12-20
 119.30.118.50	Mozi	2026-12-24
+119.30.118.82	Mozi	2026-12-31
+119.30.119.56	Mozi	2026-12-31
 119.36.187.142	Unknown malware	2026-12-31
+119.4.146.98	URLhaus: malware_download	2026-12-31
 119.4.194.236	Unknown malware	2026-12-17
 119.4.52.148	Unknown malware	2026-12-15
 119.4.54.38	Unknown malware	2026-12-14
@@ -2954,13 +3035,14 @@
 119.73.19.9	Mozi	2026-12-28
 119.73.23.67	URLhaus: malware_download	2026-12-18
 119.73.7.120	Mozi	2026-12-31
+119.73.7.163	Mozi	2026-12-31
 119.73.7.238	Mozi	2026-12-31
 119.8.218.132	Unknown malware	2026-12-31
 119.91.100.239	Unknown malware	2026-12-15
 119.91.126.106	Unknown malware	2026-12-22
 119.91.139.107	Unknown malware	2026-12-17
 119.91.140.188	VShell	2026-12-30
-119.91.193.52	Remcos	2026-12-21
+119.91.193.52	Remcos	2026-12-31
 119.91.220.28	AdaptixC2	2026-12-18
 119.91.249.230	Unknown malware	2026-12-17
 119.91.250.21	Cobalt Strike	2026-12-31
@@ -3018,10 +3100,12 @@
 120.28.194.204	Mirai	2026-12-21
 120.28.194.30	URLhaus: malware_download	2026-12-20
 120.28.194.92	Mirai	2026-12-19
+120.28.195.142	URLhaus: malware_download	2026-12-31
 120.28.195.161	URLhaus: malware_download	2026-12-30
 120.28.195.245	Mirai	2026-12-25
 120.28.196.250	URLhaus: malware_download	2026-12-20
 120.28.196.74	URLhaus: malware_download	2026-12-27
+120.28.196.84	URLhaus: malware_download	2026-12-31
 120.28.199.24	URLhaus: malware_download	2026-12-31
 120.28.200.193	URLhaus: malware_download	2026-12-29
 120.28.200.213	Mozi	2026-12-13
@@ -3094,7 +3178,9 @@
 120.79.183.94	Unknown malware	2026-12-25
 120.79.190.205	Unknown malware	2026-12-17
 120.79.203.147	Unknown malware	2026-12-18
+120.79.24.24	VShell	2026-12-31
 120.79.255.24	Unknown malware	2026-12-20
+120.84.212.238	URLhaus: malware_download	2026-12-31
 120.84.212.3	Mozi	2026-12-20
 120.84.212.74	URLhaus: malware_download	2026-12-25
 120.84.213.15	URLhaus: malware_download	2026-12-20
@@ -3166,6 +3252,7 @@
 121.236.214.200	Unknown malware	2026-12-14
 121.238.15.203	Unknown malware	2026-12-18
 121.238.79.65	Unknown malware	2026-12-18
+121.29.159.237	Unknown malware	2026-12-31
 121.29.178.141	Unknown malware	2026-12-13
 121.29.76.152	Unknown malware	2026-12-17
 121.36.15.74	Unknown malware	2026-12-31
@@ -3276,6 +3363,7 @@
 123.129.241.216	Unknown malware	2026-12-17
 123.129.57.114	Mozi	2026-12-31
 123.13.146.198	URLhaus: malware_download	2026-12-23
+123.13.166.147	URLhaus: malware_download	2026-12-31
 123.13.24.22	Mozi	2026-12-15
 123.13.31.102	URLhaus: malware_download	2026-12-17
 123.130.130.14	Mirai	2026-12-31
@@ -3284,7 +3372,7 @@
 123.130.184.164	Mirai	2026-12-22
 123.130.254.44	Mozi	2026-12-31
 123.131.236.195	URLhaus: malware_download	2026-12-31
-123.131.241.181	URLhaus: malware_download	2026-12-20
+123.131.241.181	Mozi	2026-12-31
 123.131.69.70	URLhaus: malware_download	2026-12-18
 123.132.165.111	URLhaus: malware_download	2026-12-31
 123.132.165.131	URLhaus: malware_download	2026-12-23
@@ -3296,12 +3384,14 @@
 123.136.92.221	Unknown malware	2026-12-30
 123.139.201.238	Unknown malware	2026-12-15
 123.14.118.252	URLhaus: malware_download	2026-12-13
+123.14.144.190	URLhaus: malware_download	2026-12-31
 123.14.216.150	URLhaus: malware_download	2026-12-15
 123.14.218.182	Mozi	2026-12-24
 123.14.236.48	Mozi	2026-12-18
 123.14.246.242	Mozi	2026-12-17
 123.14.249.92	URLhaus: malware_download	2026-12-17
 123.14.26.80	Mozi	2026-12-18
+123.14.34.171	URLhaus: malware_download	2026-12-31
 123.14.41.112	Mozi	2026-12-31
 123.14.43.102	Mozi	2026-12-23
 123.14.92.118	URLhaus: malware_download	2026-12-18
@@ -3334,6 +3424,7 @@
 123.190.226.130	Mirai	2026-12-26
 123.190.227.82	URLhaus: malware_download	2026-12-19
 123.190.28.3	Unknown malware	2026-12-31
+123.190.29.118	URLhaus: malware_download	2026-12-31
 123.193.21.48	URLhaus: malware_download	2026-12-19
 123.200.97.94	URLhaus: malware_download	2026-12-19
 123.205.57.113	URLhaus: malware_download	2026-12-22
@@ -3353,6 +3444,7 @@
 123.235.9.28	Unknown malware	2026-12-14
 123.240.245.198	Unknown malware	2026-12-28
 123.252.19.235	Mirai	2026-12-16
+123.252.65.61	Mozi	2026-12-31
 123.254.105.136	Unknown malware	2026-12-19
 123.254.105.170	Unknown malware	2026-12-20
 123.254.110.98	Unknown malware	2026-12-17
@@ -3376,6 +3468,7 @@
 123.5.159.236	URLhaus: malware_download	2026-12-17
 123.5.174.153	Mozi	2026-12-31
 123.5.187.224	URLhaus: malware_download	2026-12-18
+123.5.190.219	URLhaus: malware_download	2026-12-31
 123.5.190.63	Mirai	2026-12-15
 123.5.6.109	URLhaus: malware_download	2026-12-20
 123.5.81.31	URLhaus: malware_download	2026-12-18
@@ -3452,7 +3545,9 @@
 124.220.15.120	Unknown malware	2026-12-19
 124.220.152.225	VShell	2026-12-25
 124.220.162.24	Unknown malware	2026-12-18
+124.220.18.62	Unknown malware	2026-12-31
 124.220.184.181	Unknown malware	2026-12-15
+124.220.186.65	Unknown malware	2026-12-31
 124.220.192.132	Unknown malware	2026-12-24
 124.220.218.241	Unknown malware	2026-12-22
 124.220.226.8	Unknown malware	2026-12-19
@@ -3567,6 +3662,7 @@
 124.243.135.127	Unknown malware	2026-12-14
 124.243.186.104	Unknown malware	2026-12-15
 124.29.194.2	URLhaus: malware_download	2026-12-16
+124.29.194.238	Mozi	2026-12-31
 124.29.194.5	Mozi	2026-12-14
 124.29.214.139	Mozi	2026-12-31
 124.29.214.233	Mozi	2026-12-31
@@ -3576,7 +3672,7 @@
 124.29.251.100	Mozi	2026-12-31
 124.29.251.181	Mozi	2026-12-31
 124.6.167.113	Mirai	2026-12-16
-124.6.167.121	URLhaus: malware_download	2026-12-31
+124.6.167.121	Mirai	2026-12-31
 124.6.167.16	Mozi	2026-12-31
 124.6.169.46	URLhaus: malware_download	2026-12-21
 124.6.169.54	Mozi	2026-12-31
@@ -3608,7 +3704,7 @@
 125.106.119.58	Mozi	2026-12-20
 125.106.123.126	Mozi	2026-12-31
 125.109.36.27	URLhaus: malware_download	2026-12-23
-125.11.192.88	URLhaus: malware_download	2026-12-30
+125.11.192.88	URLhaus: malware_download	2026-12-31
 125.117.192.181	Unknown malware	2026-12-31
 125.118.126.111	Mozi	2026-12-13
 125.118.145.93	URLhaus: malware_download	2026-12-26
@@ -3647,6 +3743,7 @@
 125.41.7.120	URLhaus: malware_download	2026-12-20
 125.41.74.122	Mozi	2026-12-31
 125.41.75.167	Mozi	2026-12-26
+125.41.8.121	URLhaus: malware_download	2026-12-31
 125.41.8.175	URLhaus: malware_download	2026-12-15
 125.41.8.210	URLhaus: malware_download	2026-12-31
 125.41.8.36	URLhaus: malware_download	2026-12-29
@@ -3658,7 +3755,7 @@
 125.43.231.129	URLhaus: malware_download	2026-12-20
 125.43.24.110	URLhaus: malware_download	2026-12-30
 125.43.33.98	URLhaus: malware_download	2026-12-30
-125.43.39.102	Mozi	2026-12-31
+125.43.39.102	URLhaus: malware_download	2026-12-31
 125.43.50.6	URLhaus: malware_download	2026-12-18
 125.43.81.230	Mozi	2026-12-16
 125.43.81.237	Mozi	2026-12-19
@@ -3700,12 +3797,14 @@
 126.209.60.27	Unknown Loader	2026-12-28
 128.1.26.233	Unknown malware	2026-12-15
 128.1.38.122	Unknown malware	2026-12-23
+128.110.219.175	Unknown malware	2026-12-31
 128.14.230.99	Unknown malware	2026-12-31
 128.14.237.240	Unknown malware	2026-12-18
 128.140.123.80	Vidar	2026-12-17
 128.140.59.201	Unknown malware	2026-12-14
 128.185.21.82	Unknown Loader	2026-12-28
 128.201.136.94	Unknown malware	2026-12-15
+128.203.237.37	Unknown Loader	2026-12-31
 128.90.102.108	DCRat	2026-12-25
 128.90.102.146	Remcos	2026-12-14
 128.90.102.167	Remcos	2026-12-25
@@ -3870,6 +3969,7 @@
 129.28.119.39	Unknown malware	2026-12-18
 129.28.26.202	Remcos	2026-12-28
 129.80.117.189	Mirai	2026-12-31
+129.80.149.217	Unknown malware	2026-12-31
 129.80.23.220	Unknown malware	2026-12-21
 13.115.5.66	AdaptixC2	2026-12-25
 13.125.20.122	Unknown malware	2026-12-17
@@ -4032,8 +4132,9 @@
 130.12.182.232	Unknown malware	2026-12-31
 130.12.182.25	Unknown malware	2026-12-20
 130.12.182.31	Tofsee	2026-12-25
+130.12.182.65	Unknown malware	2026-12-31
 130.12.182.78	Mirai	2026-12-28
-130.12.183.117	PureRAT	2026-12-31
+130.12.183.117	URLhaus: malware_download	2026-12-31
 130.12.183.197	SeroRAT	2026-12-23
 130.12.183.210	Mirai	2026-12-31
 130.12.183.238	Unknown malware	2026-12-31
@@ -4210,6 +4311,7 @@
 134.122.170.176	Unknown malware	2026-12-27
 134.122.170.216	Unknown malware	2026-12-30
 134.122.170.93	ValleyRAT	2026-12-22
+134.122.170.97	Unknown malware	2026-12-31
 134.122.173.137	Unknown malware	2026-12-13
 134.122.173.139	Unknown malware	2026-12-31
 134.122.173.145	Unknown malware	2026-12-31
@@ -4329,8 +4431,11 @@
 135.126.192.34	Unknown malware	2026-12-31
 135.126.196.151	Unknown malware	2026-12-20
 135.126.199.3	Unknown malware	2026-12-31
+135.126.201.163	Unknown Loader	2026-12-31
 135.126.219.37	Evilginx	2026-12-31
+135.126.221.162	AdaptixC2	2026-12-31
 135.126.222.78	URLhaus: malware_download	2026-12-31
+135.126.234.97	Unknown malware	2026-12-31
 135.126.63.96	Unknown Loader	2026-12-26
 135.136.10.14	Unknown malware	2026-12-31
 135.136.10.212	Unknown malware	2026-12-24
@@ -4379,6 +4484,7 @@
 136.244.118.85	Unknown malware	2026-12-30
 136.244.91.127	SnappyClient	2026-12-24
 136.248.116.155	Unknown malware	2026-12-15
+136.248.122.106	Unknown malware	2026-12-31
 136.248.73.209	DanaBot	2026-12-24
 136.248.97.193	Unknown malware	2026-12-19
 136.85.46.246	Unknown malware	2026-12-20
@@ -4396,6 +4502,7 @@
 137.175.81.52	Unknown malware	2026-12-31
 137.175.93.206	Unknown malware	2026-12-18
 137.184.121.74	AdaptixC2	2026-12-15
+137.184.123.223	Unknown malware	2026-12-31
 137.184.126.107	Unknown malware	2026-12-22
 137.184.187.52	Unknown malware	2026-12-22
 137.184.194.253	Cobalt Strike	2026-12-18
@@ -4461,6 +4568,7 @@
 137.220.205.43	Unknown malware	2026-12-31
 137.220.205.8	Unknown malware	2026-12-30
 137.220.205.84	Unknown malware	2026-12-14
+137.220.205.90	Unknown malware	2026-12-31
 137.220.205.99	Sliver	2026-12-31
 137.220.219.142	Sliver	2026-12-13
 137.220.219.144	Unknown malware	2026-12-14
@@ -4471,6 +4579,7 @@
 137.220.252.51	Unknown malware	2026-12-31
 137.220.252.67	Unknown malware	2026-12-31
 137.220.252.85	Unknown malware	2026-12-31
+137.220.252.88	Unknown malware	2026-12-31
 137.220.35.198	Unknown malware	2026-12-22
 137.220.37.33	Unknown malware	2026-12-31
 137.23.10.172	Unknown malware	2026-12-13
@@ -4484,6 +4593,8 @@
 137.23.59.13	Unknown malware	2026-12-15
 137.59.15.252	Unknown malware	2026-12-18
 137.59.218.248	URLhaus: malware_download	2026-12-31
+137.59.229.133	Mozi	2026-12-31
+137.59.230.17	Mozi	2026-12-31
 137.66.30.226	Unknown malware	2026-12-31
 137.74.43.214	Unknown malware	2026-12-31
 137.74.44.6	Unknown malware	2026-12-14
@@ -4568,11 +4679,13 @@
 139.135.45.10	Mozi	2026-12-31
 139.135.46.207	Unknown malware	2026-12-30
 139.135.46.55	Mozi	2026-12-18
+139.135.59.208	Mozi	2026-12-31
 139.135.59.81	Mozi	2026-12-31
 139.135.60.173	Mozi	2026-12-31
 139.135.60.247	Unknown malware	2026-12-31
 139.135.60.9	Mozi	2026-12-16
 139.135.60.92	Unknown malware	2026-12-30
+139.135.60.97	Mozi	2026-12-31
 139.155.138.79	Unknown malware	2026-12-25
 139.155.148.102	Unknown malware	2026-12-20
 139.155.15.230	Unknown Loader	2026-12-16
@@ -4595,6 +4708,7 @@
 139.162.183.70	Vidar	2026-12-21
 139.162.187.63	Evilginx	2026-12-31
 139.162.2.147	Unknown malware	2026-12-15
+139.162.37.169	Unknown malware	2026-12-31
 139.162.39.66	AdaptixC2	2026-12-27
 139.162.53.127	Unknown malware	2026-12-30
 139.162.68.169	Unknown malware	2026-12-19
@@ -4637,6 +4751,7 @@
 139.224.248.40	Unknown malware	2026-12-18
 139.224.3.228	Unknown malware	2026-12-31
 139.224.51.147	Unknown malware	2026-12-23
+139.28.168.22	Unknown malware	2026-12-31
 139.28.240.107	Unknown malware	2026-12-17
 139.28.37.167	Unknown malware	2026-12-25
 139.5.10.90	Mozi	2026-12-13
@@ -4681,6 +4796,7 @@
 14.127.136.59	Unknown malware	2026-12-14
 14.128.53.165	Unknown malware	2026-12-20
 14.128.53.193	Unknown malware	2026-12-31
+14.128.53.206	Unknown malware	2026-12-31
 14.139.112.24	Unknown Loader	2026-12-27
 14.145.162.50	URLhaus: malware_download	2026-12-21
 14.153.136.77	Unknown malware	2026-12-17
@@ -4692,6 +4808,7 @@
 14.174.243.11	URLhaus: malware_download	2026-12-20
 14.174.39.120	URLhaus: malware_download	2026-12-21
 14.18.250.208	Remcos	2026-12-19
+14.185.89.178	URLhaus: malware_download	2026-12-31
 14.20.204.132	Mozi	2026-12-31
 14.204.16.34	Unknown malware	2026-12-14
 14.205.104.200	Mozi	2026-12-21
@@ -4746,6 +4863,7 @@
 140.82.39.225	XWorm	2026-12-22
 140.82.6.221	Unknown malware	2026-12-31
 140.83.53.136	Unknown malware	2026-12-15
+140.99.130.7	Unknown malware	2026-12-31
 140.99.151.69	Unknown malware	2026-12-31
 141.105.65.132	Unknown malware	2026-12-20
 141.105.65.135	Unknown malware	2026-12-17
@@ -4898,7 +5016,7 @@
 143.198.51.27	Unknown malware	2026-12-31
 143.198.92.215	Unknown malware	2026-12-21
 143.20.185.219	Unknown malware	2026-12-31
-143.20.185.225	URLhaus: malware_download	2026-12-30
+143.20.185.225	Mirai	2026-12-31
 143.20.185.247	Mirai	2026-12-17
 143.20.50.170	Unknown malware	2026-12-31
 143.20.99.167	Mirai	2026-12-24
@@ -5002,12 +5120,12 @@
 144.22.169.196	Unknown malware	2026-12-15
 144.225.109.21	Unknown malware	2026-12-30
 144.225.109.32	Unknown malware	2026-12-31
-144.225.112.193	Unknown malware	2026-12-23
+144.225.112.193	Unknown malware	2026-12-31
 144.225.188.111	Unknown malware	2026-12-31
 144.225.242.210	Unknown malware	2026-12-30
 144.225.33.107	Unknown malware	2026-12-30
 144.225.33.12	Unknown malware	2026-12-25
-144.225.33.168	Unknown malware	2026-12-30
+144.225.33.168	Unknown malware	2026-12-31
 144.225.33.17	Unknown malware	2026-12-31
 144.225.33.23	Unknown malware	2026-12-27
 144.225.33.234	Sliver	2026-12-24
@@ -5044,6 +5162,7 @@
 144.34.224.149	Unknown malware	2026-12-15
 144.48.130.164	Mozi	2026-12-14
 144.48.130.217	Mozi	2026-12-28
+144.48.130.74	Mozi	2026-12-31
 144.48.132.61	Mozi	2026-12-13
 144.48.135.158	Mozi	2026-12-13
 144.48.135.188	Mozi	2026-12-31
@@ -5089,6 +5208,7 @@
 145.63.143.29	SectopRAT	2026-12-17
 145.79.140.68	PureRAT	2026-12-31
 145.79.141.76	Unknown malware	2026-12-24
+145.79.8.4	Unknown malware	2026-12-31
 146.0.36.50	Unknown malware	2026-12-31
 146.103.117.114	Sliver	2026-12-20
 146.103.38.126	DCRat	2026-12-24
@@ -5500,6 +5620,7 @@
 149.28.136.230	Unknown malware	2026-12-20
 149.28.137.117	Unknown malware	2026-12-26
 149.28.137.60	Unknown malware	2026-12-26
+149.28.145.92	Unknown malware	2026-12-31
 149.28.146.21	DCRat	2026-12-27
 149.28.167.76	Unknown malware	2026-12-31
 149.28.178.187	Unknown malware	2026-12-31
@@ -5665,6 +5786,7 @@
 150.251.112.38	Mirai	2026-12-23
 150.251.113.2	Mirai	2026-12-22
 150.251.32.200	Unknown malware	2026-12-31
+150.251.32.82	Unknown Loader	2026-12-31
 150.251.32.84	Sliver	2026-12-31
 150.255.172.237	Mirai	2026-12-31
 150.40.126.140	Unknown malware	2026-12-20
@@ -5738,6 +5860,7 @@
 151.242.85.62	Unknown malware	2026-12-31
 151.243.11.146	Cobalt Strike	2026-12-18
 151.243.18.227	Tsundere	2026-12-29
+151.243.213.19	URLhaus: malware_download	2026-12-31
 151.243.213.79	Mirai	2026-12-19
 151.243.219.151	PureRAT	2026-12-25
 151.243.229.182	Unknown malware	2026-12-31
@@ -5799,6 +5922,7 @@
 152.206.119.29	Unknown malware	2026-12-19
 152.228.140.163	Unknown malware	2026-12-20
 152.228.97.116	Evilginx	2026-12-15
+152.233.50.2	Unknown malware	2026-12-31
 152.233.69.152	BianLian	2026-12-31
 152.239.114.201	Unknown malware	2026-12-29
 152.32.135.249	Unknown malware	2026-12-14
@@ -5810,6 +5934,7 @@
 152.32.200.11	Unknown malware	2026-12-22
 152.32.204.132	Unknown malware	2026-12-31
 152.42.134.178	AMOS	2026-12-24
+152.42.174.146	Unknown malware	2026-12-31
 152.42.182.175	Remus	2026-12-23
 152.42.214.0	Sliver	2026-12-18
 152.42.220.228	Unknown malware	2026-12-15
@@ -5851,6 +5976,7 @@
 152.89.170.233	Unknown malware	2026-12-28
 152.89.170.240	Unknown malware	2026-12-27
 152.89.170.57	Unknown malware	2026-12-27
+152.89.253.102	Unknown malware	2026-12-31
 153.0.48.74	Mozi	2026-12-13
 153.115.12.6	Unknown malware	2026-12-17
 153.115.14.62	Unknown malware	2026-12-24
@@ -5859,21 +5985,32 @@
 153.117.1.6	Mozi	2026-12-13
 153.117.127.94	URLhaus: malware_download	2026-12-27
 153.117.13.102	Unknown malware	2026-12-30
+153.117.13.56	Mozi	2026-12-31
 153.117.13.96	Mozi	2026-12-31
 153.117.14.253	Unknown malware	2026-12-31
 153.117.15.112	Mozi	2026-12-28
+153.117.15.129	Mozi	2026-12-31
 153.117.15.150	Mozi	2026-12-13
+153.117.15.175	Mozi	2026-12-31
 153.117.24.102	Unknown malware	2026-12-31
 153.117.26.136	Mozi	2026-12-31
 153.117.26.60	Mozi	2026-12-19
+153.117.27.178	Mozi	2026-12-31
+153.117.29.132	Mozi	2026-12-31
+153.117.29.28	Mozi	2026-12-31
+153.117.29.94	Mozi	2026-12-31
 153.117.32.21	Mozi	2026-12-25
 153.117.32.40	Mozi	2026-12-31
 153.117.33.175	Mozi	2026-12-31
 153.117.33.235	Mozi	2026-12-24
+153.117.34.198	Mozi	2026-12-31
 153.117.34.221	Mozi	2026-12-17
+153.117.37.104	Mozi	2026-12-31
 153.117.37.175	Unknown malware	2026-12-31
+153.117.37.229	Mozi	2026-12-31
 153.117.37.39	Unknown malware	2026-12-31
-153.117.38.191	Unknown malware	2026-12-30
+153.117.38.191	Mozi	2026-12-31
+153.117.39.36	Mozi	2026-12-31
 153.117.40.249	Mozi	2026-12-21
 153.117.40.30	Mozi	2026-12-31
 153.117.40.42	Unknown malware	2026-12-31
@@ -5881,18 +6018,25 @@
 153.117.48.115	URLhaus: malware_download	2026-12-22
 153.117.48.144	Mozi	2026-12-25
 153.117.48.2	URLhaus: malware_download	2026-12-18
+153.117.48.240	Mozi	2026-12-31
+153.117.48.97	Mozi	2026-12-31
 153.117.5.104	Mozi	2026-12-30
 153.117.5.151	Mozi	2026-12-21
 153.117.50.144	Mozi	2026-12-31
 153.117.50.213	URLhaus: malware_download	2026-12-28
+153.117.53.208	URLhaus: malware_download	2026-12-31
 153.117.53.234	URLhaus: malware_download	2026-12-20
 153.117.6.194	Mozi	2026-12-13
 153.117.6.31	Mozi	2026-12-13
 153.117.6.97	Mozi	2026-12-13
+153.117.66.164	Mozi	2026-12-31
 153.117.66.186	Mozi	2026-12-31
+153.117.66.216	Mozi	2026-12-31
 153.117.66.232	Mozi	2026-12-31
 153.117.66.26	Unknown malware	2026-12-30
+153.117.67.170	Mozi	2026-12-31
 153.117.67.60	Mozi	2026-12-31
+153.117.67.81	URLhaus: malware_download	2026-12-31
 153.117.68.87	Mozi	2026-12-31
 153.117.69.205	Mozi	2026-12-31
 153.117.69.253	URLhaus: malware_download	2026-12-17
@@ -5901,6 +6045,7 @@
 153.117.70.184	Mozi	2026-12-31
 153.117.70.46	Mozi	2026-12-25
 153.117.73.155	Unknown malware	2026-12-30
+153.117.8.116	Mozi	2026-12-31
 153.117.8.16	Mozi	2026-12-31
 153.117.8.84	URLhaus: malware_download	2026-12-19
 153.117.9.39	URLhaus: malware_download	2026-12-20
@@ -5952,6 +6097,7 @@
 154.12.94.56	Unknown malware	2026-12-19
 154.12.95.80	Unknown malware	2026-12-14
 154.126.218.5	URLhaus: malware_download	2026-12-25
+154.126.218.68	URLhaus: malware_download	2026-12-31
 154.126.218.94	URLhaus: malware_download	2026-12-25
 154.126.221.105	URLhaus: malware_download	2026-12-22
 154.126.221.34	URLhaus: malware_download	2026-12-22
@@ -5976,6 +6122,8 @@
 154.193.194.207	Unknown malware	2026-12-15
 154.194.253.45	Unknown malware	2026-12-24
 154.194.253.66	Unknown malware	2026-12-22
+154.194.255.124	Unknown malware	2026-12-31
+154.194.255.126	Unknown malware	2026-12-31
 154.197.154.4	Unknown malware	2026-12-15
 154.197.6.198	Unknown malware	2026-12-17
 154.197.69.131	XWorm	2026-12-22
@@ -5987,6 +6135,7 @@
 154.201.67.77	Unknown malware	2026-12-31
 154.201.68.188	Unknown malware	2026-12-31
 154.201.74.18	Unknown malware	2026-12-19
+154.201.75.197	Unknown malware	2026-12-31
 154.201.77.144	Unknown malware	2026-12-14
 154.201.82.74	Unknown malware	2026-12-14
 154.201.83.114	Unknown malware	2026-12-18
@@ -6061,13 +6210,14 @@
 154.219.127.72	Unknown malware	2026-12-24
 154.219.127.94	Unknown malware	2026-12-18
 154.219.99.22	Unknown malware	2026-12-20
+154.219.99.36	Unknown malware	2026-12-31
 154.221.17.44	Unknown malware	2026-12-31
 154.222.16.250	Unknown malware	2026-12-23
 154.222.19.7	Unknown malware	2026-12-30
 154.222.24.16	Cobalt Strike	2026-12-22
 154.222.24.27	Unknown malware	2026-12-31
 154.222.31.149	Unknown malware	2026-12-31
-154.23.101.99	URLhaus: malware_download	2026-12-29
+154.23.101.99	URLhaus: malware_download	2026-12-31
 154.23.102.255	URLhaus: malware_download	2026-12-25
 154.23.110.237	URLhaus: malware_download	2026-12-22
 154.23.112.110	URLhaus: malware_download	2026-12-20
@@ -6124,14 +6274,14 @@
 154.23.53.125	URLhaus: malware_download	2026-12-25
 154.23.53.254	URLhaus: malware_download	2026-12-27
 154.23.54.146	URLhaus: malware_download	2026-12-21
-154.23.57.41	URLhaus: malware_download	2026-12-30
+154.23.57.41	URLhaus: malware_download	2026-12-31
 154.23.58.13	URLhaus: malware_download	2026-12-28
 154.23.58.22	URLhaus: malware_download	2026-12-21
 154.23.60.233	URLhaus: malware_download	2026-12-21
 154.23.60.92	URLhaus: malware_download	2026-12-26
 154.23.63.196	URLhaus: malware_download	2026-12-20
 154.23.72.217	URLhaus: malware_download	2026-12-21
-154.23.81.182	URLhaus: malware_download	2026-12-30
+154.23.81.182	URLhaus: malware_download	2026-12-31
 154.241.202.129	URLhaus: malware_download	2026-12-17
 154.242.228.21	Mozi	2026-12-31
 154.242.4.102	URLhaus: malware_download	2026-12-15
@@ -6200,11 +6350,13 @@
 154.49.157.101	Unknown malware	2026-12-23
 154.49.157.138	Unknown malware	2026-12-23
 154.49.157.28	Unknown malware	2026-12-25
+154.49.157.53	Unknown malware	2026-12-31
 154.49.157.70	Unknown malware	2026-12-15
 154.49.158.84	Unknown malware	2026-12-25
 154.51.26.245	Unknown malware	2026-12-31
 154.51.26.246	Unknown malware	2026-12-31
 154.53.74.53	Unknown malware	2026-12-31
+154.61.75.203	Unknown malware	2026-12-31
 154.62.226.214	Unknown malware	2026-12-31
 154.64.225.177	Unknown malware	2026-12-30
 154.64.246.70	Unknown malware	2026-12-31
@@ -6310,6 +6462,7 @@
 154.9.245.106	Unknown malware	2026-12-31
 154.9.245.17	Unknown malware	2026-12-31
 154.9.245.195	Unknown malware	2026-12-31
+154.9.245.44	Unknown malware	2026-12-31
 154.9.25.2	Unknown malware	2026-12-31
 154.9.253.233	Unknown malware	2026-12-31
 154.9.253.9	Unknown malware	2026-12-20
@@ -6447,6 +6600,7 @@
 156.238.225.55	Unknown malware	2026-12-31
 156.238.235.115	Cobalt Strike	2026-12-29
 156.238.235.191	Unknown malware	2026-12-25
+156.238.236.158	Unknown malware	2026-12-31
 156.238.238.155	Unknown malware	2026-12-22
 156.238.238.177	Unknown malware	2026-12-31
 156.238.238.19	Unknown malware	2026-12-14
@@ -6543,12 +6697,14 @@
 157.173.123.195	Unknown malware	2026-12-31
 157.173.197.135	Unknown malware	2026-12-16
 157.173.207.47	Unknown malware	2026-12-22
+157.173.24.239	Quasar RAT	2026-12-31
 157.173.25.210	Unknown malware	2026-12-22
 157.173.29.205	Unknown malware	2026-12-15
 157.173.4.33	Unknown malware	2026-12-25
 157.173.7.199	Unknown malware	2026-12-14
 157.180.113.83	Unknown malware	2026-12-31
 157.180.17.240	Empire Downloader	2026-12-31
+157.20.215.31	Unknown malware	2026-12-31
 157.20.254.51	Unknown malware	2026-12-27
 157.20.96.94	Unknown malware	2026-12-15
 157.211.126.243	Mozi	2026-12-29
@@ -6618,12 +6774,15 @@
 158.247.236.169	Unknown malware	2026-12-30
 158.247.254.85	Unknown malware	2026-12-18
 158.255.83.137	URLhaus: malware_download	2026-12-19
+158.255.83.239	Mozi	2026-12-31
 158.51.123.65	Unknown malware	2026-12-14
 158.51.126.117	Unknown malware	2026-12-29
 158.51.78.191	Unknown malware	2026-12-14
 158.69.194.122	Unknown malware	2026-12-16
 158.69.213.204	Unknown malware	2026-12-31
 158.69.236.28	Prometei	2026-12-13
+158.94.208.102	Amadey	2026-12-31
+158.94.208.6	Amadey	2026-12-31
 158.94.209.207	Stealc	2026-12-16
 159.112.131.165	Sliver	2026-12-20
 159.13.53.202	Unknown malware	2026-12-28
@@ -6708,6 +6867,7 @@
 159.89.10.255	Vidar	2026-12-31
 159.89.114.47	Unknown malware	2026-12-20
 159.89.137.179	Unknown malware	2026-12-18
+159.89.150.31	Unknown malware	2026-12-31
 159.89.153.34	Sliver	2026-12-14
 159.89.168.80	Sliver	2026-12-17
 159.89.200.196	Unknown malware	2026-12-23
@@ -6731,6 +6891,7 @@
 16.22.145.247	Unknown malware	2026-12-17
 16.22.22.159	Unknown malware	2026-12-28
 16.5.12.88	Unknown malware	2026-12-31
+16.5.166.153	Unknown malware	2026-12-31
 16.5.7.221	Unknown malware	2026-12-31
 16.51.66.8	Unknown malware	2026-12-31
 16.55.88.120	Unknown malware	2026-12-29
@@ -6738,8 +6899,10 @@
 16.60.87.123	Unknown malware	2026-12-19
 16.62.174.38	Unknown malware	2026-12-30
 16.76.150.173	Unknown malware	2026-12-31
+16.78.33.66	Unknown malware	2026-12-31
 160.119.71.127	Mirai	2026-12-31
 160.119.71.27	Unknown Loader	2026-12-31
+160.119.71.49	URLhaus: malware_download	2026-12-31
 160.119.71.54	Unknown RAT	2026-12-30
 160.124.255.73	Unknown malware	2026-12-20
 160.177.184.199	URLhaus: malware_download	2026-12-22
@@ -6750,6 +6913,7 @@
 160.187.1.225	Unknown malware	2026-12-14
 160.187.147.119	Kimsuky	2026-12-17
 160.187.210.81	Unknown malware	2026-12-19
+160.187.211.147	Unknown malware	2026-12-31
 160.187.211.254	Unknown malware	2026-12-20
 160.19.158.219	Unknown malware	2026-12-25
 160.191.243.95	Unknown Loader	2026-12-31
@@ -6893,6 +7057,7 @@
 161.97.172.182	Unknown malware	2026-12-14
 161.97.174.206	Unknown malware	2026-12-14
 161.97.66.59	Unknown malware	2026-12-14
+161.97.67.2	Unknown malware	2026-12-31
 161.97.68.218	Unknown malware	2026-12-31
 161.97.88.30	Unknown malware	2026-12-31
 161.97.88.80	Unknown malware	2026-12-31
@@ -6941,6 +7106,7 @@
 162.216.240.80	PureRAT	2026-12-14
 162.217.249.110	Unknown malware	2026-12-25
 162.240.236.228	Unknown RAT	2026-12-31
+162.243.17.184	Unknown malware	2026-12-31
 162.243.185.237	Evilginx	2026-12-31
 162.243.32.138	Unknown malware	2026-12-30
 162.243.96.202	Unknown malware	2026-12-31
@@ -6964,7 +7130,7 @@
 162.252.175.243	Anatsa	2026-12-26
 162.252.198.115	AsyncRAT	2026-12-18
 162.254.34.200	Unknown malware	2026-12-15
-162.255.251.91	Mirai	2026-12-25
+162.255.251.91	URLhaus: malware_download	2026-12-31
 162.33.178.101	Unknown malware	2026-12-17
 162.33.178.206	Unknown Loader	2026-12-27
 162.33.179.17	Unknown malware	2026-12-20
@@ -7019,11 +7185,11 @@
 163.142.190.26	Mozi	2026-12-28
 163.142.76.132	URLhaus: malware_download	2026-12-20
 163.142.77.230	URLhaus: malware_download	2026-12-13
-163.142.77.255	URLhaus: malware_download	2026-12-29
+163.142.77.255	URLhaus: malware_download	2026-12-31
 163.142.78.1	Mirai	2026-12-14
 163.142.78.154	URLhaus: malware_download	2026-12-26
 163.142.78.234	URLhaus: malware_download	2026-12-29
-163.142.78.4	URLhaus: malware_download	2026-12-30
+163.142.78.4	URLhaus: malware_download	2026-12-31
 163.142.78.43	URLhaus: malware_download	2026-12-17
 163.142.78.92	Mozi	2026-12-31
 163.142.79.138	URLhaus: malware_download	2026-12-14
@@ -7040,7 +7206,7 @@
 163.142.92.161	URLhaus: malware_download	2026-12-14
 163.142.92.168	URLhaus: malware_download	2026-12-22
 163.142.92.45	URLhaus: malware_download	2026-12-29
-163.142.93.131	URLhaus: malware_download	2026-12-31
+163.142.93.131	Mozi	2026-12-31
 163.142.93.70	URLhaus: malware_download	2026-12-17
 163.142.94.111	URLhaus: malware_download	2026-12-30
 163.142.94.148	Unknown malware	2026-12-28
@@ -7065,6 +7231,7 @@
 163.227.192.35	Unknown malware	2026-12-17
 163.245.193.211	Unknown malware	2026-12-31
 163.245.208.36	Unknown malware	2026-12-31
+163.245.208.50	Amadey	2026-12-31
 163.245.209.122	Unknown malware	2026-12-17
 163.43.131.251	Unknown malware	2026-12-13
 163.47.42.241	Unknown malware	2026-12-15
@@ -7081,6 +7248,7 @@
 163.52.7.6	Unknown malware	2026-12-24
 163.61.1.212	Unknown malware	2026-12-31
 163.61.110.196	URLhaus: malware_download	2026-12-14
+163.61.182.146	Mirai	2026-12-31
 163.61.183.75	Unknown malware	2026-12-14
 163.7.5.7	Unknown malware	2026-12-14
 163.7.6.60	Unknown malware	2026-12-24
@@ -7092,13 +7260,14 @@
 164.132.196.163	Unknown malware	2026-12-14
 164.132.196.25	Unknown malware	2026-12-14
 164.152.166.188	Unknown malware	2026-12-20
+164.163.25.176	URLhaus: malware_download	2026-12-31
 164.37.195.33	Unknown malware	2026-12-24
 164.5.250.208	Unknown malware	2026-12-31
 164.52.193.95	Unknown Loader	2026-12-31
 164.68.100.175	Unknown malware	2026-12-31
 164.68.123.236	Unknown malware	2026-12-17
 164.68.125.2	Unknown malware	2026-12-14
-164.90.179.210	Unknown Loader	2026-12-31
+164.90.179.210	URLhaus: malware_download	2026-12-31
 164.90.197.98	Unknown Loader	2026-12-31
 164.90.198.179	Potassium	2026-12-15
 164.92.103.59	Unknown malware	2026-12-21
@@ -7242,6 +7411,7 @@
 166.88.7.67	Unknown malware	2026-12-20
 166.88.77.15	Unknown malware	2026-12-19
 166.88.77.220	Unknown malware	2026-12-23
+166.88.78.70	Unknown malware	2026-12-31
 166.88.78.71	Unknown malware	2026-12-31
 166.88.8.8	Sliver	2026-12-23
 166.88.98.217	Unknown malware	2026-12-20
@@ -7252,6 +7422,7 @@
 167.104.103.72	Unknown malware	2026-12-22
 167.104.110.206	Sliver	2026-12-24
 167.104.162.167	Unknown Loader	2026-12-31
+167.104.169.65	Unknown malware	2026-12-31
 167.104.169.80	Unknown malware	2026-12-21
 167.104.97.64	Unknown malware	2026-12-14
 167.114.152.209	Unknown malware	2026-12-14
@@ -7280,7 +7451,7 @@
 167.172.131.79	Cobalt Strike	2026-12-18
 167.172.148.209	Unknown Loader	2026-12-18
 167.172.157.48	Unknown malware	2026-12-20
-167.172.184.28	Unknown Loader	2026-12-31
+167.172.184.28	URLhaus: malware_download	2026-12-31
 167.172.211.44	Unknown malware	2026-12-20
 167.172.218.96	Unknown malware	2026-12-19
 167.172.43.167	Unknown malware	2026-12-31
@@ -7348,11 +7519,14 @@
 167.88.62.50	Unknown malware	2026-12-19
 167.99.100.103	Unknown malware	2026-12-14
 167.99.159.44	Unknown malware	2026-12-15
+167.99.165.71	Unknown Loader	2026-12-31
+167.99.174.240	AdaptixC2	2026-12-31
 167.99.218.144	Potassium	2026-12-18
 167.99.220.84	Unknown malware	2026-12-20
 167.99.36.173	AMOS	2026-12-24
 167.99.72.16	Unknown malware	2026-12-26
 167.99.74.215	Unknown malware	2026-12-31
+167.99.75.231	Unknown malware	2026-12-31
 167.99.92.24	Unknown malware	2026-12-31
 167.99.99.144	Unknown malware	2026-12-31
 168.100.10.222	magecart	2026-12-25
@@ -7583,6 +7757,7 @@
 171.240.156.166	URLhaus: malware_download	2026-12-19
 171.244.136.28	Unknown Loader	2026-12-27
 171.250.44.66	Mirai	2026-12-13
+171.253.168.88	Unknown malware	2026-12-31
 171.34.177.101	URLhaus: malware_download	2026-12-20
 171.38.192.62	Mozi	2026-12-31
 171.80.9.184	Unknown malware	2026-12-13
@@ -7652,6 +7827,7 @@
 172.233.60.66	Potassium	2026-12-17
 172.233.60.67	Potassium	2026-12-17
 172.233.60.96	Potassium	2026-12-17
+172.233.75.212	Unknown malware	2026-12-31
 172.234.129.53	Unknown malware	2026-12-31
 172.234.157.199	Evilginx	2026-12-29
 172.234.21.249	Loki (Mythic)	2026-12-20
@@ -7791,6 +7967,7 @@
 173.212.205.193	Unknown malware	2026-12-17
 173.212.214.248	Unknown malware	2026-12-20
 173.212.220.114	Unknown malware	2026-12-31
+173.212.224.76	Unknown malware	2026-12-31
 173.212.229.150	Unknown malware	2026-12-20
 173.212.234.90	Unknown malware	2026-12-18
 173.212.247.52	Evilginx	2026-12-31
@@ -7852,19 +8029,28 @@
 175.107.205.114	Mozi	2026-12-13
 175.107.205.192	Mozi	2026-12-15
 175.107.205.199	Mozi	2026-12-13
+175.107.205.20	Mozi	2026-12-31
 175.107.205.209	Mozi	2026-12-13
+175.107.205.211	Mozi	2026-12-31
+175.107.205.99	Mozi	2026-12-31
 175.107.208.125	Mozi	2026-12-13
 175.107.211.204	Mozi	2026-12-14
 175.107.216.209	Unknown malware	2026-12-31
+175.107.216.33	URLhaus: malware_download	2026-12-31
+175.107.217.120	Mozi	2026-12-31
 175.107.217.37	Mozi	2026-12-22
 175.107.225.7	Mozi	2026-12-13
+175.107.228.160	Mozi	2026-12-31
 175.107.228.192	Mozi	2026-12-15
 175.107.23.152	URLhaus: malware_download	2026-12-19
 175.107.230.132	Mozi	2026-12-31
+175.107.233.142	Mozi	2026-12-31
 175.107.233.146	Mozi	2026-12-15
 175.107.233.38	Mozi	2026-12-31
 175.107.237.149	URLhaus: malware_download	2026-12-28
 175.107.237.59	Mozi	2026-12-13
+175.107.237.73	Mozi	2026-12-31
+175.107.3.27	Mozi	2026-12-31
 175.11.189.29	Unknown malware	2026-12-17
 175.143.74.115	Unknown malware	2026-12-15
 175.144.214.83	Unknown malware	2026-12-20
@@ -7933,13 +8119,14 @@
 175.27.255.196	Unknown malware	2026-12-18
 175.41.179.59	Unknown malware	2026-12-25
 175.41.27.134	Unknown malware	2026-12-14
+175.41.27.2	Unknown malware	2026-12-31
 175.42.179.187	Unknown malware	2026-12-25
 175.42.179.212	Unknown malware	2026-12-19
 175.43.108.190	Mozi	2026-12-31
 175.43.151.24	URLhaus: malware_download	2026-12-20
 175.43.179.118	Mirai	2026-12-31
 175.43.190.157	URLhaus: malware_download	2026-12-31
-175.44.153.76	URLhaus: malware_download	2026-12-30
+175.44.153.76	Mirai	2026-12-31
 175.44.154.137	Mirai	2026-12-22
 175.8.209.15	Unknown malware	2026-12-13
 176.106.241.72	URLhaus: malware_download	2026-12-17
@@ -7985,6 +8172,7 @@
 176.65.132.66	Mirai	2026-12-24
 176.65.132.79	Unknown malware	2026-12-31
 176.65.134.48	URLhaus: malware_download	2026-12-18
+176.65.137.24	URLhaus: malware_download	2026-12-31
 176.65.139.140	Mirai	2026-12-22
 176.65.139.151	Mirai	2026-12-22
 176.65.139.153	Mirai	2026-12-31
@@ -8066,7 +8254,9 @@
 177.4.37.75	Cobalt Strike	2026-12-31
 177.4.41.189	Cobalt Strike	2026-12-31
 177.4.47.149	Unknown malware	2026-12-31
+177.4.47.186	Unknown malware	2026-12-31
 177.4.80.48	Unknown malware	2026-12-31
+177.4.80.6	Unknown malware	2026-12-31
 177.4.9.13	Unknown malware	2026-12-31
 177.5.70.116	Unknown malware	2026-12-29
 177.5.70.2	Unknown malware	2026-12-26
@@ -8086,6 +8276,7 @@
 177.80.33.125	URLhaus: malware_download	2026-12-25
 177.80.65.20	URLhaus: malware_download	2026-12-25
 177.86.229.20	Mirai	2026-12-31
+177.86.229.46	URLhaus: malware_download	2026-12-31
 178.104.177.241	Unknown malware	2026-12-14
 178.104.178.3	Unknown malware	2026-12-14
 178.104.222.30	Vidar	2026-12-21
@@ -8113,6 +8304,7 @@
 178.128.157.135	Unknown malware	2026-12-14
 178.128.173.208	Sliver	2026-12-20
 178.128.218.180	Unknown malware	2026-12-27
+178.128.219.165	Unknown Loader	2026-12-31
 178.128.221.22	Drifter	2026-12-14
 178.128.250.45	Potassium	2026-12-17
 178.128.30.75	Unknown malware	2026-12-24
@@ -8132,11 +8324,13 @@
 178.156.242.167	Unknown malware	2026-12-20
 178.16.141.177	Unknown malware	2026-12-23
 178.16.54.109	Phorpiex	2026-12-26
+178.16.54.200	Amadey	2026-12-31
 178.16.55.223	CASTLELOADER	2026-12-29
 178.162.166.6	Unknown malware	2026-12-23
 178.162.210.148	Agent Tesla	2026-12-16
 178.17.240.215	Unknown malware	2026-12-31
 178.17.240.245	Unknown malware	2026-12-15
+178.171.122.16	Unknown malware	2026-12-31
 178.18.130.211	Unknown malware	2026-12-28
 178.18.158.100	Unknown malware	2026-12-14
 178.18.158.103	Unknown malware	2026-12-14
@@ -8162,7 +8356,9 @@
 178.242.29.19	URLhaus: malware_download	2026-12-25
 178.242.29.4	URLhaus: malware_download	2026-12-29
 178.243.164.171	URLhaus: malware_download	2026-12-28
+178.245.129.15	URLhaus: malware_download	2026-12-31
 178.245.130.22	URLhaus: malware_download	2026-12-22
+178.245.131.247	URLhaus: malware_download	2026-12-31
 178.245.132.137	URLhaus: malware_download	2026-12-22
 178.245.135.132	URLhaus: malware_download	2026-12-25
 178.245.135.61	URLhaus: malware_download	2026-12-29
@@ -8177,16 +8373,19 @@
 178.245.167.191	URLhaus: malware_download	2026-12-25
 178.245.169.146	URLhaus: malware_download	2026-12-22
 178.245.169.187	URLhaus: malware_download	2026-12-23
+178.245.171.157	URLhaus: malware_download	2026-12-31
 178.245.171.173	URLhaus: malware_download	2026-12-28
 178.245.195.124	URLhaus: malware_download	2026-12-29
 178.245.197.100	URLhaus: malware_download	2026-12-25
 178.245.198.218	URLhaus: malware_download	2026-12-29
+178.245.199.140	URLhaus: malware_download	2026-12-31
 178.245.201.19	URLhaus: malware_download	2026-12-30
 178.245.221.212	URLhaus: malware_download	2026-12-22
 178.245.225.219	URLhaus: malware_download	2026-12-31
 178.245.232.115	URLhaus: malware_download	2026-12-23
 178.245.235.52	URLhaus: malware_download	2026-12-22
 178.245.235.77	URLhaus: malware_download	2026-12-28
+178.245.236.152	URLhaus: malware_download	2026-12-31
 178.245.237.162	URLhaus: malware_download	2026-12-22
 178.245.237.168	URLhaus: malware_download	2026-12-23
 178.245.239.246	URLhaus: malware_download	2026-12-28
@@ -8245,6 +8444,7 @@
 179.43.139.10	Unknown malware	2026-12-22
 179.43.152.196	AdaptixC2	2026-12-31
 179.43.152.197	Unknown malware	2026-12-29
+179.43.153.146	Unknown malware	2026-12-31
 179.43.153.42	Unknown malware	2026-12-31
 179.43.156.187	Unknown malware	2026-12-31
 179.43.172.100	SnappyClient	2026-12-22
@@ -8274,6 +8474,7 @@
 18.141.181.224	Unknown malware	2026-12-14
 18.141.205.113	Unknown malware	2026-12-30
 18.142.108.227	Unknown malware	2026-12-30
+18.143.140.76	Unknown malware	2026-12-31
 18.143.143.100	Unknown malware	2026-12-31
 18.145.31.69	Unknown malware	2026-12-31
 18.162.126.216	Unknown malware	2026-12-25
@@ -8371,6 +8572,7 @@
 180.191.14.194	Mirai	2026-12-31
 180.191.17.154	Mirai	2026-12-25
 180.191.22.129	Mozi	2026-12-31
+180.191.228.88	URLhaus: malware_download	2026-12-31
 180.191.23.194	Mozi	2026-12-13
 180.191.34.236	Mirai	2026-12-16
 180.191.40.108	Mozi	2026-12-31
@@ -8426,10 +8628,12 @@
 182.113.27.233	Unknown malware	2026-12-20
 182.113.3.133	URLhaus: malware_download	2026-12-18
 182.113.30.95	Mozi	2026-12-31
+182.113.34.164	URLhaus: malware_download	2026-12-31
 182.113.38.223	URLhaus: malware_download	2026-12-17
 182.113.40.208	URLhaus: malware_download	2026-12-19
 182.113.45.162	URLhaus: malware_download	2026-12-21
 182.113.6.61	URLhaus: malware_download	2026-12-29
+182.113.9.127	URLhaus: malware_download	2026-12-31
 182.113.95.14	URLhaus: malware_download	2026-12-19
 182.114.189.11	URLhaus: malware_download	2026-12-22
 182.114.255.155	URLhaus: malware_download	2026-12-17
@@ -8494,6 +8698,7 @@
 182.121.236.65	URLhaus: malware_download	2026-12-17
 182.121.248.25	Mozi	2026-12-18
 182.121.47.73	URLhaus: malware_download	2026-12-17
+182.121.62.165	URLhaus: malware_download	2026-12-31
 182.121.75.128	URLhaus: malware_download	2026-12-22
 182.121.79.203	URLhaus: malware_download	2026-12-26
 182.121.79.96	Unknown malware	2026-12-29
@@ -8505,6 +8710,7 @@
 182.122.172.85	Mozi	2026-12-31
 182.122.193.161	Mirai	2026-12-26
 182.122.232.132	URLhaus: malware_download	2026-12-22
+182.122.233.18	URLhaus: malware_download	2026-12-31
 182.122.237.230	Mozi	2026-12-31
 182.122.240.109	Mirai	2026-12-18
 182.122.251.6	URLhaus: malware_download	2026-12-31
@@ -8533,6 +8739,7 @@
 182.126.113.248	URLhaus: malware_download	2026-12-28
 182.126.114.10	URLhaus: malware_download	2026-12-27
 182.126.114.123	URLhaus: malware_download	2026-12-15
+182.126.116.213	URLhaus: malware_download	2026-12-31
 182.126.117.10	URLhaus: malware_download	2026-12-18
 182.126.117.163	URLhaus: malware_download	2026-12-30
 182.126.119.97	URLhaus: malware_download	2026-12-25
@@ -8613,8 +8820,12 @@
 182.173.199.8	Mozi	2026-12-13
 182.179.200.231	URLhaus: malware_download	2026-12-27
 182.18.82.150	Unknown malware	2026-12-31
+182.190.212.160	Mozi	2026-12-31
+182.190.216.197	Mozi	2026-12-31
 182.190.223.67	Unknown malware	2026-12-30
+182.191.106.107	Unknown malware	2026-12-31
 182.204.158.41	Unknown malware	2026-12-14
+182.233.81.158	Mozi	2026-12-31
 182.237.2.35	Unknown malware	2026-12-14
 182.240.53.126	Mozi	2026-12-20
 182.253.153.25	AsyncRAT	2026-12-21
@@ -8632,10 +8843,12 @@
 182.61.148.201	VShell	2026-12-29
 182.61.150.15	Unknown malware	2026-12-31
 182.61.20.209	Unknown malware	2026-12-31
+182.88.239.196	URLhaus: malware_download	2026-12-31
 182.92.113.13	Meterpreter	2026-12-22
 182.92.120.198	Unknown malware	2026-12-15
 182.92.153.168	Unknown malware	2026-12-25
 182.92.159.78	Unknown malware	2026-12-17
+182.92.175.61	Unknown malware	2026-12-31
 182.92.189.22	VShell	2026-12-15
 182.92.214.128	Unknown malware	2026-12-14
 182.92.60.225	Cobalt Strike	2026-12-31
@@ -8681,6 +8894,7 @@
 183.30.204.14	URLhaus: malware_download	2026-12-27
 183.35.50.165	URLhaus: malware_download	2026-12-15
 183.35.50.237	URLhaus: malware_download	2026-12-20
+183.35.50.4	URLhaus: malware_download	2026-12-31
 183.35.50.80	Mozi	2026-12-31
 183.60.226.2	Unknown malware	2026-12-31
 183.7.146.240	Mozi	2026-12-31
@@ -8704,6 +8918,8 @@
 185.116.88.87	Unknown malware	2026-12-16
 185.116.89.112	Unknown malware	2026-12-23
 185.12.59.118	Cobalt Strike	2026-12-18
+185.122.166.96	Unknown malware	2026-12-31
+185.123.48.43	URLhaus: malware_download	2026-12-31
 185.124.87.26	Prometei	2026-12-13
 185.125.204.85	Unknown malware	2026-12-31
 185.125.50.175	Unknown malware	2026-12-17
@@ -8798,6 +9014,7 @@
 185.194.191.91	Sliver	2026-12-31
 185.194.217.254	PureRAT	2026-12-31
 185.195.66.158	VShell	2026-12-29
+185.196.11.155	Amadey	2026-12-31
 185.196.220.25	Unknown malware	2026-12-31
 185.196.61.7	Unknown malware	2026-12-24
 185.197.250.15	Unknown malware	2026-12-23
@@ -9067,6 +9284,7 @@
 185.225.114.36	Unknown malware	2026-12-23
 185.225.191.232	Unknown malware	2026-12-31
 185.226.172.190	Unknown malware	2026-12-26
+185.226.78.203	Unknown malware	2026-12-31
 185.226.93.100	Unknown malware	2026-12-31
 185.226.93.147	Mirai	2026-12-31
 185.226.93.242	Mirai	2026-12-31
@@ -9154,6 +9372,7 @@
 185.7.214.31	Unknown malware	2026-12-17
 185.7.214.68	Unknown malware	2026-12-15
 185.7.81.183	Unknown malware	2026-12-28
+185.71.216.42	Unknown malware	2026-12-31
 185.71.219.248	Unknown malware	2026-12-15
 185.72.146.97	Evilginx	2026-12-16
 185.79.97.154	Unknown malware	2026-12-18
@@ -9171,6 +9390,8 @@
 185.91.126.141	Remcos	2026-12-16
 185.91.126.199	Unknown malware	2026-12-14
 185.92.183.208	IClickFix	2026-12-14
+185.92.189.71	Unknown malware	2026-12-31
+185.92.189.74	Unknown malware	2026-12-31
 185.92.191.233	Unknown malware	2026-12-14
 185.93.106.247	Unknown malware	2026-12-17
 185.95.156.130	Unknown malware	2026-12-31
@@ -9297,6 +9518,7 @@
 187.124.49.215	Unknown malware	2026-12-14
 187.126.120.90	Cobalt Strike	2026-12-20
 187.126.127.90	Unknown malware	2026-12-20
+187.126.15.99	Unknown malware	2026-12-31
 187.126.16.28	Unknown malware	2026-12-29
 187.126.28.50	Empire Downloader	2026-12-23
 187.126.29.237	Unknown malware	2026-12-20
@@ -9304,6 +9526,7 @@
 187.127.100.30	Unknown malware	2026-12-31
 187.127.114.86	Unknown malware	2026-12-14
 187.127.130.73	Unknown malware	2026-12-31
+187.127.162.147	Unknown malware	2026-12-31
 187.127.164.18	Unknown malware	2026-12-26
 187.127.204.132	Unknown malware	2026-12-30
 187.127.210.169	Unknown malware	2026-12-17
@@ -9378,6 +9601,7 @@
 188.137.239.104	Unknown malware	2026-12-22
 188.137.239.58	Unknown malware	2026-12-22
 188.137.251.83	Unknown malware	2026-12-17
+188.150.237.238	Mozi	2026-12-31
 188.165.130.37	Unknown malware	2026-12-31
 188.165.209.144	Unknown malware	2026-12-21
 188.166.107.244	Drifter	2026-12-14
@@ -9411,6 +9635,7 @@
 188.239.17.93	Unknown malware	2026-12-29
 188.239.19.25	Unknown malware	2026-12-24
 188.240.231.97	VShell	2026-12-28
+188.241.54.166	Unknown malware	2026-12-31
 188.243.44.114	Unknown malware	2026-12-15
 188.244.117.159	Bashlite	2026-12-31
 188.245.202.137	Unknown malware	2026-12-14
@@ -9453,6 +9678,7 @@
 188.56.44.185	URLhaus: malware_download	2026-12-26
 188.56.44.31	URLhaus: malware_download	2026-12-21
 188.56.8.106	URLhaus: malware_download	2026-12-25
+188.59.67.100	URLhaus: malware_download	2026-12-31
 188.59.67.13	URLhaus: malware_download	2026-12-28
 188.68.40.201	Unknown malware	2026-12-17
 188.68.42.159	Unknown malware	2026-12-15
@@ -9471,6 +9697,7 @@
 189.105.57.1	Evilginx	2026-12-20
 189.105.57.237	Unknown malware	2026-12-31
 189.105.64.223	Unknown malware	2026-12-31
+189.105.65.27	Unknown malware	2026-12-31
 189.105.66.121	Unknown malware	2026-12-31
 189.105.67.126	Unknown malware	2026-12-30
 189.105.68.148	Unknown malware	2026-12-31
@@ -9550,6 +9777,7 @@
 190.102.42.20	Unknown malware	2026-12-31
 190.102.43.139	Unknown malware	2026-12-31
 190.103.66.88	URLhaus: malware_download	2026-12-22
+190.103.67.93	URLhaus: malware_download	2026-12-31
 190.103.70.89	URLhaus: malware_download	2026-12-15
 190.103.72.195	URLhaus: malware_download	2026-12-30
 190.109.227.180	URLhaus: malware_download	2026-12-23
@@ -9559,6 +9787,8 @@
 190.109.228.81	Mozi	2026-12-29
 190.109.228.88	Mirai	2026-12-29
 190.109.229.2	Mozi	2026-12-31
+190.109.229.21	Mozi	2026-12-31
+190.109.230.1	Mozi	2026-12-31
 190.109.244.100	URLhaus: malware_download	2026-12-19
 190.109.244.107	URLhaus: malware_download	2026-12-20
 190.109.244.148	Mozi	2026-12-27
@@ -9614,6 +9844,7 @@
 190.111.112.94	Mozi	2026-12-31
 190.115.80.35	Mozi	2026-12-31
 190.123.46.208	Mirai	2026-12-22
+190.138.152.126	URLhaus: malware_download	2026-12-31
 190.14.214.198	URLhaus: malware_download	2026-12-19
 190.142.99.94	Cobalt Strike	2026-12-18
 190.196.253.104	Mozi	2026-12-13
@@ -9649,6 +9880,7 @@
 191.124.3.71	Unknown malware	2026-12-31
 191.124.63.160	Unknown malware	2026-12-31
 191.190.34.170	URLhaus: malware_download	2026-12-29
+191.215.40.86	Unknown malware	2026-12-31
 191.215.45.75	Unknown malware	2026-12-27
 191.215.48.251	Unknown malware	2026-12-27
 191.215.53.58	Unknown malware	2026-12-31
@@ -9672,6 +9904,7 @@
 191.217.250.227	Unknown malware	2026-12-31
 191.217.250.238	URLhaus: malware_download	2026-12-14
 191.217.250.83	Unknown malware	2026-12-31
+191.222.33.142	Unknown malware	2026-12-31
 191.222.35.129	Unknown malware	2026-12-15
 191.222.39.132	Unknown malware	2026-12-31
 191.223.33.119	Quasar RAT	2026-12-25
@@ -9686,7 +9919,9 @@
 191.223.44.14	Unknown malware	2026-12-23
 191.223.44.61	Unknown malware	2026-12-31
 191.223.45.13	Unknown malware	2026-12-31
+191.223.47.39	Unknown malware	2026-12-31
 191.223.47.53	Unknown malware	2026-12-22
+191.223.47.57	Unknown malware	2026-12-31
 191.223.47.58	Unknown malware	2026-12-31
 191.252.219.86	Unknown malware	2026-12-24
 191.37.19.74	Mozi	2026-12-13
@@ -9735,6 +9970,7 @@
 191.40.44.253	Unknown malware	2026-12-25
 191.40.46.23	Unknown malware	2026-12-31
 191.40.46.83	Unknown malware	2026-12-19
+191.40.47.206	Unknown malware	2026-12-31
 191.40.47.77	Unknown malware	2026-12-31
 191.44.64.2	Unknown malware	2026-12-31
 191.45.3.211	Unknown malware	2026-12-31
@@ -9782,6 +10018,8 @@
 192.154.105.245	Unknown malware	2026-12-21
 192.154.248.243	Unknown malware	2026-12-23
 192.158.238.98	Remcos	2026-12-31
+192.159.99.211	Unknown malware	2026-12-31
+192.159.99.227	BTMOB RAT	2026-12-31
 192.162.199.168	Unknown malware	2026-12-25
 192.162.199.170	Potassium	2026-12-19
 192.162.199.184	Potassium	2026-12-19
@@ -9984,6 +10222,7 @@
 192.71.213.33	PureRAT	2026-12-22
 192.81.135.243	Evilginx	2026-12-20
 192.88.180.30	Unknown malware	2026-12-15
+192.88.183.76	Unknown malware	2026-12-31
 192.9.131.139	Remcos	2026-12-20
 192.9.240.227	Unknown malware	2026-12-14
 192.99.149.186	Unknown malware	2026-12-14
@@ -9997,6 +10236,7 @@
 193.111.117.137	Unknown malware	2026-12-17
 193.111.125.77	Unknown malware	2026-12-14
 193.111.204.2	Unknown malware	2026-12-21
+193.111.31.201	Unknown malware	2026-12-31
 193.112.118.52	Unknown malware	2026-12-15
 193.112.172.196	VShell	2026-12-18
 193.112.174.88	Unknown malware	2026-12-13
@@ -10023,6 +10263,7 @@
 193.149.190.226	GammaLoad	2026-12-13
 193.150.145.159	Unknown malware	2026-12-31
 193.151.140.75	Meterpreter	2026-12-31
+193.151.166.114	Unknown malware	2026-12-31
 193.160.32.188	Mirai	2026-12-31
 193.161.193.99	AsyncRAT	2026-12-30
 193.168.195.158	Unknown malware	2026-12-19
@@ -10058,7 +10299,7 @@
 193.24.123.202	DCRat	2026-12-31
 193.24.123.207	Unknown malware	2026-12-31
 193.24.123.8	Unknown malware	2026-12-31
-193.24.209.63	Unknown Loader	2026-12-25
+193.24.209.63	Unknown Loader	2026-12-31
 193.24.210.149	Unknown malware	2026-12-14
 193.24.211.47	Meterpreter	2026-12-31
 193.242.208.67	Unknown malware	2026-12-15
@@ -10093,6 +10334,7 @@
 193.47.62.120	Unknown malware	2026-12-31
 193.47.62.153	Agent Tesla	2026-12-31
 193.47.62.24	Unknown malware	2026-12-29
+193.47.62.31	Unknown malware	2026-12-31
 193.5.251.169	Unknown malware	2026-12-14
 193.53.127.180	Unknown malware	2026-12-20
 193.77.159.106	Quasar RAT	2026-12-27
@@ -10131,6 +10373,7 @@
 194.187.165.253	AdaptixC2	2026-12-20
 194.187.165.44	Sliver	2026-12-20
 194.195.253.59	Sliver	2026-12-31
+194.195.254.181	Unknown malware	2026-12-31
 194.195.87.86	Unknown malware	2026-12-31
 194.195.95.193	Unknown malware	2026-12-31
 194.233.82.167	Unknown malware	2026-12-18
@@ -10279,6 +10522,7 @@
 194.34.254.98	Unknown malware	2026-12-25
 194.34.254.99	Unknown malware	2026-12-26
 194.37.80.213	Unknown malware	2026-12-17
+194.5.250.116	Unknown malware	2026-12-31
 194.5.250.119	Unknown malware	2026-12-31
 194.5.250.126	Unknown malware	2026-12-31
 194.50.235.140	Cobalt Strike	2026-12-18
@@ -10439,6 +10683,7 @@
 196.251.107.73	Unknown malware	2026-12-27
 196.251.121.104	Unknown RAT	2026-12-30
 196.251.121.122	Potassium	2026-12-21
+196.251.121.142	Unknown malware	2026-12-31
 196.251.121.60	PureRAT	2026-12-14
 196.251.122.163	Unknown malware	2026-12-31
 196.251.122.167	Unknown malware	2026-12-30
@@ -10459,6 +10704,7 @@
 196.251.73.58	Unknown Loader	2026-12-16
 196.65.127.88	Mozi	2026-12-14
 196.74.149.31	URLhaus: malware_download	2026-12-26
+196.75.178.238	URLhaus: malware_download	2026-12-31
 196.77.22.254	URLhaus: malware_download	2026-12-31
 197.0.204.19	NjRAT	2026-12-22
 197.158.19.125	Cobalt Strike	2026-12-18
@@ -10766,6 +11012,7 @@
 2.176.97.193	URLhaus: malware_download	2026-12-17
 2.180.226.182	URLhaus: malware_download	2026-12-22
 2.180.244.4	Cobalt Strike	2026-12-18
+2.180.42.63	URLhaus: malware_download	2026-12-31
 2.184.46.165	URLhaus: malware_download	2026-12-15
 2.187.18.196	URLhaus: malware_download	2026-12-19
 2.189.142.13	URLhaus: malware_download	2026-12-16
@@ -10775,6 +11022,7 @@
 2.192.130.15	URLhaus: malware_download	2026-12-22
 2.192.240.70	URLhaus: malware_download	2026-12-16
 2.192.64.178	URLhaus: malware_download	2026-12-28
+2.192.67.161	URLhaus: malware_download	2026-12-31
 2.192.69.38	URLhaus: malware_download	2026-12-21
 2.192.71.240	URLhaus: malware_download	2026-12-22
 2.193.0.177	URLhaus: malware_download	2026-12-22
@@ -10869,6 +11117,7 @@
 2.25.222.230	Unknown malware	2026-12-31
 2.25.235.127	Unknown malware	2026-12-23
 2.25.239.147	Unknown malware	2026-12-31
+2.25.77.181	Unknown malware	2026-12-31
 2.25.82.253	Unknown malware	2026-12-31
 2.25.83.75	Unknown malware	2026-12-17
 2.25.88.50	Unknown malware	2026-12-29
@@ -10944,6 +11193,7 @@
 2.56.127.220	Unknown malware	2026-12-25
 2.56.240.190	Havoc	2026-12-15
 2.56.248.77	Unknown malware	2026-12-15
+2.57.122.121	URLhaus: malware_download	2026-12-31
 2.57.122.123	Unknown malware	2026-12-31
 2.57.122.129	Unknown Loader	2026-12-18
 2.57.122.207	Unknown malware	2026-12-31
@@ -10988,6 +11238,7 @@
 20.16.182.131	Unknown malware	2026-12-17
 20.170.25.167	Unknown malware	2026-12-29
 20.171.121.145	Unknown malware	2026-12-26
+20.175.64.150	Unknown malware	2026-12-31
 20.196.2.46	Unknown malware	2026-12-22
 20.197.178.60	Unknown malware	2026-12-25
 20.198.4.119	Unknown malware	2026-12-23
@@ -11032,6 +11283,7 @@
 20.89.143.14	Unknown malware	2026-12-30
 20.89.145.194	Unknown malware	2026-12-30
 20.94.216.213	Unknown malware	2026-12-26
+20.97.17.76	Unknown malware	2026-12-31
 20.97.238.115	Unknown malware	2026-12-18
 20.97.50.232	Unknown malware	2026-12-31
 200.113.48.210	Unknown malware	2026-12-19
@@ -11075,6 +11327,7 @@
 201.58.134.106	Quasar RAT	2026-12-25
 201.58.140.197	Unknown malware	2026-12-22
 201.58.153.14	Drifter	2026-12-16
+201.58.153.18	Unknown malware	2026-12-31
 201.58.153.45	Unknown malware	2026-12-21
 201.58.181.28	Amadey	2026-12-31
 201.58.225.119	Unknown malware	2026-12-31
@@ -11098,7 +11351,7 @@
 202.140.142.13	Unknown malware	2026-12-16
 202.140.142.182	Unknown malware	2026-12-25
 202.140.142.192	Unknown malware	2026-12-26
-202.141.230.214	Mozi	2026-12-18
+202.141.230.214	Mozi	2026-12-31
 202.146.222.112	Unknown malware	2026-12-31
 202.146.222.138	Unknown malware	2026-12-14
 202.146.222.149	Unknown malware	2026-12-14
@@ -11117,12 +11370,17 @@
 202.162.109.15	Unknown malware	2026-12-20
 202.162.109.36	Unknown malware	2026-12-18
 202.162.109.6	Unknown RAT	2026-12-25
+202.162.109.68	Unknown malware	2026-12-31
 202.162.109.9	Unknown malware	2026-12-18
 202.162.109.95	Unknown malware	2026-12-31
 202.162.99.146	Unknown malware	2026-12-28
 202.163.102.114	Unknown malware	2026-12-30
+202.163.102.169	URLhaus: malware_download	2026-12-31
 202.163.102.182	Mozi	2026-12-31
+202.163.81.129	Mozi	2026-12-31
 202.163.81.133	Unknown malware	2026-12-30
+202.163.81.170	Mozi	2026-12-31
+202.163.81.40	Mozi	2026-12-31
 202.163.81.74	Mozi	2026-12-31
 202.163.81.87	Mozi	2026-12-31
 202.170.75.34	Unknown malware	2026-12-27
@@ -11131,12 +11389,15 @@
 202.182.112.186	Chisel	2026-12-20
 202.47.135.211	Unknown malware	2026-12-16
 202.47.184.194	Aisuru	2026-12-27
+202.47.49.125	Mozi	2026-12-31
 202.47.49.145	Mozi	2026-12-17
 202.47.49.166	Mozi	2026-12-31
+202.47.49.68	Mozi	2026-12-31
 202.47.51.69	Mozi	2026-12-19
 202.47.52.78	Mozi	2026-12-27
 202.47.53.136	Unknown malware	2026-12-31
 202.47.53.62	Unknown malware	2026-12-31
+202.47.54.102	Mozi	2026-12-31
 202.47.54.137	URLhaus: malware_download	2026-12-30
 202.47.54.166	Unknown malware	2026-12-31
 202.47.54.175	Unknown malware	2026-12-31
@@ -11188,6 +11449,7 @@
 202.61.151.20	Unknown malware	2026-12-14
 202.61.151.45	Unknown malware	2026-12-19
 202.61.151.91	Unknown malware	2026-12-18
+202.61.157.139	Unknown malware	2026-12-31
 202.61.157.145	Unknown malware	2026-12-29
 202.61.160.142	Unknown malware	2026-12-26
 202.61.160.146	Unknown malware	2026-12-14
@@ -11208,6 +11470,7 @@
 202.70.139.14	Mozi	2026-12-17
 202.70.139.186	Mozi	2026-12-31
 202.70.139.206	Mozi	2026-12-13
+202.70.139.37	Mozi	2026-12-31
 202.78.173.141	Evilginx	2026-12-31
 202.79.160.146	Unknown Loader	2026-12-25
 202.79.160.149	Unknown Loader	2026-12-25
@@ -11249,9 +11512,11 @@
 202.95.17.140	Unknown malware	2026-12-31
 202.95.17.151	Unknown malware	2026-12-31
 202.95.17.214	Unknown malware	2026-12-29
+202.95.18.82	Unknown malware	2026-12-31
 202.95.19.132	Unknown malware	2026-12-30
 202.95.6.153	Unknown malware	2026-12-20
 203.101.186.131	Mozi	2026-12-13
+203.101.186.9	Mozi	2026-12-31
 203.101.187.14	Mozi	2026-12-25
 203.101.187.5	URLhaus: malware_download	2026-12-20
 203.12.31.194	Unknown malware	2026-12-15
@@ -11287,6 +11552,7 @@
 203.160.54.237	Unknown malware	2026-12-17
 203.160.54.27	Unknown malware	2026-12-30
 203.160.55.132	Unknown malware	2026-12-29
+203.161.32.252	NjRAT	2026-12-31
 203.162.234.40	Sliver	2026-12-20
 203.162.234.47	Sliver	2026-12-31
 203.177.251.31	Mirai	2026-12-22
@@ -11295,6 +11561,7 @@
 203.188.171.171	Unknown malware	2026-12-17
 203.188.231.106	Unknown malware	2026-12-30
 203.189.212.58	Unknown malware	2026-12-13
+203.192.232.74	URLhaus: malware_download	2026-12-31
 203.194.113.6	Unknown RAT	2026-12-31
 203.194.114.54	Unknown malware	2026-12-13
 203.195.198.159	Unknown malware	2026-12-18
@@ -11374,6 +11641,7 @@
 205.166.28.194	Mirai	2026-12-31
 205.172.160.72	Unknown malware	2026-12-14
 205.172.58.65	Unknown malware	2026-12-19
+205.185.121.227	VShell	2026-12-31
 205.186.112.32	Unknown malware	2026-12-30
 205.186.64.114	Unknown malware	2026-12-20
 205.186.64.202	Unknown malware	2026-12-31
@@ -11592,6 +11860,7 @@
 207.148.118.180	Unknown malware	2026-12-18
 207.148.126.21	Unknown malware	2026-12-31
 207.148.18.120	Unknown malware	2026-12-31
+207.148.25.137	Unknown malware	2026-12-31
 207.148.5.68	Unknown malware	2026-12-21
 207.148.65.218	Unknown malware	2026-12-14
 207.148.70.70	Unknown malware	2026-12-28
@@ -11807,6 +12076,7 @@
 208.87.206.86	VShell	2026-12-27
 208.92.93.69	Unknown malware	2026-12-30
 208.98.41.157	Unknown malware	2026-12-31
+208.98.41.158	Unknown malware	2026-12-31
 208.98.41.25	Unknown malware	2026-12-16
 209.126.2.162	Unknown malware	2026-12-18
 209.126.3.15	Unknown malware	2026-12-31
@@ -11881,12 +12151,12 @@
 210.208.106.68	Mirai	2026-12-31
 210.208.110.130	Mirai	2026-12-31
 210.208.110.147	Mozi	2026-12-31
-210.208.110.172	Mirai	2026-12-30
+210.208.110.172	Mozi	2026-12-31
 210.208.110.20	Mirai	2026-12-23
-210.208.110.221	Mozi	2026-12-31
+210.208.110.221	URLhaus: malware_download	2026-12-31
 210.208.110.42	URLhaus: malware_download	2026-12-27
 210.208.110.51	URLhaus: malware_download	2026-12-30
-210.208.111.100	URLhaus: malware_download	2026-12-31
+210.208.111.100	Mozi	2026-12-31
 210.208.111.220	Mozi	2026-12-31
 210.208.111.234	URLhaus: malware_download	2026-12-30
 210.208.111.26	Mirai	2026-12-31
@@ -11914,7 +12184,7 @@
 211.159.223.14	Remcos	2026-12-29
 211.161.227.175	Unknown malware	2026-12-31
 211.161.227.38	Unknown malware	2026-12-23
-211.193.103.120	URLhaus: malware_download	2026-12-29
+211.193.103.120	URLhaus: malware_download	2026-12-31
 211.197.0.39	Remcos	2026-12-18
 211.197.0.54	Remcos	2026-12-15
 211.197.0.98	Remcos	2026-12-16
@@ -11988,6 +12258,7 @@
 213.111.157.184	Unknown malware	2026-12-17
 213.111.157.225	Unknown malware	2026-12-26
 213.111.157.77	Unknown malware	2026-12-17
+213.111.161.112	Unknown malware	2026-12-31
 213.111.161.66	Remcos	2026-12-24
 213.111.165.127	Unknown malware	2026-12-25
 213.111.167.4	Unknown malware	2026-12-31
@@ -12000,6 +12271,7 @@
 213.142.148.88	Quasar RAT	2026-12-16
 213.152.183.83	Unknown malware	2026-12-24
 213.163.194.90	Unknown malware	2026-12-15
+213.165.78.134	Unknown malware	2026-12-31
 213.171.17.168	Unknown malware	2026-12-17
 213.171.17.169	Unknown malware	2026-12-31
 213.176.73.151	SmartLoader	2026-12-17
@@ -12018,6 +12290,7 @@
 213.199.60.127	Unknown malware	2026-12-15
 213.209.135.3	SmartLoader	2026-12-17
 213.209.135.76	Unknown malware	2026-12-25
+213.209.150.166	Amadey	2026-12-31
 213.21.239.17	Unknown malware	2026-12-31
 213.210.35.51	Unknown malware	2026-12-14
 213.210.35.53	Unknown malware	2026-12-14
@@ -12037,6 +12310,7 @@
 213.43.103.223	URLhaus: malware_download	2026-12-25
 213.43.106.185	URLhaus: malware_download	2026-12-25
 213.43.106.216	URLhaus: malware_download	2026-12-22
+213.43.107.78	URLhaus: malware_download	2026-12-31
 213.43.108.237	URLhaus: malware_download	2026-12-23
 213.43.112.217	URLhaus: malware_download	2026-12-24
 213.43.112.56	URLhaus: malware_download	2026-12-24
@@ -12050,6 +12324,7 @@
 213.43.13.166	URLhaus: malware_download	2026-12-31
 213.43.19.143	URLhaus: malware_download	2026-12-24
 213.43.194.202	URLhaus: malware_download	2026-12-30
+213.43.20.157	URLhaus: malware_download	2026-12-31
 213.43.32.225	URLhaus: malware_download	2026-12-28
 213.43.37.197	URLhaus: malware_download	2026-12-21
 213.43.38.129	URLhaus: malware_download	2026-12-30
@@ -12117,7 +12392,7 @@
 216.203.20.217	AsyncRAT	2026-12-17
 216.203.20.219	Unknown RAT	2026-12-31
 216.203.20.65	Unknown malware	2026-12-23
-216.203.21.153	Mirai	2026-12-31
+216.203.21.153	URLhaus: malware_download	2026-12-31
 216.203.21.156	GammaLoad	2026-12-13
 216.203.21.191	AdaptixC2	2026-12-31
 216.22.43.201	Unknown malware	2026-12-14
@@ -12353,13 +12628,14 @@
 218.88.22.6	Unknown malware	2026-12-29
 218.88.23.99	Unknown malware	2026-12-23
 218.90.129.210	Unknown malware	2026-12-18
+219.139.229.197	URLhaus: malware_download	2026-12-31
 219.139.230.7	Unknown malware	2026-12-31
 219.141.206.180	Unknown malware	2026-12-17
 219.141.216.54	Unknown malware	2026-12-24
 219.142.227.203	Remcos	2026-12-28
 219.148.38.26	Unknown malware	2026-12-31
 219.151.149.238	Unknown Loader	2026-12-28
-219.154.188.79	URLhaus: malware_download	2026-12-29
+219.154.188.79	URLhaus: malware_download	2026-12-31
 219.155.14.186	URLhaus: malware_download	2026-12-26
 219.155.194.109	URLhaus: malware_download	2026-12-26
 219.155.197.173	Mozi	2026-12-31
@@ -12380,6 +12656,7 @@
 219.157.156.0	URLhaus: malware_download	2026-12-24
 219.157.17.222	URLhaus: malware_download	2026-12-22
 219.157.19.242	URLhaus: malware_download	2026-12-18
+219.157.212.152	URLhaus: malware_download	2026-12-31
 219.157.240.252	URLhaus: malware_download	2026-12-19
 219.157.245.195	Mozi	2026-12-31
 219.157.247.2	URLhaus: malware_download	2026-12-23
@@ -12393,6 +12670,7 @@
 220.130.251.15	Mozi	2026-12-19
 220.132.148.115	Unknown Loader	2026-12-28
 220.132.178.46	Unknown malware	2026-12-18
+220.132.31.71	URLhaus: malware_download	2026-12-31
 220.133.25.29	Mozi	2026-12-27
 220.152.188.161	Unknown malware	2026-12-31
 220.154.3.48	Unknown malware	2026-12-14
@@ -12404,6 +12682,7 @@
 220.161.172.79	URLhaus: malware_download	2026-12-28
 220.161.173.189	URLhaus: malware_download	2026-12-13
 220.167.103.222	Unknown malware	2026-12-31
+220.168.238.252	URLhaus: malware_download	2026-12-31
 220.170.216.80	Mozi	2026-12-27
 220.180.99.71	Unknown Loader	2026-12-31
 220.184.153.190	Unknown malware	2026-12-20
@@ -12435,7 +12714,7 @@
 221.11.52.130	Mirai	2026-12-31
 221.128.252.135	Unknown malware	2026-12-31
 221.128.252.139	Unknown malware	2026-12-31
-221.128.252.144	Unknown malware	2026-12-29
+221.128.252.144	Unknown malware	2026-12-31
 221.128.252.145	Unknown malware	2026-12-29
 221.128.252.148	Unknown malware	2026-12-31
 221.128.252.149	Unknown malware	2026-12-31
@@ -12466,15 +12745,20 @@
 221.14.53.53	Mozi	2026-12-13
 221.14.85.145	Mozi	2026-12-23
 221.15.10.228	URLhaus: malware_download	2026-12-27
+221.15.12.137	Mozi	2026-12-31
 221.15.12.19	URLhaus: malware_download	2026-12-15
 221.15.13.174	URLhaus: malware_download	2026-12-29
+221.15.13.84	URLhaus: malware_download	2026-12-31
 221.15.13.85	Mozi	2026-12-23
 221.15.179.110	URLhaus: malware_download	2026-12-15
+221.15.186.148	URLhaus: malware_download	2026-12-31
 221.15.188.23	URLhaus: malware_download	2026-12-27
 221.15.189.159	URLhaus: malware_download	2026-12-17
 221.15.191.203	Mozi	2026-12-24
 221.15.194.121	Mozi	2026-12-21
 221.15.224.213	URLhaus: malware_download	2026-12-28
+221.15.23.98	URLhaus: malware_download	2026-12-31
+221.15.253.245	URLhaus: malware_download	2026-12-31
 221.15.5.218	URLhaus: malware_download	2026-12-21
 221.15.8.237	URLhaus: malware_download	2026-12-31
 221.155.46.238	URLhaus: malware_download	2026-12-19
@@ -12501,6 +12785,7 @@
 221.227.68.197	Unknown malware	2026-12-14
 221.3.204.108	Unknown malware	2026-12-15
 222.127.154.221	URLhaus: malware_download	2026-12-27
+222.127.156.101	URLhaus: malware_download	2026-12-31
 222.127.158.71	Mirai	2026-12-25
 222.127.170.183	URLhaus: malware_download	2026-12-22
 222.127.171.38	Mirai	2026-12-31
@@ -12512,19 +12797,20 @@
 222.127.49.161	Mirai	2026-12-21
 222.127.50.108	URLhaus: malware_download	2026-12-21
 222.127.52.229	URLhaus: malware_download	2026-12-16
-222.127.53.189	URLhaus: malware_download	2026-12-29
+222.127.53.189	Mozi	2026-12-31
 222.127.54.84	URLhaus: malware_download	2026-12-16
 222.127.55.224	Mozi	2026-12-31
 222.127.55.82	URLhaus: malware_download	2026-12-21
 222.127.63.144	URLhaus: malware_download	2026-12-19
 222.127.63.213	URLhaus: malware_download	2026-12-19
 222.127.63.230	Mozi	2026-12-13
-222.127.76.16	Mozi	2026-12-31
+222.127.76.16	URLhaus: malware_download	2026-12-31
 222.127.76.238	Mozi	2026-12-31
 222.132.254.91	Mozi	2026-12-31
 222.134.163.213	URLhaus: malware_download	2026-12-14
 222.134.163.238	URLhaus: malware_download	2026-12-17
 222.134.163.86	URLhaus: malware_download	2026-12-20
+222.134.172.208	Mozi	2026-12-31
 222.134.173.32	Mozi	2026-12-21
 222.135.223.7	URLhaus: malware_download	2026-12-27
 222.136.147.247	URLhaus: malware_download	2026-12-19
@@ -12534,9 +12820,11 @@
 222.136.79.133	URLhaus: malware_download	2026-12-31
 222.137.107.171	URLhaus: malware_download	2026-12-30
 222.137.112.167	Mozi	2026-12-20
+222.137.112.247	Mozi	2026-12-31
 222.137.144.134	Mozi	2026-12-31
 222.137.144.228	Mozi	2026-12-31
 222.137.144.32	URLhaus: malware_download	2026-12-18
+222.137.147.193	URLhaus: malware_download	2026-12-31
 222.137.147.71	URLhaus: malware_download	2026-12-15
 222.137.156.145	URLhaus: malware_download	2026-12-31
 222.137.156.92	URLhaus: malware_download	2026-12-27
@@ -12570,8 +12858,10 @@
 222.139.107.151	URLhaus: malware_download	2026-12-26
 222.139.118.224	Mozi	2026-12-31
 222.139.147.196	Unknown malware	2026-12-14
+222.139.193.139	URLhaus: malware_download	2026-12-31
 222.139.33.107	URLhaus: malware_download	2026-12-17
 222.139.36.236	URLhaus: malware_download	2026-12-31
+222.139.40.76	URLhaus: malware_download	2026-12-31
 222.139.42.112	URLhaus: malware_download	2026-12-18
 222.139.84.76	URLhaus: malware_download	2026-12-30
 222.139.88.45	Mozi	2026-12-13
@@ -12579,6 +12869,9 @@
 222.140.185.28	Mozi	2026-12-26
 222.140.193.102	URLhaus: malware_download	2026-12-29
 222.140.196.231	URLhaus: malware_download	2026-12-14
+222.140.2.53	URLhaus: malware_download	2026-12-31
+222.140.219.89	Mozi	2026-12-31
+222.141.103.236	URLhaus: malware_download	2026-12-31
 222.141.106.50	URLhaus: malware_download	2026-12-18
 222.141.112.219	URLhaus: malware_download	2026-12-22
 222.141.113.13	URLhaus: malware_download	2026-12-22
@@ -12620,7 +12913,7 @@
 222.220.145.189	Mozi	2026-12-31
 222.220.145.224	URLhaus: malware_download	2026-12-28
 222.223.84.249	Unknown malware	2026-12-31
-222.243.95.50	URLhaus: malware_download	2026-12-30
+222.243.95.50	URLhaus: malware_download	2026-12-31
 222.252.41.50	Unknown malware	2026-12-14
 222.255.184.131	PureRAT	2026-12-24
 222.92.142.227	Unknown malware	2026-12-22
@@ -12630,9 +12923,11 @@
 223.113.41.65	Unknown malware	2026-12-27
 223.113.43.63	Unknown malware	2026-12-13
 223.123.125.32	Mozi	2026-12-13
+223.123.34.10	Mozi	2026-12-31
 223.123.34.111	Mozi	2026-12-23
 223.123.34.125	Mozi	2026-12-13
 223.123.34.13	Mozi	2026-12-25
+223.123.34.132	Mozi	2026-12-31
 223.123.34.138	URLhaus: malware_download	2026-12-17
 223.123.34.154	Mozi	2026-12-31
 223.123.34.156	Mozi	2026-12-31
@@ -12641,8 +12936,10 @@
 223.123.34.187	Unknown malware	2026-12-31
 223.123.34.201	URLhaus: malware_download	2026-12-19
 223.123.34.216	Mozi	2026-12-30
+223.123.34.246	Mozi	2026-12-31
 223.123.34.27	URLhaus: malware_download	2026-12-30
 223.123.34.38	URLhaus: malware_download	2026-12-17
+223.123.34.44	URLhaus: malware_download	2026-12-31
 223.123.34.47	Mozi	2026-12-26
 223.123.34.61	Unknown malware	2026-12-30
 223.123.34.69	Mozi	2026-12-31
@@ -12650,26 +12947,37 @@
 223.123.34.83	Mozi	2026-12-29
 223.123.35.127	Mozi	2026-12-31
 223.123.38.37	Mozi	2026-12-13
+223.123.42.236	Mozi	2026-12-31
 223.123.43.0	Mozi	2026-12-13
 223.123.44.117	Mozi	2026-12-13
+223.123.47.130	Mozi	2026-12-31
 223.123.47.153	Unknown malware	2026-12-31
 223.123.47.159	Mozi	2026-12-16
 223.123.47.191	Mozi	2026-12-20
+223.123.47.200	Mozi	2026-12-31
 223.123.47.217	Mozi	2026-12-21
 223.123.47.239	Unknown malware	2026-12-30
+223.123.47.47	Mozi	2026-12-31
 223.123.70.206	Mozi	2026-12-19
+223.123.70.44	Mozi	2026-12-31
 223.123.70.64	Mozi	2026-12-31
+223.123.71.163	Mozi	2026-12-31
 223.123.71.34	URLhaus: malware_download	2026-12-31
+223.123.71.38	Mozi	2026-12-31
 223.123.72.167	Mozi	2026-12-25
+223.123.72.248	Mozi	2026-12-31
 223.123.72.29	URLhaus: malware_download	2026-12-22
 223.123.72.94	Mozi	2026-12-13
+223.123.73.212	Mozi	2026-12-31
 223.123.73.223	Mozi	2026-12-25
 223.130.139.50	Unknown malware	2026-12-31
 223.130.153.155	Unknown malware	2026-12-14
 223.151.251.20	URLhaus: malware_download	2026-12-21
+223.151.76.239	URLhaus: malware_download	2026-12-31
 223.18.100.20	Unknown malware	2026-12-30
 223.206.139.184	Mirai	2026-12-17
 223.212.35.226	URLhaus: malware_download	2026-12-31
+223.220.128.32	URLhaus: malware_download	2026-12-31
 223.254.132.188	Unknown malware	2026-12-20
 223.254.135.137	Unknown malware	2026-12-14
 223.26.62.115	Unknown malware	2026-12-20
@@ -12736,6 +13044,7 @@
 23.167.252.201	Unknown malware	2026-12-31
 23.171.177.175	PureRAT	2026-12-31
 23.172.120.248	Unknown malware	2026-12-19
+23.182.128.26	Unknown malware	2026-12-31
 23.182.128.49	Unknown malware	2026-12-18
 23.183.56.119	Unknown malware	2026-12-18
 23.184.48.236	XMRIG	2026-12-30
@@ -13058,6 +13367,7 @@
 27.124.6.41	Unknown malware	2026-12-26
 27.124.6.50	Unknown malware	2026-12-25
 27.124.7.109	Unknown malware	2026-12-25
+27.124.7.95	Unknown malware	2026-12-31
 27.13.124.21	URLhaus: malware_download	2026-12-27
 27.13.124.92	URLhaus: malware_download	2026-12-27
 27.15.130.107	Mirai	2026-12-17
@@ -13106,6 +13416,7 @@
 27.21.29.85	Mirai	2026-12-31
 27.210.238.133	URLhaus: malware_download	2026-12-17
 27.210.84.170	URLhaus: malware_download	2026-12-18
+27.214.122.19	URLhaus: malware_download	2026-12-31
 27.215.120.242	Mozi	2026-12-13
 27.215.120.54	URLhaus: malware_download	2026-12-28
 27.215.122.143	URLhaus: malware_download	2026-12-31
@@ -13121,6 +13432,7 @@
 27.215.183.126	URLhaus: malware_download	2026-12-17
 27.215.208.198	Mirai	2026-12-16
 27.215.209.227	URLhaus: malware_download	2026-12-20
+27.215.211.238	URLhaus: malware_download	2026-12-31
 27.215.212.63	URLhaus: malware_download	2026-12-23
 27.215.215.133	Mozi	2026-12-26
 27.215.215.9	URLhaus: malware_download	2026-12-22
@@ -13131,12 +13443,13 @@
 27.215.54.229	URLhaus: malware_download	2026-12-26
 27.215.55.145	URLhaus: malware_download	2026-12-29
 27.215.81.147	URLhaus: malware_download	2026-12-19
-27.215.81.230	URLhaus: malware_download	2026-12-30
+27.215.81.230	URLhaus: malware_download	2026-12-31
 27.215.83.100	URLhaus: malware_download	2026-12-17
 27.215.86.141	URLhaus: malware_download	2026-12-31
 27.215.87.122	URLhaus: malware_download	2026-12-16
 27.216.44.123	URLhaus: malware_download	2026-12-21
 27.219.235.168	URLhaus: malware_download	2026-12-20
+27.219.46.233	Mozi	2026-12-31
 27.220.209.24	Mozi	2026-12-23
 27.220.93.169	URLhaus: malware_download	2026-12-19
 27.221.241.110	URLhaus: malware_download	2026-12-19
@@ -13159,7 +13472,7 @@
 27.37.228.111	URLhaus: malware_download	2026-12-20
 27.37.228.231	URLhaus: malware_download	2026-12-21
 27.37.228.58	Mirai	2026-12-16
-27.37.229.166	Mozi	2026-12-31
+27.37.229.166	URLhaus: malware_download	2026-12-31
 27.37.229.83	URLhaus: malware_download	2026-12-27
 27.37.230.101	URLhaus: malware_download	2026-12-31
 27.37.230.64	URLhaus: malware_download	2026-12-25
@@ -13224,6 +13537,7 @@
 3.229.181.84	Unknown malware	2026-12-29
 3.234.136.4	Cobalt Strike	2026-12-23
 3.236.185.68	Havoc	2026-12-31
+3.239.221.184	Unknown malware	2026-12-31
 3.24.217.236	Unknown malware	2026-12-31
 3.249.72.182	Unknown Loader	2026-12-31
 3.25.140.32	Unknown malware	2026-12-31
@@ -13254,6 +13568,7 @@
 3.92.145.66	Unknown malware	2026-12-16
 3.93.73.224	Unknown malware	2026-12-31
 31.0.204.47	Hajime	2026-12-31
+31.129.2.134	URLhaus: malware_download	2026-12-31
 31.13.190.2	Unknown malware	2026-12-27
 31.132.61.196	Unknown malware	2026-12-17
 31.133.102.215	Unknown malware	2026-12-22
@@ -13364,6 +13679,7 @@
 31.70.143.63	Unknown malware	2026-12-13
 31.70.151.166	Unknown malware	2026-12-15
 31.76.10.136	Unknown malware	2026-12-20
+31.76.100.129	URLhaus: malware_download	2026-12-31
 31.76.102.165	Unknown malware	2026-12-20
 31.76.102.197	Unknown malware	2026-12-31
 31.76.114.28	Unknown malware	2026-12-19
@@ -13396,6 +13712,7 @@
 31.77.11.118	Unknown malware	2026-12-31
 31.77.11.15	Unknown malware	2026-12-13
 31.77.116.152	Hook	2026-12-26
+31.77.116.41	URLhaus: malware_download	2026-12-31
 31.77.12.116	Unknown malware	2026-12-20
 31.77.124.162	Unknown malware	2026-12-31
 31.77.124.186	Stadia	2026-12-25
@@ -13419,6 +13736,7 @@
 31.77.220.152	Unknown malware	2026-12-14
 31.77.220.57	Potassium	2026-12-19
 31.77.220.62	Unknown malware	2026-12-14
+31.77.229.116	PureRAT	2026-12-31
 31.77.229.67	Meterpreter	2026-12-24
 31.77.251.39	Unknown malware	2026-12-15
 31.77.28.94	AdaptixC2	2026-12-20
@@ -13517,6 +13835,7 @@
 34.67.4.255	Unknown malware	2026-12-31
 34.69.217.106	Unknown malware	2026-12-14
 34.70.205.211	Unknown malware	2026-12-20
+34.71.72.145	Unknown malware	2026-12-31
 34.76.205.124	AsyncRAT	2026-12-25
 34.78.221.76	Cobalt Strike	2026-12-18
 34.80.207.89	Unknown malware	2026-12-21
@@ -13587,6 +13906,7 @@
 35.74.108.1	Brute Ratel C4	2026-12-28
 35.76.31.81	Unknown malware	2026-12-31
 35.78.253.222	Unknown malware	2026-12-17
+35.79.220.254	Unknown malware	2026-12-31
 35.87.62.4	Unknown malware	2026-12-24
 35.91.159.2	Unknown malware	2026-12-15
 36.100.227.44	URLhaus: malware_download	2026-12-19
@@ -13613,6 +13933,7 @@
 36.248.224.102	Unknown malware	2026-12-15
 36.248.225.0	Unknown malware	2026-12-19
 36.248.232.247	Unknown malware	2026-12-15
+36.251.157.29	URLhaus: malware_download	2026-12-31
 36.251.66.47	Unknown malware	2026-12-20
 36.255.123.74	Unknown malware	2026-12-31
 36.255.33.118	Mozi	2026-12-21
@@ -13624,7 +13945,7 @@
 36.32.74.100	Mirai	2026-12-24
 36.35.153.3	Unknown malware	2026-12-14
 36.46.66.227	Unknown malware	2026-12-18
-36.49.26.251	URLhaus: malware_download	2026-12-21
+36.49.26.251	Mozi	2026-12-31
 36.49.26.72	Mozi	2026-12-31
 36.50.177.178	AsyncRAT	2026-12-31
 36.50.26.218	Unknown malware	2026-12-14
@@ -13634,6 +13955,7 @@
 36.89.252.178	Mozi	2026-12-31
 36.93.147.195	Cobalt Strike	2026-12-24
 36.95.133.42	Unknown malware	2026-12-31
+36.95.205.37	Unknown malware	2026-12-31
 37.114.32.55	Unknown malware	2026-12-31
 37.12.60.129	URLhaus: malware_download	2026-12-30
 37.120.234.22	Unknown Loader	2026-12-31
@@ -13663,7 +13985,9 @@
 37.27.55.222	PureRAT	2026-12-31
 37.27.61.56	Unknown malware	2026-12-20
 37.27.66.212	Coinminer	2026-12-25
+37.38.123.226	URLhaus: malware_download	2026-12-31
 37.38.26.114	URLhaus: malware_download	2026-12-31
+37.38.37.183	URLhaus: malware_download	2026-12-31
 37.48.190.90	URLhaus: malware_download	2026-12-19
 37.49.229.65	Mirai	2026-12-21
 37.59.57.34	Unknown malware	2026-12-31
@@ -13785,6 +14109,7 @@
 38.11.223.53	Unknown malware	2026-12-31
 38.11.223.57	Unknown malware	2026-12-31
 38.11.223.60	Unknown malware	2026-12-31
+38.114.92.147	Unknown malware	2026-12-31
 38.114.92.148	Unknown malware	2026-12-15
 38.114.94.179	Unknown malware	2026-12-19
 38.114.95.188	Unknown malware	2026-12-31
@@ -13861,7 +14186,7 @@
 38.207.180.131	Unknown malware	2026-12-23
 38.207.180.133	Unknown malware	2026-12-25
 38.207.180.134	Unknown malware	2026-12-26
-38.21.70.57	URLhaus: malware_download	2026-12-24
+38.21.70.57	Mirai	2026-12-31
 38.22.234.215	Unknown malware	2026-12-31
 38.22.235.46	Unknown malware	2026-12-17
 38.22.89.165	Unknown malware	2026-12-31
@@ -13883,6 +14208,7 @@
 38.242.243.38	Unknown malware	2026-12-22
 38.242.248.184	Unknown malware	2026-12-29
 38.242.253.63	Unknown malware	2026-12-31
+38.244.198.160	Sliver	2026-12-31
 38.244.38.61	Unknown malware	2026-12-31
 38.244.44.59	Unknown malware	2026-12-14
 38.244.5.35	Unknown malware	2026-12-27
@@ -13903,6 +14229,7 @@
 38.39.24.173	Unknown malware	2026-12-27
 38.39.24.7	Unknown malware	2026-12-31
 38.39.24.95	Unknown malware	2026-12-31
+38.39.26.45	AdaptixC2	2026-12-31
 38.39.26.98	Unknown malware	2026-12-31
 38.43.89.158	Unknown malware	2026-12-31
 38.43.93.88	Unknown malware	2026-12-31
@@ -13917,6 +14244,7 @@
 38.45.126.132	Unknown malware	2026-12-31
 38.45.126.133	Unknown malware	2026-12-31
 38.45.126.134	Unknown malware	2026-12-31
+38.45.18.173	Unknown malware	2026-12-31
 38.45.236.102	Unknown malware	2026-12-31
 38.45.236.148	Unknown malware	2026-12-31
 38.45.236.78	Unknown malware	2026-12-31
@@ -13989,6 +14317,7 @@
 38.60.176.116	Unknown malware	2026-12-31
 38.60.179.80	Unknown malware	2026-12-20
 38.60.191.196	Unknown malware	2026-12-21
+38.60.193.249	Unknown malware	2026-12-31
 38.60.195.79	Unknown malware	2026-12-25
 38.60.195.98	Unknown malware	2026-12-31
 38.60.197.71	Unknown malware	2026-12-29
@@ -14013,7 +14342,7 @@
 38.60.250.101	Unknown malware	2026-12-14
 38.60.251.108	Unknown malware	2026-12-31
 38.60.91.123	Sliver	2026-12-23
-38.60.91.248	URLhaus: malware_download	2026-12-31
+38.60.91.248	Unknown RAT	2026-12-31
 38.64.57.216	Unknown malware	2026-12-19
 38.64.61.85	Unknown malware	2026-12-17
 38.75.222.194	Unknown malware	2026-12-31
@@ -14094,6 +14423,7 @@
 39.100.92.17	AdaptixC2	2026-12-31
 39.104.51.61	VShell	2026-12-18
 39.104.54.136	Unknown malware	2026-12-15
+39.104.88.255	Unknown malware	2026-12-31
 39.105.24.153	Unknown malware	2026-12-31
 39.105.40.240	VShell	2026-12-24
 39.105.50.95	Unknown malware	2026-12-31
@@ -14143,6 +14473,7 @@
 39.109.59.38	Unknown malware	2026-12-19
 39.109.60.240	Unknown malware	2026-12-28
 39.109.61.141	Unknown malware	2026-12-18
+39.109.62.207	Unknown malware	2026-12-31
 39.109.63.233	Unknown malware	2026-12-17
 39.110.176.191	Unknown malware	2026-12-23
 39.153.157.25	Unknown malware	2026-12-13
@@ -14183,6 +14514,7 @@
 39.79.248.149	Mozi	2026-12-29
 39.81.191.136	Mozi	2026-12-23
 39.81.225.29	URLhaus: malware_download	2026-12-22
+39.81.35.235	Mozi	2026-12-31
 39.81.39.148	URLhaus: malware_download	2026-12-26
 39.82.101.153	URLhaus: malware_download	2026-12-13
 39.82.84.56	URLhaus: malware_download	2026-12-18
@@ -14264,7 +14596,7 @@
 41.74.122.104	URLhaus: malware_download	2026-12-28
 41.74.122.146	URLhaus: malware_download	2026-12-31
 41.74.122.151	URLhaus: malware_download	2026-12-22
-41.74.122.153	URLhaus: malware_download	2026-12-30
+41.74.122.153	URLhaus: malware_download	2026-12-31
 41.74.122.228	URLhaus: malware_download	2026-12-25
 41.74.123.154	URLhaus: malware_download	2026-12-23
 42.112.147.51	URLhaus: malware_download	2026-12-21
@@ -14282,11 +14614,13 @@
 42.120.16.69	Sliver	2026-12-25
 42.120.61.220	Unknown malware	2026-12-24
 42.121.115.145	Unknown malware	2026-12-31
+42.121.223.74	AdaptixC2	2026-12-31
 42.123.123.238	Unknown malware	2026-12-14
 42.177.31.166	Mirai	2026-12-15
 42.178.153.28	Unknown malware	2026-12-26
 42.178.168.195	URLhaus: malware_download	2026-12-19
 42.178.21.237	URLhaus: malware_download	2026-12-17
+42.192.103.58	VShell	2026-12-31
 42.192.104.216	Unknown malware	2026-12-20
 42.192.114.45	Unknown malware	2026-12-15
 42.192.115.193	Unknown malware	2026-12-23
@@ -14309,10 +14643,12 @@
 42.194.182.215	Unknown malware	2026-12-17
 42.194.200.218	Unknown malware	2026-12-13
 42.194.242.38	Unknown malware	2026-12-14
+42.194.249.69	VShell	2026-12-31
 42.194.250.212	Unknown malware	2026-12-28
 42.203.68.72	Mozi	2026-12-13
 42.224.0.237	URLhaus: malware_download	2026-12-22
 42.224.102.114	URLhaus: malware_download	2026-12-20
+42.224.12.75	URLhaus: malware_download	2026-12-31
 42.224.120.228	URLhaus: malware_download	2026-12-18
 42.224.150.226	Mozi	2026-12-23
 42.224.171.92	URLhaus: malware_download	2026-12-15
@@ -14371,11 +14707,13 @@
 42.231.89.161	URLhaus: malware_download	2026-12-28
 42.231.90.61	URLhaus: malware_download	2026-12-19
 42.231.92.114	URLhaus: malware_download	2026-12-17
+42.231.94.229	URLhaus: malware_download	2026-12-31
 42.232.65.228	URLhaus: malware_download	2026-12-31
 42.232.84.231	Mozi	2026-12-31
 42.233.104.22	URLhaus: malware_download	2026-12-23
 42.234.101.235	Mozi	2026-12-20
 42.234.116.122	URLhaus: malware_download	2026-12-21
+42.234.150.137	URLhaus: malware_download	2026-12-31
 42.234.217.218	URLhaus: malware_download	2026-12-22
 42.234.218.129	URLhaus: malware_download	2026-12-22
 42.234.233.20	Mozi	2026-12-30
@@ -14394,6 +14732,7 @@
 42.235.75.213	URLhaus: malware_download	2026-12-29
 42.235.81.76	URLhaus: malware_download	2026-12-29
 42.235.84.93	URLhaus: malware_download	2026-12-19
+42.235.87.226	URLhaus: malware_download	2026-12-31
 42.235.92.104	Mozi	2026-12-18
 42.235.92.120	URLhaus: malware_download	2026-12-21
 42.235.92.227	URLhaus: malware_download	2026-12-22
@@ -14436,6 +14775,7 @@
 43.100.48.39	Unknown malware	2026-12-15
 43.103.2.162	Unknown malware	2026-12-22
 43.103.2.249	Unknown malware	2026-12-24
+43.103.36.111	Unknown malware	2026-12-31
 43.103.36.121	Cobalt Strike	2026-12-31
 43.103.52.10	Unknown malware	2026-12-18
 43.103.7.240	Unknown malware	2026-12-18
@@ -15015,6 +15355,7 @@
 43.114.188.173	Unknown malware	2026-12-27
 43.114.188.210	Unknown malware	2026-12-31
 43.124.34.22	Unknown malware	2026-12-23
+43.128.104.248	Unknown malware	2026-12-31
 43.128.132.107	Unknown malware	2026-12-25
 43.128.144.49	Unknown malware	2026-12-14
 43.128.144.83	Unknown malware	2026-12-18
@@ -15108,6 +15449,7 @@
 43.130.244.192	Unknown malware	2026-12-17
 43.130.244.24	Unknown malware	2026-12-17
 43.130.245.143	Unknown malware	2026-12-31
+43.130.248.217	Unknown malware	2026-12-31
 43.130.251.243	Unknown malware	2026-12-17
 43.130.27.182	Unknown malware	2026-12-15
 43.130.33.174	Unknown malware	2026-12-14
@@ -15319,6 +15661,7 @@
 43.139.188.214	Unknown malware	2026-12-17
 43.139.233.230	Unknown malware	2026-12-20
 43.139.243.5	Unknown malware	2026-12-17
+43.139.46.76	VShell	2026-12-31
 43.139.62.129	Unknown malware	2026-12-18
 43.139.8.244	Unknown malware	2026-12-17
 43.142.10.170	Unknown malware	2026-12-29
@@ -15345,6 +15688,7 @@
 43.142.27.197	Unknown malware	2026-12-19
 43.142.42.83	Unknown malware	2026-12-31
 43.142.57.171	Unknown malware	2026-12-15
+43.142.60.198	Unknown malware	2026-12-31
 43.142.64.3	Unknown malware	2026-12-31
 43.142.64.73	Unknown malware	2026-12-18
 43.142.69.93	Unknown malware	2026-12-13
@@ -15397,6 +15741,7 @@
 43.152.241.162	Unknown malware	2026-12-17
 43.152.241.19	Unknown malware	2026-12-17
 43.152.242.62	Unknown malware	2026-12-17
+43.152.244.167	Unknown malware	2026-12-31
 43.152.245.138	Unknown malware	2026-12-17
 43.152.245.164	Unknown malware	2026-12-17
 43.152.247.142	Unknown malware	2026-12-14
@@ -15412,6 +15757,7 @@
 43.153.118.75	VShell	2026-12-18
 43.153.12.27	Unknown malware	2026-12-17
 43.153.132.14	Unknown malware	2026-12-14
+43.153.139.20	Unknown malware	2026-12-31
 43.153.141.156	Unknown malware	2026-12-18
 43.153.142.170	Unknown malware	2026-12-17
 43.153.142.206	Unknown malware	2026-12-17
@@ -15443,6 +15789,8 @@
 43.153.34.52	Unknown malware	2026-12-17
 43.153.36.213	Unknown malware	2026-12-17
 43.153.37.163	Unknown malware	2026-12-17
+43.153.46.74	Unknown malware	2026-12-31
+43.153.48.191	Unknown malware	2026-12-31
 43.153.5.64	Unknown malware	2026-12-18
 43.153.53.215	Unknown malware	2026-12-16
 43.153.53.43	Unknown malware	2026-12-18
@@ -15537,6 +15885,7 @@
 43.156.240.118	Unknown malware	2026-12-15
 43.156.243.103	Unknown malware	2026-12-15
 43.156.243.34	Unknown malware	2026-12-18
+43.156.246.190	Unknown malware	2026-12-31
 43.156.44.147	Unknown malware	2026-12-31
 43.156.45.99	Unknown malware	2026-12-13
 43.156.46.135	Unknown malware	2026-12-13
@@ -15544,6 +15893,7 @@
 43.156.56.198	Unknown malware	2026-12-17
 43.156.57.5	Unknown malware	2026-12-20
 43.156.59.176	Unknown malware	2026-12-31
+43.156.60.108	Unknown malware	2026-12-31
 43.156.65.64	Unknown malware	2026-12-24
 43.156.66.31	Unknown malware	2026-12-17
 43.156.74.80	Unknown malware	2026-12-17
@@ -15668,6 +16018,7 @@
 43.157.96.134	Unknown malware	2026-12-17
 43.158.90.206	Unknown malware	2026-12-17
 43.159.144.26	Unknown malware	2026-12-31
+43.159.170.56	Unknown malware	2026-12-31
 43.159.195.121	Unknown malware	2026-12-18
 43.159.227.131	Unknown malware	2026-12-14
 43.159.51.16	Unknown malware	2026-12-20
@@ -15912,6 +16263,7 @@
 43.167.235.101	Unknown malware	2026-12-16
 43.167.237.75	Unknown malware	2026-12-15
 43.167.238.129	Unknown malware	2026-12-19
+43.167.246.195	URLhaus: malware_download	2026-12-31
 43.167.25.135	Unknown malware	2026-12-14
 43.167.26.147	Unknown malware	2026-12-13
 43.167.28.169	Unknown malware	2026-12-17
@@ -16049,6 +16401,7 @@
 43.173.90.123	AdaptixC2	2026-12-31
 43.198.77.108	Unknown malware	2026-12-31
 43.199.156.125	Unknown malware	2026-12-31
+43.199.195.16	Unknown malware	2026-12-31
 43.199.34.83	Unknown malware	2026-12-31
 43.199.72.229	Unknown malware	2026-12-15
 43.201.149.169	Unknown malware	2026-12-31
@@ -16102,6 +16455,7 @@
 43.229.114.206	Unknown malware	2026-12-28
 43.229.72.34	Mirai	2026-12-31
 43.230.207.194	Unknown malware	2026-12-17
+43.231.249.169	Unknown malware	2026-12-31
 43.240.221.28	Unknown malware	2026-12-31
 43.240.222.129	Unknown malware	2026-12-31
 43.240.223.126	Meterpreter	2026-12-18
@@ -16148,6 +16502,7 @@
 43.251.224.50	Unknown malware	2026-12-18
 43.251.224.65	Unknown malware	2026-12-31
 43.251.227.196	Unknown malware	2026-12-30
+43.252.174.46	Unknown malware	2026-12-31
 43.252.174.47	Unknown malware	2026-12-31
 43.252.174.48	Unknown malware	2026-12-31
 43.252.231.125	Unknown malware	2026-12-31
@@ -16384,6 +16739,7 @@
 45.141.215.189	Unknown malware	2026-12-31
 45.141.215.238	Unknown malware	2026-12-24
 45.141.232.52	URLhaus: malware_download	2026-12-26
+45.141.233.196	Amadey	2026-12-31
 45.141.235.105	Tsundere	2026-12-31
 45.141.235.212	Unknown malware	2026-12-28
 45.141.235.34	Sliver	2026-12-23
@@ -16391,6 +16747,7 @@
 45.142.114.86	Unknown malware	2026-12-14
 45.142.142.93	Havoc	2026-12-31
 45.142.201.175	Sliver	2026-12-18
+45.142.30.35	BTMOB RAT	2026-12-31
 45.142.31.93	Sliver	2026-12-31
 45.143.166.48	Cobalt Strike	2026-12-17
 45.143.200.223	AdaptixC2	2026-12-21
@@ -16598,6 +16955,7 @@
 45.195.8.100	Unknown malware	2026-12-31
 45.195.8.136	Unknown malware	2026-12-31
 45.195.8.80	Quasar RAT	2026-12-31
+45.195.9.128	Unknown malware	2026-12-31
 45.195.90.229	Unknown malware	2026-12-30
 45.196.196.228	Unknown malware	2026-12-31
 45.197.12.144	Unknown malware	2026-12-21
@@ -16643,6 +17001,7 @@
 45.199.191.60	Unknown malware	2026-12-31
 45.199.191.76	Unknown malware	2026-12-31
 45.200.49.151	ValleyRAT	2026-12-30
+45.200.49.91	Unknown malware	2026-12-31
 45.201.216.109	Unknown malware	2026-12-27
 45.201.216.136	Unknown malware	2026-12-24
 45.201.216.16	Unknown malware	2026-12-31
@@ -16858,6 +17217,7 @@
 45.221.118.46	Cobalt Strike	2026-12-18
 45.221.118.62	Unknown malware	2026-12-31
 45.221.118.7	Unknown malware	2026-12-31
+45.221.97.119	Unknown malware	2026-12-31
 45.221.97.80	Unknown malware	2026-12-16
 45.221.99.164	Unknown malware	2026-12-31
 45.225.135.185	VShell	2026-12-29
@@ -16964,6 +17324,7 @@
 45.76.77.70	Unknown malware	2026-12-14
 45.76.98.231	Unknown malware	2026-12-31
 45.77.122.108	Unknown malware	2026-12-24
+45.77.14.167	Unknown malware	2026-12-31
 45.77.141.65	Unknown malware	2026-12-31
 45.77.150.91	Unknown malware	2026-12-31
 45.77.175.227	Unknown malware	2026-12-31
@@ -16983,6 +17344,7 @@
 45.78.66.176	Unknown malware	2026-12-20
 45.79.118.16	Unknown malware	2026-12-15
 45.79.120.243	Unknown malware	2026-12-30
+45.79.131.106	Evilginx	2026-12-31
 45.79.139.120	Unknown malware	2026-12-24
 45.79.143.127	Cobalt Strike	2026-12-18
 45.79.149.207	Havoc	2026-12-31
@@ -17038,6 +17400,7 @@
 45.88.91.71	PureRAT	2026-12-28
 45.89.127.116	Unknown malware	2026-12-20
 45.9.148.152	Cpuminer	2026-12-31
+45.9.148.239	AdaptixC2	2026-12-31
 45.9.148.58	Unknown malware	2026-12-14
 45.9.149.229	Unknown malware	2026-12-14
 45.9.150.244	Unknown malware	2026-12-31
@@ -17104,23 +17467,23 @@
 46.183.25.222	Unknown malware	2026-12-14
 46.183.27.165	Unknown malware	2026-12-30
 46.184.141.84	URLhaus: malware_download	2026-12-29
-46.184.142.252	URLhaus: malware_download	2026-12-29
-46.184.142.32	URLhaus: malware_download	2026-12-30
+46.184.142.252	URLhaus: malware_download	2026-12-31
+46.184.142.32	URLhaus: malware_download	2026-12-31
 46.184.142.42	URLhaus: malware_download	2026-12-31
 46.184.143.47	URLhaus: malware_download	2026-12-28
 46.184.143.95	URLhaus: malware_download	2026-12-24
-46.184.155.69	URLhaus: malware_download	2026-12-30
-46.184.155.97	URLhaus: malware_download	2026-12-30
-46.184.160.132	URLhaus: malware_download	2026-12-30
+46.184.155.69	URLhaus: malware_download	2026-12-31
+46.184.155.97	URLhaus: malware_download	2026-12-31
+46.184.160.132	URLhaus: malware_download	2026-12-31
 46.184.160.134	URLhaus: malware_download	2026-12-31
-46.184.160.15	URLhaus: malware_download	2026-12-30
+46.184.160.15	URLhaus: malware_download	2026-12-31
 46.184.160.233	URLhaus: malware_download	2026-12-31
-46.184.160.248	URLhaus: malware_download	2026-12-30
+46.184.160.248	URLhaus: malware_download	2026-12-31
 46.184.160.91	URLhaus: malware_download	2026-12-27
 46.184.161.17	URLhaus: malware_download	2026-12-31
-46.184.161.36	URLhaus: malware_download	2026-12-28
+46.184.161.36	URLhaus: malware_download	2026-12-31
 46.184.162.108	URLhaus: malware_download	2026-12-30
-46.184.162.45	URLhaus: malware_download	2026-12-29
+46.184.162.45	URLhaus: malware_download	2026-12-31
 46.184.163.150	URLhaus: malware_download	2026-12-31
 46.184.163.21	URLhaus: malware_download	2026-12-31
 46.19.138.202	Unknown Stealer	2026-12-31
@@ -17183,18 +17546,18 @@
 46.4.159.117	Unknown malware	2026-12-31
 46.4.205.203	Unknown malware	2026-12-21
 46.4.49.254	Unknown malware	2026-12-29
-46.42.101.113	URLhaus: malware_download	2026-12-30
+46.42.101.113	URLhaus: malware_download	2026-12-31
 46.42.101.146	URLhaus: malware_download	2026-12-25
 46.42.102.221	URLhaus: malware_download	2026-12-29
 46.42.103.107	URLhaus: malware_download	2026-12-22
 46.42.103.198	URLhaus: malware_download	2026-12-31
 46.42.118.102	URLhaus: malware_download	2026-12-29
-46.42.118.133	URLhaus: malware_download	2026-12-28
+46.42.118.133	URLhaus: malware_download	2026-12-31
 46.42.118.190	URLhaus: malware_download	2026-12-30
-46.42.119.52	URLhaus: malware_download	2026-12-29
+46.42.119.52	URLhaus: malware_download	2026-12-31
 46.42.86.115	URLhaus: malware_download	2026-12-29
 46.42.86.116	URLhaus: malware_download	2026-12-30
-46.42.86.117	URLhaus: malware_download	2026-12-23
+46.42.86.117	URLhaus: malware_download	2026-12-31
 46.47.33.33	Mirai	2026-12-16
 46.61.110.92	URLhaus: malware_download	2026-12-15
 46.62.148.5	Unknown malware	2026-12-17
@@ -17326,7 +17689,9 @@
 47.122.118.104	VShell	2026-12-31
 47.128.252.73	Unknown malware	2026-12-25
 47.128.253.15	Unknown malware	2026-12-17
+47.129.0.242	Unknown malware	2026-12-31
 47.129.134.167	Unknown malware	2026-12-31
+47.129.194.105	Unknown malware	2026-12-31
 47.129.50.234	Unknown malware	2026-12-18
 47.130.152.133	Unknown malware	2026-12-15
 47.130.197.161	Unknown malware	2026-12-17
@@ -17545,6 +17910,7 @@
 47.242.30.30	Cobalt Strike	2026-12-22
 47.242.34.132	Unknown malware	2026-12-14
 47.242.4.97	Meterpreter	2026-12-22
+47.242.65.76	Unknown malware	2026-12-31
 47.242.72.250	Meterpreter	2026-12-25
 47.242.94.122	VShell	2026-12-20
 47.243.110.165	Unknown malware	2026-12-18
@@ -17553,6 +17919,8 @@
 47.243.196.188	Unknown RAT	2026-12-31
 47.243.198.186	Unknown malware	2026-12-23
 47.243.199.99	Unknown malware	2026-12-31
+47.243.207.84	Unknown malware	2026-12-31
+47.243.221.250	Unknown malware	2026-12-31
 47.243.231.74	ValleyRAT	2026-12-30
 47.243.242.104	Unknown malware	2026-12-21
 47.243.29.3	Meterpreter	2026-12-25
@@ -17962,6 +18330,7 @@
 47.253.176.166	Unknown malware	2026-12-25
 47.253.177.28	Unknown malware	2026-12-24
 47.253.178.137	Unknown malware	2026-12-31
+47.253.179.100	Unknown Loader	2026-12-31
 47.253.181.63	Unknown malware	2026-12-30
 47.253.188.73	Unknown malware	2026-12-25
 47.253.190.74	Unknown malware	2026-12-23
@@ -18895,6 +19264,7 @@
 47.92.99.166	Unknown malware	2026-12-21
 47.93.113.207	Unknown malware	2026-12-20
 47.93.115.164	Unknown malware	2026-12-25
+47.93.130.211	AdaptixC2	2026-12-31
 47.93.133.5	Unknown malware	2026-12-28
 47.93.136.226	URLhaus: malware_download	2026-12-20
 47.93.157.67	Unknown malware	2026-12-13
@@ -18958,6 +19328,7 @@
 48.198.75.81	Unknown malware	2026-12-31
 48.200.97.7	Evilginx	2026-12-26
 48.217.85.96	Unknown malware	2026-12-29
+48.221.112.37	Unknown malware	2026-12-31
 49.0.198.109	Unknown malware	2026-12-21
 49.113.5.77	Unknown malware	2026-12-15
 49.113.72.160	Unknown malware	2026-12-19
@@ -19124,7 +19495,7 @@
 5.189.180.5	Unknown malware	2026-12-23
 5.196.63.245	Unknown malware	2026-12-17
 5.196.77.130	Unknown Loader	2026-12-31
-5.196.80.66	Unknown malware	2026-12-27
+5.196.80.66	Unknown Loader	2026-12-31
 5.196.81.50	Hermes (Stealer)	2026-12-31
 5.199.164.176	Unknown malware	2026-12-24
 5.199.165.69	Unknown malware	2026-12-31
@@ -19179,6 +19550,7 @@
 5.252.155.77	Unknown malware	2026-12-31
 5.252.170.69	Mirai	2026-12-19
 5.252.177.38	Meterpreter	2026-12-22
+5.252.21.239	Amadey	2026-12-31
 5.253.17.250	Unknown malware	2026-12-14
 5.253.59.164	VShell	2026-12-24
 5.253.86.163	Unknown RAT	2026-12-25
@@ -19187,11 +19559,12 @@
 5.255.103.79	Unknown malware	2026-12-14
 5.255.105.197	Mirai	2026-12-23
 5.255.99.64	Mirai	2026-12-28
-5.26.12.107	URLhaus: malware_download	2026-12-30
+5.26.12.107	URLhaus: malware_download	2026-12-31
 5.26.195.93	Mirai	2026-12-14
 5.27.129.209	URLhaus: malware_download	2026-12-30
 5.27.134.151	URLhaus: malware_download	2026-12-28
 5.27.146.135	URLhaus: malware_download	2026-12-31
+5.27.151.26	URLhaus: malware_download	2026-12-31
 5.27.165.160	URLhaus: malware_download	2026-12-29
 5.27.166.253	URLhaus: malware_download	2026-12-23
 5.27.185.169	URLhaus: malware_download	2026-12-27
@@ -19200,6 +19573,7 @@
 5.35.32.47	Unknown malware	2026-12-23
 5.35.44.42	Unknown malware	2026-12-27
 5.35.47.6	Unknown malware	2026-12-31
+5.38.132.133	URLhaus: malware_download	2026-12-31
 5.39.202.101	Unknown malware	2026-12-29
 5.39.222.25	Unknown malware	2026-12-22
 5.53.137.40	Unknown malware	2026-12-31
@@ -19216,6 +19590,7 @@
 5.83.134.37	Unknown Loader	2026-12-31
 5.83.136.110	Mirai	2026-12-31
 5.83.136.125	Unidentified Linux 001	2026-12-21
+5.83.158.72	Unknown malware	2026-12-31
 5.9.174.140	Unknown malware	2026-12-19
 5.9.213.169	Unknown malware	2026-12-17
 5.9.251.101	Unknown malware	2026-12-31
@@ -19289,7 +19664,7 @@
 51.38.223.57	Unknown malware	2026-12-17
 51.38.247.67	Snake	2026-12-22
 51.38.49.39	Unknown malware	2026-12-24
-51.38.90.142	Unknown Loader	2026-12-31
+51.38.90.142	Unknown RAT	2026-12-31
 51.49.141.255	Unknown malware	2026-12-18
 51.49.199.47	Unknown malware	2026-12-31
 51.68.216.211	BianLian	2026-12-25
@@ -19491,6 +19866,7 @@
 57.129.149.96	Unknown malware	2026-12-31
 57.129.172.101	Unknown malware	2026-12-31
 57.129.177.97	Unknown malware	2026-12-24
+57.129.195.70	Unknown malware	2026-12-31
 57.129.66.122	Unknown malware	2026-12-31
 57.129.71.187	Unknown malware	2026-12-14
 57.131.153.62	Unknown malware	2026-12-20
@@ -19534,6 +19910,8 @@
 58.52.17.230	Unknown malware	2026-12-17
 58.54.145.110	Unknown malware	2026-12-14
 58.65.210.112	Mozi	2026-12-31
+58.65.210.189	Mozi	2026-12-31
+58.65.210.221	Mozi	2026-12-31
 58.65.210.223	Mozi	2026-12-31
 58.65.210.28	Mozi	2026-12-31
 58.65.210.37	Mozi	2026-12-19
@@ -19548,10 +19926,13 @@
 59.103.100.37	Mozi	2026-12-31
 59.103.100.9	Mozi	2026-12-31
 59.103.104.129	Mozi	2026-12-31
+59.103.104.57	Mozi	2026-12-31
 59.103.106.175	URLhaus: malware_download	2026-12-17
+59.103.106.227	Mozi	2026-12-31
 59.103.119.128	Unknown malware	2026-12-30
 59.103.119.135	Mozi	2026-12-13
 59.103.119.212	Unknown malware	2026-12-31
+59.103.119.7	Mozi	2026-12-31
 59.110.105.81	Unknown malware	2026-12-31
 59.110.114.247	Unknown RAT	2026-12-25
 59.110.115.237	Unknown malware	2026-12-14
@@ -19589,15 +19970,19 @@
 60.16.167.6	Unknown malware	2026-12-18
 60.179.81.153	URLhaus: malware_download	2026-12-13
 60.18.125.103	URLhaus: malware_download	2026-12-20
-60.182.50.46	URLhaus: malware_download	2026-12-20
+60.182.50.46	Mozi	2026-12-31
 60.184.138.87	URLhaus: malware_download	2026-12-22
+60.184.149.29	URLhaus: malware_download	2026-12-31
 60.184.167.87	URLhaus: malware_download	2026-12-29
 60.19.160.117	URLhaus: malware_download	2026-12-30
 60.19.212.184	URLhaus: malware_download	2026-12-17
 60.19.213.47	URLhaus: malware_download	2026-12-16
 60.19.218.248	URLhaus: malware_download	2026-12-19
 60.19.219.40	URLhaus: malware_download	2026-12-31
+60.19.219.63	URLhaus: malware_download	2026-12-31
+60.19.220.129	URLhaus: malware_download	2026-12-31
 60.20.24.41	URLhaus: malware_download	2026-12-28
+60.204.152.14	Unknown malware	2026-12-31
 60.204.193.149	Unknown malware	2026-12-13
 60.205.111.131	Unknown malware	2026-12-19
 60.205.112.85	Unknown malware	2026-12-20
@@ -19606,15 +19991,17 @@
 60.205.163.164	Meterpreter	2026-12-20
 60.205.164.17	Unknown malware	2026-12-21
 60.205.212.101	Unknown malware	2026-12-23
+60.205.215.190	Unknown malware	2026-12-31
 60.205.227.165	Unknown malware	2026-12-21
 60.205.58.9	Unknown malware	2026-12-31
 60.209.13.246	URLhaus: malware_download	2026-12-20
 60.209.187.226	Mozi	2026-12-31
 60.211.3.72	URLhaus: malware_download	2026-12-31
-60.212.72.189	URLhaus: malware_download	2026-12-31
+60.212.72.189	Mirai	2026-12-31
 60.213.152.97	URLhaus: malware_download	2026-12-31
 60.214.22.181	Mozi	2026-12-31
 60.214.56.192	URLhaus: malware_download	2026-12-28
+60.214.60.195	URLhaus: malware_download	2026-12-31
 60.217.24.71	VShell	2026-12-29
 60.22.174.121	URLhaus: malware_download	2026-12-15
 60.22.178.217	URLhaus: malware_download	2026-12-17
@@ -19637,6 +20024,7 @@
 61.111.249.110	Unknown malware	2026-12-31
 61.111.253.132	Unknown malware	2026-12-31
 61.136.86.16	Mozi	2026-12-31
+61.147.66.67	Mirai	2026-12-31
 61.147.77.43	Unknown malware	2026-12-22
 61.155.145.182	Unknown malware	2026-12-14
 61.162.203.117	Mozi	2026-12-31
@@ -19736,6 +20124,7 @@
 61.52.49.144	Mozi	2026-12-31
 61.52.65.156	Mozi	2026-12-31
 61.52.68.252	URLhaus: malware_download	2026-12-17
+61.52.82.86	URLhaus: malware_download	2026-12-31
 61.52.86.195	Mozi	2026-12-27
 61.52.86.246	Mozi	2026-12-31
 61.52.87.162	URLhaus: malware_download	2026-12-25
@@ -19744,6 +20133,7 @@
 61.53.116.86	Mozi	2026-12-31
 61.53.117.44	URLhaus: malware_download	2026-12-30
 61.53.117.8	Unknown malware	2026-12-31
+61.53.119.9	URLhaus: malware_download	2026-12-31
 61.53.120.199	URLhaus: malware_download	2026-12-20
 61.53.121.201	URLhaus: malware_download	2026-12-19
 61.53.126.56	URLhaus: malware_download	2026-12-17
@@ -19759,6 +20149,7 @@
 61.54.218.209	URLhaus: malware_download	2026-12-30
 61.54.223.252	URLhaus: malware_download	2026-12-18
 61.54.236.86	Unknown malware	2026-12-20
+61.54.253.40	Mozi	2026-12-31
 61.54.49.3	URLhaus: malware_download	2026-12-26
 61.54.71.29	Mozi	2026-12-31
 61.71.128.166	Mozi	2026-12-22
@@ -19962,10 +20353,14 @@
 62.60.226.186	Potassium	2026-12-19
 62.60.226.187	Unknown malware	2026-12-17
 62.60.226.203	Unknown malware	2026-12-31
+62.60.226.230	WARDENStealer	2026-12-31
+62.60.226.239	WARDENStealer	2026-12-31
+62.60.226.245	WARDENStealer	2026-12-31
 62.60.226.44	Remcos	2026-12-27
 62.60.226.58	Unknown malware	2026-12-31
 62.60.226.97	CECbot	2026-12-18
 62.60.232.134	Unknown malware	2026-12-14
+62.60.234.121	AdaptixC2	2026-12-31
 62.72.44.7	Unknown malware	2026-12-16
 62.72.51.65	Unknown malware	2026-12-31
 62.83.105.173	Unknown malware	2026-12-21
@@ -19978,12 +20373,14 @@
 62.83.47.151	Unknown malware	2026-12-24
 62.83.47.240	AsyncRAT	2026-12-23
 62.83.54.148	Unknown malware	2026-12-31
+62.83.54.171	Unknown malware	2026-12-31
 62.83.54.242	Unknown malware	2026-12-29
 62.83.8.214	Unknown malware	2026-12-31
 62.84.178.192	Unknown malware	2026-12-31
 63.176.8.218	Cobalt Strike	2026-12-18
 63.180.247.73	Unknown malware	2026-12-22
 63.182.251.142	Unknown malware	2026-12-13
+63.190.37.245	Unknown malware	2026-12-31
 63.245.153.41	Mozi	2026-12-30
 64.0.0.8	Bashlite	2026-12-16
 64.110.71.219	Unknown malware	2026-12-31
@@ -20101,6 +20498,7 @@
 64.83.11.248	Unknown malware	2026-12-14
 64.83.2.61	Unknown malware	2026-12-14
 64.83.20.187	Unknown malware	2026-12-17
+64.83.20.192	Unknown malware	2026-12-31
 64.83.21.82	Unknown malware	2026-12-30
 64.83.24.152	Unknown malware	2026-12-17
 64.83.25.206	Unknown malware	2026-12-23
@@ -20117,6 +20515,7 @@
 64.89.160.11	Unknown malware	2026-12-31
 64.89.160.222	URLhaus: malware_download	2026-12-26
 64.89.160.223	Potassium	2026-12-31
+64.89.160.6	Unknown malware	2026-12-31
 64.89.160.67	Unknown malware	2026-12-31
 64.89.160.69	Unknown malware	2026-12-31
 64.89.160.9	Unknown malware	2026-12-31
@@ -20173,6 +20572,7 @@
 65.1.93.215	Unknown malware	2026-12-31
 65.108.120.162	Unknown malware	2026-12-18
 65.108.127.29	Unknown malware	2026-12-31
+65.108.129.165	Unknown malware	2026-12-31
 65.108.149.52	Unknown malware	2026-12-20
 65.108.158.220	Unknown malware	2026-12-31
 65.108.202.253	Unknown malware	2026-12-14
@@ -20236,6 +20636,7 @@
 66.154.119.140	Unknown malware	2026-12-20
 66.154.119.224	Sliver	2026-12-25
 66.154.125.104	Unknown malware	2026-12-18
+66.154.125.30	Unknown malware	2026-12-31
 66.163.114.216	Unknown malware	2026-12-31
 66.163.117.223	Unknown malware	2026-12-23
 66.175.213.4	Cobalt Strike	2026-12-18
@@ -20438,6 +20839,7 @@
 69.8.133.250	Unknown malware	2026-12-31
 69.80.225.128	Unknown malware	2026-12-24
 69.80.225.15	Unknown malware	2026-12-18
+69.80.225.193	Unknown malware	2026-12-31
 69.80.225.242	Unknown malware	2026-12-31
 69.80.225.96	Sliver	2026-12-14
 69.80.225.98	Unknown malware	2026-12-24
@@ -20467,6 +20869,9 @@
 72.18.83.14	Unknown malware	2026-12-31
 72.18.83.68	Unknown malware	2026-12-30
 72.255.15.12	Mozi	2026-12-21
+72.255.15.138	Mozi	2026-12-31
+72.255.15.250	Mozi	2026-12-31
+72.255.15.73	Mozi	2026-12-31
 72.255.17.119	Unknown malware	2026-12-31
 72.255.18.114	Mozi	2026-12-15
 72.255.18.159	Mozi	2026-12-31
@@ -20474,8 +20879,10 @@
 72.255.18.244	Unknown malware	2026-12-30
 72.255.18.47	Mozi	2026-12-21
 72.255.19.148	Mozi	2026-12-31
+72.255.19.209	Mozi	2026-12-31
 72.255.19.22	Mozi	2026-12-13
 72.255.19.76	URLhaus: malware_download	2026-12-15
+72.255.26.115	Mozi	2026-12-31
 72.255.26.192	Unknown malware	2026-12-31
 72.255.26.208	Mozi	2026-12-13
 72.255.26.55	Mozi	2026-12-19
@@ -20483,8 +20890,10 @@
 72.255.3.157	Mozi	2026-12-13
 72.255.3.166	Unknown malware	2026-12-31
 72.255.3.168	Mozi	2026-12-13
+72.255.3.169	Mozi	2026-12-31
 72.255.3.211	Unknown malware	2026-12-31
 72.255.3.91	Mozi	2026-12-31
+72.255.32.27	URLhaus: malware_download	2026-12-31
 72.255.32.72	Mozi	2026-12-20
 72.255.33.131	URLhaus: malware_download	2026-12-30
 72.255.33.161	Unknown malware	2026-12-30
@@ -20493,6 +20902,7 @@
 72.255.37.163	Mozi	2026-12-31
 72.255.37.26	Mozi	2026-12-15
 72.255.37.94	Mozi	2026-12-20
+72.255.52.76	Mozi	2026-12-31
 72.255.59.110	Unknown malware	2026-12-31
 72.255.8.113	Mozi	2026-12-21
 72.5.42.140	Unknown malware	2026-12-14
@@ -20584,6 +20994,7 @@
 76.164.203.138	Potassium	2026-12-29
 76.173.113.167	Mozi	2026-12-31
 76.194.81.90	Unknown Loader	2026-12-27
+76.46.157.65	Amadey	2026-12-31
 76.49.31.147	Mirai	2026-12-31
 76.76.21.164	Unknown malware	2026-12-31
 76.76.21.21	Unknown malware	2026-12-31
@@ -20615,6 +21026,7 @@
 77.216.163.186	Unknown malware	2026-12-31
 77.216.163.187	Unknown malware	2026-12-31
 77.216.163.188	Unknown malware	2026-12-31
+77.216.164.149	Unknown malware	2026-12-31
 77.216.166.193	Unknown malware	2026-12-20
 77.216.166.48	Unknown malware	2026-12-14
 77.216.167.149	Unknown malware	2026-12-14
@@ -20671,9 +21083,12 @@
 77.239.124.185	Unknown malware	2026-12-31
 77.239.124.19	Unknown malware	2026-12-19
 77.239.124.199	URLhaus: malware_download	2026-12-30
+77.239.124.250	URLhaus: malware_download	2026-12-31
 77.239.124.27	Mirai	2026-12-31
+77.245.157.225	Unknown malware	2026-12-31
 77.245.157.70	Unknown malware	2026-12-31
 77.246.105.20	AdaptixC2	2026-12-16
+77.246.106.30	Amadey	2026-12-31
 77.246.111.52	Unknown malware	2026-12-24
 77.246.97.228	Unknown malware	2026-12-14
 77.37.62.21	Unknown malware	2026-12-31
@@ -20754,6 +21169,7 @@
 78.81.255.113	Cobalt Strike	2026-12-18
 78.84.238.57	AsyncRAT	2026-12-31
 79.106.231.174	Mozi	2026-12-31
+79.108.125.27	Unknown malware	2026-12-31
 79.108.125.7	AdaptixC2	2026-12-20
 79.108.160.110	Unknown malware	2026-12-20
 79.108.216.247	Unknown malware	2026-12-18
@@ -21801,6 +22217,7 @@
 8.219.242.218	Unknown malware	2026-12-23
 8.219.243.25	Unknown malware	2026-12-25
 8.219.246.247	Unknown malware	2026-12-31
+8.219.248.176	AdaptixC2	2026-12-31
 8.219.254.118	Unknown malware	2026-12-22
 8.219.55.87	Unknown malware	2026-12-26
 8.219.56.196	Unknown malware	2026-12-25
@@ -22485,6 +22902,7 @@
 82.21.105.100	Unknown malware	2026-12-21
 82.21.105.146	PureRAT	2026-12-29
 82.21.114.204	Unknown malware	2026-12-20
+82.21.8.141	Unknown malware	2026-12-31
 82.21.8.142	Unknown malware	2026-12-31
 82.213.223.2	Unknown malware	2026-12-18
 82.22.184.231	Unknown malware	2026-12-14
@@ -22615,6 +23033,7 @@
 83.229.123.190	VShell	2026-12-30
 83.229.123.35	Unknown malware	2026-12-31
 83.229.124.165	Unknown malware	2026-12-18
+83.229.125.6	VShell	2026-12-31
 83.229.127.122	Unknown malware	2026-12-31
 83.229.127.180	Unknown malware	2026-12-20
 83.229.70.65	Unknown malware	2026-12-22
@@ -22665,6 +23084,7 @@
 84.32.50.71	Unknown malware	2026-12-14
 84.32.64.132	Unknown malware	2026-12-15
 84.32.70.155	Unknown malware	2026-12-14
+84.32.70.213	Unknown malware	2026-12-31
 84.32.71.101	Sliver	2026-12-19
 84.32.83.10	Unknown malware	2026-12-19
 84.32.83.69	Unknown malware	2026-12-20
@@ -22766,6 +23186,7 @@
 85.189.45.180	Unknown malware	2026-12-20
 85.189.45.191	AdaptixC2	2026-12-27
 85.189.45.49	Unknown malware	2026-12-20
+85.189.54.201	Unknown malware	2026-12-31
 85.189.55.118	Unknown malware	2026-12-14
 85.189.55.183	Unknown malware	2026-12-31
 85.189.55.38	AdaptixC2	2026-12-22
@@ -22810,9 +23231,11 @@
 85.202.205.108	Mirai	2026-12-15
 85.208.158.200	OtterCandy	2026-12-31
 85.208.213.1	Unknown malware	2026-12-14
+85.208.213.221	Unknown malware	2026-12-31
 85.208.213.248	Unknown malware	2026-12-31
 85.208.213.47	Unknown malware	2026-12-30
 85.208.48.22	Unknown malware	2026-12-23
+85.208.84.41	Amadey	2026-12-31
 85.209.129.2	SmartLoader	2026-12-17
 85.215.166.143	Unknown malware	2026-12-14
 85.215.172.173	AsyncRAT	2026-12-28
@@ -22859,6 +23282,7 @@
 87.107.9.2	Unknown malware	2026-12-15
 87.111.112.100	Bashlite	2026-12-16
 87.12.172.164	URLhaus: malware_download	2026-12-19
+87.120.104.157	Unknown malware	2026-12-31
 87.120.107.117	Unknown malware	2026-12-19
 87.120.107.194	Unknown malware	2026-12-31
 87.120.125.31	AsyncRAT	2026-12-22
@@ -22890,9 +23314,11 @@
 87.5.65.46	URLhaus: malware_download	2026-12-30
 87.58.197.172	Hermes (Stealer)	2026-12-26
 87.58.197.34	Unknown malware	2026-12-18
+87.58.197.43	Unknown malware	2026-12-31
 87.58.197.94	Hermes (Stealer)	2026-12-31
 87.58.199.109	CASTLELOADER	2026-12-29
 87.58.201.137	Unknown malware	2026-12-31
+87.6.96.222	URLhaus: malware_download	2026-12-31
 87.68.236.153	URLhaus: malware_download	2026-12-30
 87.76.153.38	Mirai	2026-12-31
 87.76.200.68	Unknown malware	2026-12-31
@@ -23002,6 +23428,7 @@
 89.125.66.105	Unknown Loader	2026-12-30
 89.125.66.91	Unknown malware	2026-12-31
 89.125.89.8	Unknown malware	2026-12-13
+89.126.253.175	Unknown malware	2026-12-31
 89.126.253.90	Unknown malware	2026-12-31
 89.144.20.217	Mirai	2026-12-31
 89.144.30.188	Unknown malware	2026-12-30
@@ -23034,6 +23461,7 @@
 89.19.221.6	Drifter	2026-12-17
 89.19.49.178	Remcos	2026-12-31
 89.19.58.119	Unknown malware	2026-12-22
+89.19.58.131	Unknown malware	2026-12-31
 89.190.28.230	URLhaus: malware_download	2026-12-27
 89.213.118.187	Unknown malware	2026-12-29
 89.213.118.207	Unknown malware	2026-12-29
@@ -23062,6 +23490,7 @@
 89.44.236.86	Unknown malware	2026-12-26
 89.44.9.113	Unknown malware	2026-12-26
 89.45.59.208	URLhaus: malware_download	2026-12-17
+89.45.6.18	Amadey	2026-12-31
 89.46.234.104	AdaptixC2	2026-12-27
 89.47.85.129	Mozi	2026-12-22
 89.58.18.129	Unknown malware	2026-12-27
@@ -23077,6 +23506,7 @@
 9.247.112.179	Unknown malware	2026-12-22
 90.224.208.161	URLhaus: malware_download	2026-12-20
 90.225.220.127	URLhaus: malware_download	2026-12-30
+90.228.239.131	URLhaus: malware_download	2026-12-31
 90.64.244.237	Cobalt Strike	2026-12-29
 90.72.250.67	Unknown malware	2026-12-22
 90.72.95.217	Unknown malware	2026-12-13
@@ -23120,6 +23550,7 @@
 91.204.224.103	AdaptixC2	2026-12-23
 91.204.224.109	AdaptixC2	2026-12-31
 91.207.74.111	Unknown malware	2026-12-13
+91.208.104.204	Unknown malware	2026-12-31
 91.208.206.12	xmrig	2026-12-26
 91.210.146.204	Unknown Loader	2026-12-25
 91.213.189.7	Unknown RAT	2026-12-29
@@ -23299,6 +23730,7 @@
 91.9.220.137	URLhaus: malware_download	2026-12-23
 91.92.137.147	Unknown Loader	2026-12-31
 91.92.240.190	Stealc	2026-12-22
+91.92.243.129	Amadey	2026-12-31
 91.92.252.34	Mirai	2026-12-22
 91.92.33.129	Unknown RAT	2026-12-31
 91.92.33.171	Unknown malware	2026-12-28
@@ -23397,6 +23829,7 @@
 93.123.109.214	Unknown malware	2026-12-16
 93.123.109.90	Unknown malware	2026-12-23
 93.127.133.104	Unknown malware	2026-12-13
+93.127.139.26	Unknown malware	2026-12-31
 93.127.141.179	Quasar RAT	2026-12-25
 93.127.142.189	Unknown malware	2026-12-29
 93.127.158.48	Unknown malware	2026-12-14
@@ -23476,6 +23909,7 @@
 94.157.245.131	Unknown malware	2026-12-28
 94.158.246.231	Unknown malware	2026-12-18
 94.16.110.126	Unknown malware	2026-12-14
+94.177.207.191	Unknown Loader	2026-12-31
 94.183.151.117	Potassium	2026-12-20
 94.183.151.123	Potassium	2026-12-20
 94.183.151.169	Unknown malware	2026-12-19
@@ -23608,6 +24042,7 @@
 95.179.159.159	Unknown Stealer	2026-12-31
 95.179.189.6	GammaLoad	2026-12-13
 95.179.191.4	Unknown malware	2026-12-29
+95.179.235.238	AdaptixC2	2026-12-31
 95.181.164.72	Unknown malware	2026-12-31
 95.181.173.236	Unknown malware	2026-12-17
 95.182.100.95	AdaptixC2	2026-12-31
@@ -23641,6 +24076,7 @@
 95.235.106.44	URLhaus: malware_download	2026-12-28
 95.235.93.204	URLhaus: malware_download	2026-12-22
 95.246.12.16	URLhaus: malware_download	2026-12-28
+95.250.231.148	URLhaus: malware_download	2026-12-31
 95.252.72.238	URLhaus: malware_download	2026-12-19
 95.255.68.42	URLhaus: malware_download	2026-12-30
 95.40.132.36	Unknown malware	2026-12-31
@@ -23683,6 +24119,7 @@
 96.62.224.68	Tsundere	2026-12-31
 96.62.74.16	Unknown malware	2026-12-14
 96.62.77.77	Unknown malware	2026-12-20
+96.66.24.241	URLhaus: malware_download	2026-12-31
 96.9.124.32	Sliver	2026-12-19
 96.9.124.41	Unknown malware	2026-12-14
 96.9.212.228	Unknown malware	2026-12-31
